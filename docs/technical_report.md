@@ -1,10 +1,12 @@
 # FireSight-IR
 
-A physics-informed neural network pipeline for wildfire detection and
-false-alarm rejection on satellite multispectral infrared data.
-FireSat Protoflight-aligned. Western CONUS, 2018 to 2023. VIIRS + ERA5 + MODIS + OSM.
+A physics-informed neural network pipeline for wildfire detection and false-alarm rejection on satellite multispectral infrared data.
+
+FireSat Protoflight-aligned. 
+Western CONUS, 2018 to 2023. VIIRS + ERA5 + MODIS + OSM.
 
 **Emmanuel Ibekwe**
+
 M.Sc. Atmospheric Science, Texas A&M University
 
 [ibekwemmanuel@gmail.com](mailto:ibekwemmanuel@gmail.com) · 
