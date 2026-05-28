@@ -6,7 +6,10 @@ FireSat Protoflight-aligned. Western CONUS, 2018 to 2023. VIIRS + ERA5 + MODIS +
 
 **Emmanuel Ibekwe**
 M.Sc. Atmospheric Science, Texas A&M University
-[ibekwemmanuel@gmail.com](mailto:ibekwemmanuel@gmail.com) · [github.com/Ibekwemmanuel7](https://github.com/Ibekwemmanuel7)
+
+[ibekwemmanuel@gmail.com](mailto:ibekwemmanuel@gmail.com) · 
+[github.com/Ibekwemmanuel7](https://github.com/Ibekwemmanuel7)
+
 May 2026
 
 * Code: <https://github.com/Ibekwemmanuel7/firesight-IR>
