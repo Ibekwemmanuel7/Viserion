@@ -1054,3 +1054,679 @@ from the surface features, how much from the physics loss, and
 how much would survive a different labelling regime.
 
 ---
+
+## 7. Ablation study
+
+### 7.1 Design
+
+To quantify the contribution of each component, three ablation
+variants were trained with one component removed per variant. All
+other hyperparameters and the training procedure (Section 5) were
+held identical. Each variant trained for 30 epochs on the same
+858,910 training samples, and was evaluated on the same 76,084
+validation samples for direct comparability.
+
+The three variants are:
+
+* **No physics loss.** The Beer-Lambert, dynamic-range, and
+  thermal-realism loss terms (Section 4.4) are removed by setting
+  their lambdas to zero. Only the weighted cross-entropy term
+  contributes to the loss. The architecture is unchanged.
+* **No ERA5 (ATM).** The MLP-atm branch input is zeroed at each
+  forward pass during both training and inference. The branch
+  weights still exist but receive only zero inputs, so its
+  contribution to the fusion is effectively a learned bias.
+* **No surface (SRF).** Identical treatment to "No ERA5" but
+  applied to the MLP-srf branch instead. Both MODIS land cover and
+  OSM proximity features are zeroed at the input.
+
+All three variants are trained from scratch rather than fine-tuned
+from the full model. Fresh initialisation ensures each variant
+discovers the best representation it can from the inputs available
+to it, without bias from a starting point that already encoded the
+removed information.
+
+The full model trained earlier (Section 6) serves as the baseline.
+The same 2023 validation set is the held-out evaluation target for
+all four runs (full + three ablations).
+
+### 7.2 Results
+
+Table 7.1 reports four key metrics for each variant on the 2023
+validation set. Figure 6.1 visualises the same data as a four-panel
+bar chart, with the full-model baseline marked as a dashed reference
+line in each panel.
+
+**Table 7.1.** Ablation results on the 2023 validation set. All four
+variants are trained from scratch with identical training procedure.
+
+| Variant | Val accuracy | Wildfire recall | False-alarm precision | False-alarm AUC |
+|---|---:|---:|---:|---:|
+| Full model           | 95.84% | 95.41% | 97.83% | 1.0000 |
+| No physics loss      | 95.41% | 94.91% | 97.43% | 0.99999 |
+| No ERA5 (ATM)        | 96.26% | 95.88% | 98.30% | 0.99999 |
+| **No surface (SRF)** | **80.70%** | **78.55%** | **35.33%** | **0.9737** |
+
+The contrast across rows is the central empirical finding of this
+work. Removing the physics loss or the ERA5 atmospheric branch
+costs essentially nothing: less than one percentage point on every
+metric, and in the case of ERA5 actually improves validation
+accuracy by 0.42 points. Removing the surface branch is
+catastrophic: accuracy drops 15 points, wildfire recall drops 17
+points, and false-alarm precision collapses by more than 62 points.
+
+![Figure 6.1](../figures/publication/fig61_ablation_comparison.png)
+
+**Figure 6.1.** Ablation comparison on the 2023 validation set.
+Four panels show validation accuracy (A), wildfire recall (B),
+false-alarm precision (C), and false-alarm AUC (D) across the four
+variants. The dashed gray line in each panel marks the full-model
+baseline. Removing the physics loss or the ERA5 atmospheric branch
+costs less than one percentage point on each metric. Removing the
+surface branch (rightmost red bar in each panel) is catastrophic on
+the operationally meaningful metrics: validation accuracy drops to
+80.70%, wildfire recall to 78.55%, and false-alarm precision
+collapses from 97.83% to 35.33%. False-alarm AUC degrades less
+dramatically (1.0000 to 0.9737) because AUC measures rank order
+rather than threshold-calibrated precision; the surface branch is
+load-bearing for the operationally felt metrics, not for ranking.
+
+### 7.3 Interpretation
+
+The ablation provides three findings, two of which are surprising.
+
+**Finding 1. Surface context carries the discriminative signal.**
+The OSM industrial proximity features, MODIS land-cover indicators,
+solar geometry, and infrastructure flags together contribute
+essentially all of the model's discriminative capability. Removing
+them collapses the model to a state where it cannot distinguish
+wildfire pixels from non-fire patches well, and produces a false-
+alarm precision of 35.33% (compared with the baseline 97.83%).
+This is not a small contribution. It is the load-bearing branch.
+
+**Finding 2. The physics-informed loss is a soft regularizer, not
+a primary signal carrier.** Removing the Beer-Lambert,
+dynamic-range, and thermal-realism terms reduces validation
+accuracy by 0.43 points and wildfire recall by 0.50 points. The
+false-alarm AUC remains at 0.99999. The physics terms do not break
+the model when removed; they fine-tune predictions at the margin.
+Their role is consistent with the training-time observation
+(Section 5.3) that the physics terms decay to small fractions of
+the total loss by epoch 10 and remain there.
+
+**Finding 3. ERA5 atmospheric features contribute slightly
+negatively on this region and dataset.** The "No ERA5" variant
+*improves* validation accuracy by 0.42 points and false-alarm
+precision by 0.47 points. This is not noise; the same direction
+appears across three independent metrics. The most plausible
+explanation is that the ERA5 features add noise that the model
+must learn to ignore, and removing them simplifies the optimisation
+landscape. ERA5 may still be useful in regions with stronger
+atmospheric variability (humid tropics, persistent cloud cover)
+than dry-season western CONUS, but in this particular regime the
+empirical benefit is negative.
+
+### 7.4 Why surface context dominates
+
+The surface branch carries two types of information. The first is
+MODIS land cover, which tells the model whether a pixel is in
+forest, grassland, urban, or other cover. The second is OSM
+proximity, which gives the distance to the nearest industrial site,
+power plant, and urban area, plus binary flags for whether the
+pixel is within 5 km of an industrial polygon.
+
+The OSM proximity features are the more important of the two.
+This is implied by the design of the false-alarm labelling rule
+(Section 3.6): a pixel is labelled false-alarm if it is within
+5 km of an OSM industrial polygon and has BTD below 20 K. The
+labelling rule depends directly on the OSM proximity feature.
+Once `is_industrial == 1` is provided as an input, the model can
+recover the labelling rule from the inputs alone, without learning
+anything about combustion physics.
+
+This is the BTD-OSM circularity flagged in Section 6.6. The
+ablation makes it empirically visible: when the surface branch
+(which carries `is_industrial`) is removed, false-alarm precision
+collapses to 35%, because the model loses the feature that
+encodes the labelling decision.
+
+### 7.5 What this implies for the headline AUC
+
+The false-alarm AUC of 1.0000 reported in Section 6.1 is real.
+The model does separate the false-alarm and wildfire probability
+distributions perfectly on the held-out 2023 validation set. But
+the ablation clarifies *why*: the OSM `is_industrial` feature
+inside the surface branch encodes the labelling rule, and the
+model uses that feature to recover the labelling decision.
+
+The physics-informed loss is not what makes the AUC perfect. Even
+with the physics terms removed entirely, the AUC stays at 0.99999.
+
+This is not a negative result. It is an honest reframing. The
+contribution of the project is not "physics-informed loss design
+solves false-alarm discrimination" (which the ablation says is not
+true) but "a four-branch fusion architecture with explicit
+infrastructure-proximity features achieves perfect false-alarm
+discrimination on a BTD-anchored labelling regime in western
+CONUS". The physics-informed loss provides modest regularization;
+the surface branch and the labelling design do the discriminative
+work.
+
+### 7.6 What would change this picture
+
+Two natural follow-ups would clarify the boundary of the finding:
+
+1. **Re-label without OSM.** If the false-alarm class were
+   constructed using only BTD (without OSM proximity), the surface
+   branch would lose its labelling-recovery advantage. The model
+   would have to learn BTD-based discrimination from inputs alone,
+   without an indicator feature pointing at the answer. The
+   physics loss might play a more substantive role in that
+   regime.
+
+2. **Transfer to a different region.** Western CONUS during fire
+   season is a dry, low-humidity environment where ERA5 features
+   carry little discriminative signal. Replicating the ablation on
+   tropical fires (Borneo dry season, Amazon arc) would test
+   whether ERA5 contribution generalises beyond what we observe
+   here.
+
+Section 9 (Future Work) returns to both of these.
+
+---
+
+## 8. Discussion
+
+### 8.1 Operational implications
+
+The most operationally relevant result is the 99.93% false-alarm
+recall on the 2023 validation set. In an operational system with
+FireSat's projected 20-minute revisit cadence, false positives
+reaching first responders represent wasted emergency resources and
+eroded trust in the alerting system over time. A false-alarm recall
+of 99.93% means that of every 1,000 thermal anomalies that should
+be flagged as false-alarms by the discriminator, only one slips
+through to the operator interface. For an alerting system handling
+detection rates measured in thousands per day, this rate of slippage
+is below any operationally meaningful threshold.
+
+The complementary result is wildfire recall of 95.41%. Of every
+1,000 genuine wildfire pixels, the model misses 46 at the default
+decision threshold of 0.5. The miss-rate breakdown in Section 6.4
+shows that these misses concentrate at the very low end of the
+P(wildfire) distribution: most missed wildfires are low-confidence
+detections that the model classifies as non-fire rather than
+false-alarm. For a first-responder system, predicting non-fire on
+what turns out to be a real fire is the costlier error direction,
+so this miss rate is not trivially fine; it is operationally
+acceptable only because the wildfire precision of 99.87% means the
+flagged detections that reach the operator are almost always real.
+
+These metrics suggest that a FireSat-class operational pipeline
+could use a FireSight-IR-style discriminator as a second-stage
+filter on the raw thermal anomaly stream, with the discriminator's
+P(wildfire) score either thresholded (producing binary
+flagged-or-not labels) or passed through directly to support
+confidence-aware alerting. The Streamlit dashboard included with
+this repository is a minimal demonstration of that operator
+interface, not a production system.
+
+What the model does not do, and what an operational FireSat
+pipeline still needs, is documented in Sections 8.2 and 8.3.
+
+### 8.2 Limitations
+
+**Geographic scope.** Training and validation cover western CONUS
+fire seasons (May through October) for 2018 to 2023. Tropical
+fires in Borneo, the Amazon arc, central Africa, or northern
+Australia are out of distribution. Boreal fires in Siberia and
+Canada that occur in different vegetation regimes and at higher
+solar zenith angles are similarly out of distribution. The model
+should not be applied to these regions without validation on
+in-region data.
+
+**The BTD-OSM circularity.** The false-alarm class was constructed
+by a rule that combined OSM industrial proximity with a BTD < 20 K
+threshold (Section 3.6). The physics-informed loss includes a
+thermal-realism term that penalises wildfire predictions on pixels
+with BTD < 10 K (Section 4.4). Both depend on BTD. The ablation
+study (Section 7) makes the consequence empirically visible: the
+surface branch carrying `is_industrial` does most of the
+discriminative work, and the model is effectively recovering the
+labelling rule from its inputs rather than learning a new
+combustion-physics insight. This does not invalidate the
+operational metrics. It does mean that the AUC = 1.0000 result is
+specific to this labelling regime and would not transfer to a
+system where false-alarms are defined differently (e.g., labelled
+by analyst review rather than by an OSM-proximity rule). A natural
+follow-up is to re-label the false-alarm class using only BTD
+without OSM proximity and re-run the experiment.
+
+**Missing data sources.** Two data sources that were specified in
+the original project plan failed during the data-build phase and
+are zero-filled in the feature catalogue: VIIRS Day/Night Band
+nighttime light radiance (`dnb_radiance`), and MTBS historical
+burn-scar perimeters (`is_prior_burn_scar`). The DNB feature would
+have been useful for discriminating persistent industrial emitters
+from new fires (industrial sites tend to be lit at night, fresh
+fires do not). The MTBS feature would have helped suppress
+detections on warm bare soil within recent burn scars, which is
+exactly the class of false-alarm shown in the FireSat Nipigon-6
+imagery. Their absence is not catastrophic for the current model
+on the current dataset, but they should be added if the pipeline
+is extended.
+
+**No baseline comparison.** The trained model has not been directly
+compared against a simple threshold rule (e.g., "predict wildfire
+if BTD > 20 K and not within 5 km of an industrial polygon") or
+against the VIIRS Collection 2 contextual algorithm. The ablation
+study quantifies what each branch contributes, but it does not
+answer the question of how much performance is attributable to the
+trained classifier versus a hand-coded rule with the same inputs.
+Future work should report a threshold-rule baseline at minimum.
+
+**Wall-clock and reproducibility.** Training was conducted on Colab
+free tier, which imposes session-length limits and uses cuDNN's
+non-deterministic algorithms by default. The seed is fixed, but
+bit-exact reproducibility across hardware is not guaranteed. The
+reported metrics are stable across re-runs within fractions of a
+percentage point, but readers attempting to replicate exact numbers
+should expect small drift.
+
+### 8.3 Generalizability and the path to FireSat
+
+The trained model is a research artifact on a VIIRS proxy dataset.
+The path to operational FireSat use has several intermediate steps
+the current work does not address:
+
+1. **VIIRS-to-FireSat spectral transfer.** FireSat's MWIR and LWIR
+   channels have spectral response functions different from VIIRS
+   I4 and I5. At-sensor radiance and brightness-temperature
+   relationships will not transfer directly. The physical
+   discriminant (MWIR excess in active combustion) holds at both
+   instruments, but the absolute thresholds (BTD = 20 K, BT_I4 =
+   310 K) will need recalibration on FireSat data.
+
+2. **Spatial resolution.** FireSat's 50 m ground sample distance
+   is roughly 7.5x finer than VIIRS's 375 m. The CNN patch
+   representations learned on coarse VIIRS pixels may not transfer
+   cleanly to finer FireSat pixels. The CNN branch in particular
+   would benefit from retraining on FireSat imagery.
+
+3. **False-alarm label transfer.** The OSM-proximity rule used to
+   construct false-alarm labels in this work is globally
+   applicable, but the BTD threshold that completes the rule
+   (BTD < 20 K) is specific to VIIRS's brightness-temperature
+   response. The threshold would need recalibration for FireSat.
+
+4. **Geographic coverage.** Even within the United States,
+   extending the model from western CONUS to the southeast or
+   to Alaska requires additional training data covering those
+   regimes.
+
+A reasonable next step for someone with FireSat data access would
+be to retain the four-branch architecture and the loss design,
+swap the IR-patch input from VIIRS to FireSat MWIR/LWIR, and
+re-train on whatever in-region labelled data is available. The
+ablation findings of this study suggest that the surface branch
+and the labelling design (rather than the physics loss) are what
+will need careful attention during that transfer.
+
+### 8.4 What this work claims, and what it does not
+
+What this work claims:
+
+* A reproducible end-to-end pipeline from raw VIIRS FIRMS through
+  ERA5, MODIS, and OSM joining to a trained four-branch fusion
+  classifier and a deployed inference dashboard.
+* A four-branch architecture that achieves 95.41% wildfire recall
+  and 99.93% false-alarm recall on a strict 2023 temporal holdout
+  in western CONUS.
+* An ablation study showing that the surface branch carries the
+  discriminative signal and the physics loss functions as a soft
+  regulariser on this dataset and region.
+
+What this work does not claim:
+
+* That a physics-informed loss is necessary for false-alarm
+  discrimination. The ablation says it is sufficient but not
+  necessary in this regime.
+* That the trained model generalises beyond western CONUS without
+  retraining. The geographic scope is explicit and the model has
+  not been tested elsewhere.
+* That the model is operationally ready for first-responder
+  alerting. The model card on Hugging Face Hub states this
+  explicitly: "do not use as a sole detection source".
+* That the headline AUC = 1.0000 implies the underlying problem of
+  multispectral IR false-alarm discrimination is solved. The
+  ablation clarifies that on this labelling regime, the model
+  recovers the labelling rule from its inputs; the harder problem
+  of discrimination without an explicit infrastructure-proximity
+  feature remains open.
+
+These distinctions matter for any reader considering the work as
+a building block for FireSat-class operations or as a benchmark
+for related research. The contribution is the rigorous methodology
+and the honest reporting, not a claim of solved-problem status.
+
+---
+
+## 9. Future work
+
+The findings in Sections 7 and 8 suggest four directions for
+extending or stress-testing this work, organised here in rough
+order of payoff per unit of effort.
+
+### 9.1 Methodological extensions
+
+**Re-label the false-alarm class without OSM proximity.** The
+single highest-leverage follow-up is to break the BTD-OSM
+circularity identified in Section 7.4. Construct a false-alarm
+class using only BTD (e.g., BTD < 20 K with no OSM constraint)
+and re-train the full model. Compare the no-physics, no-ERA5, and
+no-surface ablations under this new labelling regime. If the
+surface branch retains its dominance, the result generalises and
+the architecture is the load-bearing artifact. If it does not,
+the physics loss may carry more signal than the current ablation
+suggests, and the contribution shifts. Either outcome is
+informative.
+
+**Add a threshold-rule baseline.** Implement two simple baselines
+on the same val and test splits: (1) a pure BTD threshold rule
+("predict wildfire iff BTD > 20 K"), and (2) a BTD + OSM rule
+("predict false-alarm iff BTD < 20 K and within 5 km of an OSM
+industrial polygon, else wildfire"). Report their per-class
+metrics in the same table format as Section 6.1. The PINN
+contribution is whatever delta it produces above the second
+baseline.
+
+**Add a confidence-aware second-stage discriminator.** The
+original project plan called for a Module 3b stage-D classifier
+that would discriminate the ambiguous probability zone (P in
+[0.10, 0.90]) using a tabular ensemble model. The ambiguous zone
+turned out to be effectively empty on the current dataset
+(Section 6.4), so the module was retired. A different labelling
+regime might produce a non-empty ambiguous zone, in which case
+stage D becomes relevant again.
+
+### 9.2 Data extensions
+
+**Add the missing data sources.** VIIRS Day/Night Band radiance
+and MTBS historical burn-scar perimeters are zero-filled in the
+current feature catalogue because the original downloads failed
+(Section 8.2). Both should be added. The DNB feature would help
+discriminate persistent industrial emitters (lit at night) from
+new fires (dark before ignition). The MTBS feature would
+specifically address the burn-scar false-alarm case shown in the
+FireSat Nipigon-6 first-light imagery.
+
+**Expand temporal coverage.** Extend the dataset to include 2024
+and 2025 fire seasons. This provides additional independent
+holdout years for stress-testing temporal generalisation, and
+covers the period after the FireSat Protoflight launch, which
+will allow direct comparison once FireSat detection data become
+publicly available.
+
+**Expand geographic coverage.** Replicate the dataset for
+southeastern US fires (humid, frequent fire-weather), Alaska
+boreal fires, and at least one tropical region (Borneo dry
+season, Amazon arc). Test whether the four-branch architecture
+and the labelling design generalise.
+
+### 9.3 Transfer to FireSat data
+
+Once FireSat data become publicly available, the path outlined in
+Section 8.3 should be executed:
+
+1. Reproduce the data ingestion and feature engineering on FireSat
+   MWIR/LWIR channels in place of VIIRS I4/I5.
+2. Recalibrate the BTD threshold for FireSat brightness-temperature
+   responses.
+3. Retrain the CNN branch on FireSat's 50 m patches.
+4. Validate against a small held-out FireSat dataset with known
+   ground truth (e.g., MTBS or CalFire perimeters for any fires
+   FireSat observes in 2025 or later).
+
+This is the experiment that would convert FireSight-IR from a
+research prototype on a proxy dataset to a candidate component for
+operational use.
+
+### 9.4 Open scientific questions
+
+Two questions the current work raises but does not answer:
+
+**Is BTD the right discriminant in humid regimes?** Western CONUS
+fire seasons are dry. In humid tropical fires, atmospheric water
+vapour attenuates both MWIR and LWIR but not equally, which shifts
+the BTD distribution for both wildfire and false-alarm pixels.
+Whether the 20 K labelling gate transfers, or needs region-specific
+recalibration, is an open question.
+
+**Can a model that does not see infrastructure proximity recover
+the labelling rule from spatial context?** The CNN branch sees a
+32x32 patch of brightness temperatures but no infrastructure
+features directly. If the surface branch were removed and the CNN
+were trained on patches large enough to include the industrial
+footprint (say, 128x128 instead of 32x32), could it learn to
+identify industrial signatures from the patch alone? This is a
+research question about how much spatial context is needed for
+false-alarm discrimination in the absence of explicit OSM
+features.
+
+---
+
+## 10. Conclusion
+
+This report presented FireSight-IR, a physics-informed four-branch
+neural network for wildfire and false-alarm pixel classification
+on VIIRS multispectral infrared data. The work was motivated by
+the false-alarm gap exposed in FireSat Protoflight first-light
+imagery (July 2025), where elevated MWIR and LWIR thermal
+signatures from gas flares, urban heat islands, and warm burn
+scars proved indistinguishable from genuine wildfires using
+conventional threshold algorithms.
+
+The pipeline trains on 1,149,722 VIIRS fire pixels across western
+CONUS from 2018 to 2022, with the 2023 fire season held out as a
+strict temporal validation year. On 2023, the trained model
+achieves 95.4% wildfire recall, 99.9% false-alarm recall, and a
+false-alarm AUC of 1.0000. The 4.6% wildfire miss rate
+concentrates near P(wildfire) = 0 and consists predominantly of
+low-confidence detections that the model classifies conservatively
+as non-fire, which is the operationally acceptable error direction
+for first-responder alerting.
+
+A controlled ablation study reframes the headline result. Removing
+the physics-informed loss terms reduces validation accuracy by
+0.43 percentage points; removing the ERA5 atmospheric branch
+actually improves accuracy by 0.42 points. Removing the surface
+branch (OSM industrial proximity, MODIS land cover, solar
+geometry) is catastrophic: false-alarm precision collapses from
+97.83% to 35.33%. The discriminative signal lives in the surface
+branch. The physics-informed loss is a soft regulariser on this
+dataset and region. The OSM `is_industrial` feature carries the
+labelling rule that the model recovers at inference time, which
+creates a partial circularity with the BTD-based labelling design
+documented in Section 3.6.
+
+The honest framing of the contribution: a reproducible end-to-end
+pipeline, a four-branch fusion architecture with explicit
+infrastructure-proximity features, and an ablation methodology
+that quantifies what each component contributes. The pipeline
+produces operationally meaningful metrics in the western CONUS
+regime. Transfer to FireSat-class data, to other geographic
+regimes, or to labelling rules that do not depend on OSM proximity
+requires additional work, sketched in Section 9.
+
+All artifacts are publicly available:
+
+* **Code and report:** [github.com/Ibekwemmanuel7/firesight-IR](https://github.com/Ibekwemmanuel7/firesight-IR)
+* **Trained model and ablation checkpoints:** [huggingface.co/emmanuelibekwe5525/firesight-ir](https://huggingface.co/emmanuelibekwe5525/firesight-ir)
+* **Live inference dashboard:** [firesight-ir.streamlit.app](https://firesight-ir.streamlit.app)
+
+---
+
+## References
+
+Earth Fire Alliance, Muon Space, & Google Research. (2025). FireSat
+first wildfire images. Press release, 23 July 2025.
+
+Friedl, M., & Sulla-Menashe, D. (2022). MODIS/Terra+Aqua Land Cover
+Type Yearly L3 Global 500m SIN Grid V061. NASA EOSDIS Land Processes
+DAAC.
+
+Ghali, R., & Akhloufi, M. A. (2023). Deep learning approaches for
+wildland fires using satellite remote sensing data: Detection,
+mapping, and prediction. *Fire*, 6(5), 192.
+
+Giglio, L., Descloitres, J., Justice, C. O., & Kaufman, Y. J. (2003).
+An enhanced contextual fire detection algorithm for MODIS. *Remote
+Sensing of Environment*, 87(2-3), 273-282.
+
+Hersbach, H., Bell, B., Berrisford, P., Hirahara, S., Horányi, A.,
+Muñoz-Sabater, J., et al. (2020). The ERA5 global reanalysis.
+*Quarterly Journal of the Royal Meteorological Society*, 146(730),
+1999-2049.
+
+Raissi, M., Perdikaris, P., & Karniadakis, G. E. (2019).
+Physics-informed neural networks: A deep learning framework for
+solving forward and inverse problems involving nonlinear partial
+differential equations. *Journal of Computational Physics*, 378,
+686-707.
+
+Schroeder, W., Oliva, P., Giglio, L., & Csiszar, I. A. (2014). The
+New VIIRS 375 m active fire detection data product: Algorithm
+description and initial assessment. *Remote Sensing of Environment*,
+143, 85-96.
+
+Van Arsdale, C., & Rothenberg, J. (2024). FireSat: A purpose-built
+satellite constellation for global wildfire detection. Google
+Research Blog.
+
+---
+
+## Appendix A. Complete feature catalogue
+
+The 42 input features used by FireSight-IR are listed below.
+Coverage column indicates the fraction of fire pixels for which the
+feature has non-zero, non-imputed values.
+
+**Table A1.** Complete feature catalogue.
+
+| Feature | Source | Description | Coverage |
+|---|---|---|---:|
+| BT_I4               | VIIRS I4 (3.74 µm)    | MWIR brightness temperature (K)                          | 100% |
+| BT_I5               | VIIRS I5 (11.45 µm)   | LWIR brightness temperature (K)                          | 100% |
+| BTD                 | Derived               | BT_I4 minus BT_I5 (K)                                    | 100% |
+| era5_t2m            | ERA5                  | 2 m air temperature (K)                                  | 100% |
+| era5_pbl            | ERA5                  | Boundary-layer height (m)                                | 100% |
+| era5_tcwv           | ERA5                  | Total column water vapour (kg m⁻²)                       | 100% |
+| era5_sp             | ERA5                  | Surface pressure (Pa)                                    | 100% |
+| era5_t_{1000,850,700,500,300}hPa | ERA5     | Air temperature at five pressure levels (K)              | 100% |
+| era5_q_{1000,850,700,500,300}hPa | ERA5     | Specific humidity at five pressure levels                | 100% |
+| beer_lambert_proxy  | Derived               | exp(-0.05 × TCWV) transmittance proxy                    | 100% |
+| atm_instability     | Derived               | T_850hPa minus T_500hPa (K)                              | 100% |
+| lc_forest           | MODIS MCD12Q1 v6.1    | Binary forest land-cover indicator                       | 100% |
+| lc_shrub            | MODIS MCD12Q1 v6.1    | Binary shrub indicator                                   | 100% |
+| lc_grassland        | MODIS MCD12Q1 v6.1    | Binary grassland indicator                               | 100% |
+| lc_cropland         | MODIS MCD12Q1 v6.1    | Binary cropland indicator                                | 100% |
+| lc_urban            | MODIS MCD12Q1 v6.1    | Binary urban indicator                                   | 100% |
+| lc_bare             | MODIS MCD12Q1 v6.1    | Binary bare-ground indicator                             | 100% |
+| lc_water            | MODIS MCD12Q1 v6.1    | Binary water indicator                                   | 100% |
+| lc_other            | MODIS MCD12Q1 v6.1    | Binary other-cover indicator                             | 100% |
+| dist_industrial_km  | OpenStreetMap         | Distance to nearest OSM industrial polygon (km)          | 100% |
+| dist_urban_km       | OpenStreetMap         | Distance to nearest urban area (km)                      | 100% |
+| dist_powerplant_km  | OpenStreetMap         | Distance to nearest power-plant point (km)               | 100% |
+| is_industrial       | OpenStreetMap         | Within 5 km of industrial polygon (0/1)                  | 100% |
+| is_urban            | MODIS LC              | Within urban land-cover polygon (0/1)                    | 100% |
+| sol_zen             | Computed              | Solar zenith angle (degrees)                             | 100% |
+| is_day              | Computed              | Daytime flag (0/1)                                       | 100% |
+| doy_sin, doy_cos    | Derived               | Sinusoidal encoding of day of year                       | 100% |
+| aod_3700nm          | Derived               | Aerosol-optical-depth proxy at 3.7 µm                    | 100% |
+| lifted_index        | Derived               | T_850hPa minus T_surface (K)                             | 100% |
+| bt_i4_anom_norm     | Derived               | Normalised BT_I4 anomaly                                 | 100% |
+| btd_anom_norm       | Derived               | Normalised BTD anomaly                                   | 100% |
+| firms_type          | VIIRS FIRMS           | FIRMS detection-type categorical code                    | 100% |
+| dnb_radiance        | VNP46A2               | Day/Night Band nighttime light radiance                  | 0% (download failed) |
+| dnb_is_persistent   | VNP46A2               | Persistent-light flag from DNB time series               | 0% (download failed) |
+| is_prior_burn_scar  | MTBS                  | Pixel within MTBS historical burn-scar perimeter         | 0% (download failed) |
+| burn_scar_age_years | MTBS                  | Years since burn scar at pixel                           | 0% (download failed) |
+
+Of the 42 features in the schema, 38 have full 100% real-data
+coverage. The four zero-coverage features (VIIRS DNB and MTBS
+burn-scar derivatives) are retained in the schema for future
+upgrades, as discussed in Section 8.2. The model receives zero
+inputs for these features at training and inference time.
+
+---
+
+## Appendix B. Reproducibility
+
+### B.1 Code and artifacts
+
+* **GitHub repository:** <https://github.com/Ibekwemmanuel7/firesight-IR>
+  Contains the full pipeline as Jupyter notebooks (one per module),
+  the `firesight_ir` Python package, figure-generation scripts, the
+  Streamlit dashboard, and this technical report.
+* **Hugging Face model:** <https://huggingface.co/emmanuelibekwe5525/firesight-ir>
+  Contains the trained checkpoint (`firesight_pinn_best.pt`,
+  epoch 23), the final-epoch checkpoint, the training log, the
+  three ablation checkpoints, and the model card.
+* **Live dashboard:** <https://firesight-ir.streamlit.app>
+  Streamlit Community Cloud deployment that downloads the
+  trained model from Hugging Face on first load and supports
+  inference on user-uploaded VIIRS parquets or a built-in synthetic
+  demo batch.
+
+### B.2 Compute
+
+Training was performed on Google Colab free tier with an NVIDIA T4
+GPU (16 GB). Per-epoch wall-clock time was approximately 26 minutes
+after the data pre-caching pipeline (Section 5.2) reduced batch
+loading from 19 s to under 0.5 s. Total training time was about
+13 GPU-hours, spread across multiple Colab sessions with auto-resume
+on disconnect.
+
+### B.3 Environment
+
+The project is tested against Python 3.10 to 3.12 with PyTorch 2.1+.
+Full dependency list is in `requirements.txt` at the repository
+root. Key versions:
+
+* `torch>=2.1`
+* `numpy>=1.24`, `pandas>=2.0`, `scipy>=1.11`
+* `h5py>=3.9`, `pyarrow>=14.0`, `netCDF4>=1.6`, `xarray>=2023.10`
+* `rasterio>=1.3`, `geopandas>=0.14`, `cartopy>=0.22`
+* `earthaccess>=0.7`, `cdsapi>=0.7`
+* `huggingface_hub>=0.20`, `streamlit>=1.30`
+
+### B.4 Random seeds
+
+`torch.manual_seed(42)` and `np.random.seed(42)` are set at the
+top of the training notebook. CUDA seeding is applied when AMP is
+enabled. Bit-exact reproducibility across hardware is not
+guaranteed because cuDNN uses non-deterministic algorithms by
+default. Re-runs produce qualitatively identical results within
+fractions of a percentage point on all reported metrics.
+
+### B.5 Data access
+
+All four data sources are publicly available with free
+registration:
+
+* **NASA FIRMS VIIRS:** <https://firms.modaps.eosdis.nasa.gov/>
+  (API key required; free registration)
+* **ECMWF ERA5:** <https://cds.climate.copernicus.eu/> (CDS API
+  account required; free registration)
+* **MODIS MCD12Q1 v6.1:** <https://lpdaac.usgs.gov/products/mcd12q1v061/>
+  (NASA Earthdata account required; free registration)
+* **OpenStreetMap:** <https://overpass-api.de/> (Overpass API; no
+  authentication required, rate-limited)
+
+The notebooks in `notebooks/` download data on first run. Total
+storage required for the full pipeline (raw downloads, processed
+parquets, HDF5 archive, and cache memmaps) is approximately 60 GB.
+
+---
+
+*End of report.*

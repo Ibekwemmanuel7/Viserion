@@ -38,6 +38,21 @@ _DEPRECATED_*
 __test_marker__*
 .gitignored_testfile
 
+# Personal documents (resumes, cover letters, application emails)
+# These belong in the working folder but never in the public repo.
+*Resume*
+*_Application_*
+Capacity_Application_*
+FireSight_technical*report.docx
+
+# Microsoft Office lock and temp files
+~$*
+*.tmp
+
+# Downloaded Drive zips
+figures/publication-*.zip
+data/*.zip
+
 # =============================================================================
 # Python
 # =============================================================================
