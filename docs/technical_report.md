@@ -1302,6 +1302,36 @@ by analyst review rather than by an OSM-proximity rule). A natural
 follow-up is to re-label the false-alarm class using only BTD
 without OSM proximity and re-run the experiment.
 
+**Follow-up (August 2026): the circularity, quantified.** The
+labelling rule was audited against ground truth independent of the
+model's input features: NIFC/WFIGS interagency fire perimeters for
+2023 (1,552 incidents, buffered 750 m for VIIRS geolocation slack).
+A validation pixel inside a buffered perimeter was assigned
+ground-truth *wildfire*; a pixel never inside any perimeter that
+recurred at the same ~500 m cell on three or more distinct days was
+assigned ground-truth *static false-alarm*; the remainder (24% of
+the validation year, dominated by small and unmapped burns) was
+excluded as ambiguous. On the 57,502 resolvable pixels, the
+labelling rule achieves false-alarm **precision 0.907** but
+**recall 0.386** against ground truth. The rule is precise but
+incomplete: 7,020 of 11,441 ground-truth static sources are missed,
+and 6,610 of them are labelled *wildfire* in the training data —
+persistent heat sources that lack a mapped OSM industrial polygon
+within 5 km or exceed the 20 K BTD gate. A classifier distilled
+from the same feature system reproduces the rule's profile almost
+exactly (FA precision 0.906, recall 0.387), confirming that models
+trained on these labels inherit both the rule's precision and its
+blind spot. The headline held-out metrics of Section 6 should
+therefore be read as agreement with the labelling regime; against
+perimeter-verified ground truth, false-alarm precision is
+approximately 0.91 and roughly 61% of real static sources go
+uncaught by context features alone. Temporal persistence — which
+requires no OSM coverage and no BTD threshold — captures the
+complement, indicating that context and persistence signals are
+complementary rather than redundant. The audit script and per-pixel
+ground-truth assignments are released alongside the FirePerim Live
+repository (`scripts/relabel_audit.py`).
+
 **Missing data sources.** Two data sources that were specified in
 the original project plan failed during the data-build phase and
 are zero-filled in the feature catalogue: VIIRS Day/Night Band
@@ -1324,6 +1354,24 @@ study quantifies what each branch contributes, but it does not
 answer the question of how much performance is attributable to the
 trained classifier versus a hand-coded rule with the same inputs.
 Future work should report a threshold-rule baseline at minimum.
+
+**Follow-up (August 2026): baselines run.** Three baselines were
+trained on the tabular (non-patch) features and evaluated on the
+identical 2023 temporal holdout. The threshold rule (wildfire if
+BTD > 20 K; false-alarm if BTD < 20 K and industrial) reaches
+false-alarm precision 0.993 and recall 1.000 against the labels but
+only 76.96% overall accuracy, because low-BTD wildfire pixels fall
+through to non-fire. Logistic regression reaches 60.2% accuracy.
+A gradient-boosted tree ensemble (HistGradientBoosting, 19
+live-computable features, ~10 seconds of CPU training) reaches
+96.32% accuracy, wildfire recall 96.02%, and false-alarm precision
+99.86% — matching or exceeding the full PINN on every held-out
+metric. This confirms the ablation's implication: on this labelling
+regime the discriminative signal is carried by the tabular context
+features, and the patch encoder, atmospheric branch, and
+physics-informed loss are not required to reach the reported
+performance. The gradient-boosted model is deployed as the live
+false-alarm screen in the companion FirePerim Live system.
 
 **Wall-clock and reproducibility.** Training was conducted on Colab
 free tier, which imposes session-length limits and uses cuDNN's
