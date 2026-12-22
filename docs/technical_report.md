@@ -18,7 +18,7 @@ M.Sc. Atmospheric Science, Texas A&M University
 
 May 2026
 
-* Code: <https://github.com/Ibekwemmanuel7/firesight-IR>
+* Code: <https://github.com/Ibekwemmanuel7/Viserion>
 * Model: <https://huggingface.co/emmanuelibekwe5525/firesight-ir>
 * Demo: <https://firesight-ir.streamlit.app>
 
@@ -1611,7 +1611,7 @@ requires additional work, sketched in Section 9.
 
 All artifacts are publicly available:
 
-* **Code and report:** [github.com/Ibekwemmanuel7/firesight-IR](https://github.com/Ibekwemmanuel7/firesight-IR)
+* **Code and report:** [github.com/Ibekwemmanuel7/Viserion](https://github.com/Ibekwemmanuel7/Viserion)
 * **Trained model and ablation checkpoints:** [huggingface.co/emmanuelibekwe5525/firesight-ir](https://huggingface.co/emmanuelibekwe5525/firesight-ir)
 * **Live inference dashboard:** [firesight-ir.streamlit.app](https://firesight-ir.streamlit.app)
 
@@ -1715,7 +1715,7 @@ inputs for these features at training and inference time.
 
 ### B.1 Code and artifacts
 
-* **GitHub repository:** <https://github.com/Ibekwemmanuel7/firesight-IR>
+* **GitHub repository:** <https://github.com/Ibekwemmanuel7/Viserion>
   Contains the full pipeline as Jupyter notebooks (one per module),
   the `firesight_ir` Python package, figure-generation scripts, the
   Streamlit dashboard, and this technical report.

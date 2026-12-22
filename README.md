@@ -13,9 +13,19 @@ The original catalogue contains 1,149,722 observations. Training used 858,910, a
 | BTD and industrial rule | 76.96% | 100.00% |
 | Thermal gradient boosting | 89.71% | 0.34% |
 | Thermal and surface gradient boosting | 97.29% | 99.71% |
-| Historical neural model, reported | 95.84% | ~99.9% |
+| [Original neural checkpoint replay](docs/checkpoint_replay.json) | 95.84% | 99.93% |
 
 The first three rows come from [the cache audit](docs/cache_audit.json). This experiment uses two thermal and up to 20 surface columns and differs from the historical 19-feature experiment. Surface context overlaps with the labeling rule. All eight land-cover columns were constant in the available cache. These scores cannot establish a benefit from land cover or independent fire detection.
+
+## Source verification
+
+The [annual audit](docs/provenance.json) matched all 1,149,722 archive records uniquely on date, granule and coordinates. Center I4 and BTD agreed within 0.001 K. Three historical labels differed from source labels. All 55,460 class-zero source observations had confidence code 7. They cannot establish performance on true background pixels.
+
+The [checkpoint replay](docs/checkpoint_replay.json) uses the recovered normalized neighborhoods for all 76,084 validation rows. It verifies historical label agreement only. The original data and weights are excluded from Git.
+
+## Does history help at new locations?
+
+A [chronological experiment](docs/temporal.json) trained on 2018–2022 and evaluated on 2023. Adding the number of prior detection days to I4 and BTD raised static-source recall from 0.56% to 73.71% overall. Among 63,632 observations in grid cells unseen during training, recall reached only 1.84%. A grid cell is a geographic approximation and can contain several sources. This comparison uses source labels, which depend on industrial context.
 
 ## Run locally
 

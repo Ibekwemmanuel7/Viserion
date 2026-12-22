@@ -1,3 +1,4 @@
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
@@ -80,7 +81,7 @@ def test_checkpoint(tmp_path):
 
 def test_dashboard():
     from streamlit.testing.v1 import AppTest
-    app = AppTest.from_file("dashboard/app.py").run(timeout=30)
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "dashboard/app.py")).run(timeout=30)
     assert not app.exception
     assert app.button[0].disabled
 
@@ -97,3 +98,26 @@ def test_retrain(tmp_path):
     assert Viserion.from_checkpoint(path).scaler_sha256
     with pytest.raises(FileExistsError):
         train(root)
+
+def test_prior_days_excludes_today_and_future():
+    from viserion.provenance import prior_days
+    rows = pd.DataFrame({"site":["a","b","a","a","a"],
+                         "date":["2023-04-02","2023-04-02","2023-04-01","2023-04-02","2023-04-05"]})
+    assert prior_days(rows).tolist() == [1,0,0,1,2]
+    assert prior_days(rows.iloc[:-1]).tolist() == [1,0,0,1]
+
+
+def test_replay_checks_alignment(tmp_path):
+    from viserion.replay import replay
+    frame, ids, patches = sample()
+    root = tmp_path/"run"
+    build(frame, ids, patches, root)
+    weights = root/"test.pt"
+    torch.save(Viserion().state_dict(),weights)
+    path = root/"cache/patches.npy"
+    assert replay(root,path,weights)["count"] == 1
+    bad = np.load(path)
+    bad[:,0] += 1
+    np.save(path,bad)
+    with pytest.raises(AssertionError):
+        replay(root,path,weights)

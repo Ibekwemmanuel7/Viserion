@@ -4,7 +4,7 @@ Viserion is a research classifier for existing VIIRS thermal detections in the w
 
 ## Labels and evidence
 
-Class 0 can include low-confidence detections. Its historical name, Non-fire, does not establish verified background. Class 1 is a wildfire candidate. Class 2 is a potential static source. Confidence, context and a 20 K BTD gate contribute to the weak labels. Some of these variables also enter the classifier. The extent of misalignment from matching coordinates within a year is unknown.
+All 55,460 class-zero source rows have confidence code 7. Its historical name, Non-fire, does not establish verified background. Class 1 is a wildfire candidate. Class 2 is a potential static source. Confidence, context and a 20 K BTD gate contribute to the weak labels. Some of these variables also enter the classifier. Exact date, granule and position matching found three label differences across the full cache. This check does not verify every contextual feature.
 
 The [historical report](technical_report.md) records a separate 2023 audit using 1,552 WFIGS incidents, a 750 m buffer and recurrence on at least three days at approximately 500 m. The rule had 90.7% precision and 38.6% recall for reference static sources. The distilled classifier had 90.6% and 38.7%. Neither result measures the neural checkpoint. Perimeters can include unburned sites and recurrence may include long-duration fires. About 24% of observations were excluded. The reference records and time matching needed to reproduce this audit are absent.
 

@@ -31,3 +31,17 @@ python -m viserion.train data/cache/run01 --epochs 10 --batch-size 128
 ```
 
 This new reference recipe uses AdamW, inverse training frequencies, the composite loss and validation macro recall for checkpoint selection. It requires all classes in train and validation. It leaves the test partition untouched. Keep best.pt with scalers/features.json. The dashboard verifies the scaler digest for these new checkpoints. This recipe does not reproduce the legacy training run.
+
+## Verify historical observations
+
+Run from the repository root with local files. Substitute your paths.
+
+```sh
+python -m viserion.provenance archive.h5 v2_parquets
+python -m viserion.replay patches.npy
+python -m viserion.temporal v2_parquets
+```
+
+The first command compares acquisition date, granule ID, float32 coordinates, labels and center thermal values with the legacy cache. Replay requires the normalized four-channel NPY array in original archive order and checks I4 and BTD centers before scoring. Both commands default to the local data directory.
+
+The temporal experiment reads viirs_fp_v2_YEAR.parquet for 2018–2023. It uses 0.005-degree grid cells, counts earlier distinct UTC dates only, and permits history from earlier validation days. Observations from the same day cannot count each other. The unseen subset excludes cells present in 2018–2022. Coverage gaps and adjacent cells can distort recurrence. All results use heuristic labels.

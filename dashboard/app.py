@@ -12,8 +12,10 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from viserion import CLASS_NAMES, Viserion, predict
+from viserion import Viserion, predict
 from viserion.features import COLUMNS, aligned_rows, decisions, normalize, transform
+
+CLASS_NAMES = ("Low confidence", "Wildfire candidate", "Potential static source")
 
 st.set_page_config(page_title="Viserion | Thermal observations", layout="wide")
 st.title("Viserion")
@@ -47,7 +49,7 @@ with audit:
     choice = st.selectbox("Inspect confusion matrix", list(names), format_func=names.get)
     st.caption("Rows are historical labels. Columns are predictions on 76,084 validation observations.")
     st.dataframe(pd.DataFrame(d[choice]["confusion"], index=CLASS_NAMES, columns=CLASS_NAMES))
-    st.caption("15 of 20 surface features were constant. Historical auxiliary targets were scaled incorrectly. See docs/MODEL_CARD.md.")
+    st.caption("Every class-zero source row had confidence code 7. These are unverified detections. 15 of 20 surface features were constant. Historical auxiliary targets were scaled incorrectly. See docs/MODEL_CARD.md.")
 
 with screen:
     model_path = Path(os.getenv("MODEL_PATH", ROOT / "models/firesight_pinn_best.pt"))

@@ -1,0 +1,116 @@
+{
+  "2018": {
+    "total": 197013,
+    "unique_matches": 197013,
+    "center_disagreements": 0,
+    "label_disagreements": 1,
+    "class_zero": 9478,
+    "class_zero_confidence_7": 9478,
+    "all_missing": [
+      "lc_forest",
+      "lc_shrub",
+      "lc_grassland",
+      "lc_cropland",
+      "lc_urban",
+      "lc_bare",
+      "lc_water",
+      "lc_other",
+      "dnb_radiance"
+    ]
+  },
+  "2019": {
+    "total": 62576,
+    "unique_matches": 62576,
+    "center_disagreements": 0,
+    "label_disagreements": 0,
+    "class_zero": 3868,
+    "class_zero_confidence_7": 3868,
+    "all_missing": [
+      "lc_forest",
+      "lc_shrub",
+      "lc_grassland",
+      "lc_cropland",
+      "lc_urban",
+      "lc_bare",
+      "lc_water",
+      "lc_other",
+      "dnb_radiance"
+    ]
+  },
+  "2020": {
+    "total": 358026,
+    "unique_matches": 358026,
+    "center_disagreements": 0,
+    "label_disagreements": 0,
+    "class_zero": 18157,
+    "class_zero_confidence_7": 18157,
+    "all_missing": [
+      "lc_forest",
+      "lc_shrub",
+      "lc_grassland",
+      "lc_cropland",
+      "lc_urban",
+      "lc_bare",
+      "lc_water",
+      "lc_other",
+      "dnb_radiance"
+    ]
+  },
+  "2021": {
+    "total": 357975,
+    "unique_matches": 357975,
+    "center_disagreements": 0,
+    "label_disagreements": 1,
+    "class_zero": 16049,
+    "class_zero_confidence_7": 16049,
+    "all_missing": [
+      "lc_forest",
+      "lc_shrub",
+      "lc_grassland",
+      "lc_cropland",
+      "lc_urban",
+      "lc_bare",
+      "lc_water",
+      "lc_other",
+      "dnb_radiance"
+    ]
+  },
+  "2022": {
+    "total": 98048,
+    "unique_matches": 98048,
+    "center_disagreements": 0,
+    "label_disagreements": 1,
+    "class_zero": 4351,
+    "class_zero_confidence_7": 4351,
+    "all_missing": [
+      "lc_forest",
+      "lc_shrub",
+      "lc_grassland",
+      "lc_cropland",
+      "lc_urban",
+      "lc_bare",
+      "lc_water",
+      "lc_other",
+      "dnb_radiance"
+    ]
+  },
+  "2023": {
+    "total": 76084,
+    "unique_matches": 76084,
+    "center_disagreements": 0,
+    "label_disagreements": 0,
+    "class_zero": 3557,
+    "class_zero_confidence_7": 3557,
+    "all_missing": [
+      "lc_forest",
+      "lc_shrub",
+      "lc_grassland",
+      "lc_cropland",
+      "lc_urban",
+      "lc_bare",
+      "lc_water",
+      "lc_other",
+      "dnb_radiance"
+    ]
+  }
+}
