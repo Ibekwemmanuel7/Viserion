@@ -46,3 +46,9 @@ streamlit>=1.45
 
 # ── Utilities ────────────────────────────────────────────────────────────────
 tqdm>=4.66
+
+# Dated perimeter experiment and model distribution
+pyproj>=3.5
+safetensors>=0.4
+requests>=2.31
+pyhdf>=0.11

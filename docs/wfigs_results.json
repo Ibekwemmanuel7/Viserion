@@ -1,0 +1,117 @@
+{
+  "target": "Dated WFIGS associations vs recurring outside-perimeter proxies",
+  "years": {
+    "2021": {
+      "reference_counts": {
+        "1": 320710,
+        "-1": 28559,
+        "0": 8706
+      },
+      "snapshot_sha256": "a2b5c22867a090018fa331066890c7f8aae7e94c2abad2ee8fee634811bdedd3"
+    },
+    "2022": {
+      "reference_counts": {
+        "1": 76953,
+        "-1": 11888,
+        "0": 9207
+      },
+      "snapshot_sha256": "13336d57e710a15d0a924dfe3a0d707ece0718ae9d198f257a06f828f3efa312"
+    },
+    "2023": {
+      "reference_counts": {
+        "1": 40960,
+        "-1": 23813,
+        "0": 11311
+      },
+      "snapshot_sha256": "447dd5a360b6bfa250d6938fc261c243eeb6611664c176ce527ea566413c0393"
+    }
+  },
+  "train_per_class": 8706,
+  "losses": [
+    0.29691222723587996,
+    0.17912791097353115,
+    0.15225385411865214,
+    0.14805137453861356,
+    0.13481119523702503
+  ],
+  "calibration_2022": [
+    0.8076297825433604,
+    2.310882159923288
+  ],
+  "features": [
+    "era5_t2m",
+    "era5_pbl",
+    "era5_sp",
+    "era5_t_850hPa",
+    "era5_q_850hPa",
+    "dist_powerplant_km",
+    "dist_industrial_km",
+    "sol_zen",
+    "is_day",
+    "BT_I4",
+    "BT_I5",
+    "BTD",
+    "view_zen"
+  ],
+  "test_2023": {
+    "model": {
+      "wildfire_rows": 40960,
+      "recurring_rows": 11311,
+      "wildfire_recall": 0.975390625,
+      "recurring_recall": 0.6964017328264521,
+      "recurring_alerts": 3434,
+      "abstentions": 0,
+      "events": 404,
+      "events_detected": 366,
+      "first_day_detected": 363
+    },
+    "wildfire_cluster_95": [
+      0.9599364398058754,
+      0.9857233310700856
+    ],
+    "recurring_cluster_95": [
+      0.6534464505062508,
+      0.7338086151070716
+    ],
+    "original": {
+      "wildfire_rows": 40960,
+      "recurring_rows": 11311,
+      "wildfire_recall": 0.921533203125,
+      "recurring_recall": 0.39430642737158517,
+      "recurring_alerts": 6208,
+      "abstentions": 3451,
+      "events": 404,
+      "events_detected": 380,
+      "first_day_detected": 369
+    },
+    "source_rule": {
+      "wildfire_rows": 40960,
+      "recurring_rows": 11311,
+      "wildfire_recall": 0.9548583984375,
+      "recurring_recall": 0.3878525329325435,
+      "recurring_alerts": 6517,
+      "abstentions": 1876,
+      "events": 404,
+      "events_detected": 389,
+      "first_day_detected": 384
+    },
+    "model_unseen_cells": {
+      "wildfire_rows": 40507,
+      "recurring_rows": 3034,
+      "wildfire_recall": 0.9753869701533069,
+      "recurring_recall": 0.3632168754119974,
+      "recurring_alerts": 1932,
+      "abstentions": 0,
+      "events": 403,
+      "events_detected": 365,
+      "first_day_detected": 363
+    },
+    "roc_auc": 0.901867493393461,
+    "raw_brier": 0.1021794443433132,
+    "calibrated_brier": 0.07115566035960877,
+    "transmission_proxy_mae": 0.10753411660778057,
+    "observed_days": 183,
+    "unresolved_predicted_positive": 18180
+  },
+  "weights_sha256": "d95d792db9c3c2420370e3cd57d1a5a28181949ce491b17b0ec2bdfbcfc330d5"
+}

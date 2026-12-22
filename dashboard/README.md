@@ -1,3 +1,11 @@
+# Viserion binary research release
+
+See the [dated evaluation](../docs/WFIGS.md) for the reference definition, event-level trade-offs and calibration limits. The binary research model is separate from the legacy three-class interface. The dashboard displays dated results and retains legacy uploads. Use the CLI for binary inference.
+
+Run `python -m viserion.binary observations.parquet raw_patches.npz scores.csv`. Supply unique string observation_id values and raw features in the units used by the VIIRS tables (see [FEATURES](../viserion/wfigs.py)). Use era5_t2m, era5_pbl, era5_sp, era5_t_850hPa, era5_q_850hPa, dist_powerplant_km, dist_industrial_km, sol_zen, is_day, BT_I4, BT_I5, BTD and view_zen. Supply an NPZ with matching observation_id strings and patches shaped (N,4,32,32) in I4 K, I5 K, BTD K and mask order. The mask is ignored. The packaged safetensors file contains the weights, training scales and logistic calibration. Scores describe the resolved reference task only. Do not use them to suppress emergency alerts.
+
+## Historical materials
+
 # Viserion dashboard
 
 Run `python -m streamlit run dashboard/app.py` from the repository root. Review the evidence tab without a model. Classification needs trusted local artifacts. MODEL_PATH defaults to models/firesight_pinn_best.pt and SCALERS_PATH defaults to data/scalers/feature_scalers_v2.json. Set both for another compatible release.

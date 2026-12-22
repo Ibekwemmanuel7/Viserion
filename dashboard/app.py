@@ -20,8 +20,8 @@ CLASS_NAMES = ("Low confidence", "Wildfire candidate", "Potential static source"
 st.set_page_config(page_title="Viserion | Thermal observations", layout="wide")
 st.title("Viserion")
 st.caption("VIIRS thermal anomaly research · Western United States · 2018–2023")
-st.warning("Research only. The model learned heuristic labels. Scores are uncalibrated and unsuitable for emergency decisions.")
-audit, screen = st.tabs(["Validation evidence", "Classify observations"])
+st.warning("Research only. Reference labels include recurring-source proxies. Unsuitable for emergency decisions.")
+audit, screen = st.tabs(["Validation evidence", "Legacy classification"])
 
 
 @st.cache_resource
@@ -30,12 +30,20 @@ def load_model(path, modified):
 
 
 with audit:
-    st.subheader("What the labels measure")
-    st.markdown("The historical rule recovered **38.6%** of recurring static-source observations in a separate perimeter and recurrence audit. That number describes the rule. The neural checkpoint still needs independent evaluation.")
-    a, b, c = st.columns(3)
-    a.metric("Resolved observations", "57,502")
-    b.metric("Static observations missed", "7,020 / 11,441")
-    c.metric("Excluded as ambiguous", "24%")
+    st.subheader("Dated WFIGS comparison · 2023")
+    evidence = json.loads((ROOT / "docs/wfigs_results.json").read_text())
+    metrics = evidence["test_2023"]
+    st.write("The binary model trained on 2021 observations and used 2022 for calibration. The 2023 comparison covers dated wildfire associations and recurring sites outside buffered perimeters.")
+    st.caption("23,813 unresolved rows were excluded. The 404 incidents are those with eligible detections. Recurrence does not establish an industrial source.")
+    rows = []
+    for key, label in [("model","Retrained binary"), ("original","Original three-class"), ("source_rule","Historical labels")]:
+        m = metrics[key]
+        rows.append({"Model":label,"Wildfire recall":f"{m['wildfire_recall']:.2%}",
+            "Recurrence recall":f"{m['recurring_recall']:.2%}",
+            "First observed day":f"{m['first_day_detected']} / {m['events']}",
+            "Abstentions":m["abstentions"]})
+    st.dataframe(pd.DataFrame(rows), hide_index=True)
+    st.caption("Run python -m viserion.binary for the new model. The upload tab retains the legacy classifier.")
     st.subheader("Agreement with historical labels")
     d = json.loads((ROOT / "docs/cache_audit.json").read_text(encoding="utf-8-sig"))
     names = {"rule":"Threshold rule", "thermal":"Thermal tree ensemble",
@@ -64,7 +72,7 @@ with screen:
     wf = st.slider("Minimum wildfire score", .50, .99, .50)
     fa = st.slider("Minimum static-source score", .50, .99, .50)
     st.caption("A winning wildfire or static-source score below its threshold becomes Unresolved. Changing a threshold requires rerunning classification.")
-    if st.button("Classify observations", disabled=not (ready and features and images)):
+    if st.button("Legacy classification", disabled=not (ready and features and images)):
         try:
             frame = (pd.read_csv(features, dtype={"observation_id":str}) if features.name.lower().endswith(".csv")
                      else pd.read_parquet(features))

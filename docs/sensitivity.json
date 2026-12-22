@@ -1,0 +1,17 @@
+{
+  "0": {
+    "rows": 4096,
+    "flips": 0,
+    "max_score_change": 0.0
+  },
+  "-2": {
+    "rows": 4096,
+    "flips": 171,
+    "max_score_change": 0.652360726667217
+  },
+  "2": {
+    "rows": 4096,
+    "flips": 117,
+    "max_score_change": 0.6918392975166652
+  }
+}

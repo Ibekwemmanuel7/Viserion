@@ -2,9 +2,23 @@
 
 Viserion studies whether satellite infrared measurements and geographic context can distinguish wildfire candidates from recurring thermal sources. It screens existing VIIRS observations. It has not been validated for emergency response, full-scene ignition detection or FireSat imagery.
 
-**The key result is a gap in the labels.** A retrospective perimeter and recurrence audit found that the historical labeling rule identified just **38.6%** of reference static-source observations. It missed 7,020 of 11,441. That audit covered 57,502 observations and left about 24% unresolved. Independent performance of the original neural checkpoint is still unknown.
+## Dated WFIGS validation
 
-## What we measured
+[Read the study](docs/WFIGS.md) · [Download binary model](models/viserion_binary.safetensors) · [Inspect metrics](docs/wfigs_results.json)
+
+The retrained neural model identified **97.54% of wildfire-associated rows** and **69.64% of recurring-source proxies** on the resolved 2023 subset. It identified 366 of 404 eligible incidents, below the original model's 380. A tree ensemble with recovered MODIS land cover identified 383. Around 31% of rows lacked an adequate reference. Unseen-site recurrence recall remains weak.
+
+Run the new model locally with raw VIIRS patches and a Parquet table. See [model inputs](models/README.md).
+
+```sh
+python -m viserion.binary observations.parquet raw_patches.npz scores.csv
+```
+
+## Historical weak-label experiments
+
+**The key result is a gap in the labels.** A retrospective perimeter and recurrence audit found that the historical labeling rule identified just **38.6%** of reference static-source observations. It missed 7,020 of 11,441. That audit covered 57,502 observations and left about 24% unresolved. The dated comparison above now includes the original checkpoint.
+
+### What we measured
 
 The original catalogue contains 1,149,722 observations. Training used 858,910, a random test split used 214,728 and 2023 validation used 76,084. The random split may contain related events across partitions. The validation year informed checkpoint selection.
 

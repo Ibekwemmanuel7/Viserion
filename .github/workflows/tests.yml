@@ -9,5 +9,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-      - run: python -m pip install numpy h5py pandas scikit-learn streamlit matplotlib pytest
+      - run: python -m pip install numpy h5py shapely pyproj safetensors pandas scikit-learn streamlit matplotlib pytest
       - run: python -m pytest -q tests
