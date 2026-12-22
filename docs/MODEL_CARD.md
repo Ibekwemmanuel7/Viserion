@@ -1,3 +1,7 @@
+# Primary model · MODIS ensemble
+
+The [portable ensemble](../models/portable/) includes three XGBoost members and a versioned decision policy. Use [the evaluation protocol](../docs/PORTABLE.md) for geographic scope, temporal partitions, limitations and reproduction. [Held-out results](../docs/holdout.json) show stronger incident coverage but lower recurrence recall in unfamiliar cells. For research only. The earlier binary model below remains available.
+
 # Viserion binary research release
 
 See the [dated evaluation](../docs/WFIGS.md) for the reference definition, event-level trade-offs and calibration limits. The binary research model is separate from the legacy three-class interface. The dashboard displays dated results and retains legacy uploads. Use the CLI for binary inference.

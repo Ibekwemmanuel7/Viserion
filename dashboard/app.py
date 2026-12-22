@@ -13,20 +13,75 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from viserion import Viserion, predict
+from viserion.portable import MODEL, REQUIRED, persistent, score
 from viserion.features import COLUMNS, aligned_rows, decisions, normalize, transform
 
 CLASS_NAMES = ("Low confidence", "Wildfire candidate", "Potential static source")
 
 st.set_page_config(page_title="Viserion | Thermal observations", layout="wide")
 st.title("Viserion")
-st.caption("VIIRS thermal anomaly research · Western United States · 2018–2023")
+st.caption("VIIRS thermal anomaly research · Western United States · 2018–2025")
 st.warning("Research only. Reference labels include recurring-source proxies. Unsuitable for emergency decisions.")
-audit, screen = st.tabs(["Validation evidence", "Legacy classification"])
+seasons, primary, audit, screen = st.tabs(["2024–2025 validation", "MODIS screening", "Earlier studies", "Legacy classification"])
 
 
 @st.cache_resource
 def load_model(path, modified):
     return Viserion.from_checkpoint(path)
+
+
+with primary:
+    st.subheader("MODIS ensemble · Screen a season or overpass")
+    st.info("The cutoff is 0.27 for most sites and 0.995 near historically persistent sites. Real fires can occur close to these sites. Review both sides of the cutoff.")
+    st.write("Supply complete S-NPP granules within 32–49° N and 125–109° W. The model counts nearby detections within each granule. A filtered subset changes its scores.")
+    st.caption("Use 2019 MODIS IGBP codes 1–17, temperatures in K, power in MW and angles in degrees. Scores are ranking values, not probabilities.")
+    st.download_button("Download input template", pd.DataFrame(columns=REQUIRED).to_csv(index=False), "viserion_overpass.csv")
+    source = st.file_uploader("VIIRS detections with MODIS context",type=["csv","parquet"],key="portable")
+    if st.button("Score complete granules",disabled=source is None,type="primary"):
+        try:
+            frame = (pd.read_csv(source) if source.name.lower().endswith(".csv") else pd.read_parquet(source))
+            rule = json.loads((MODEL/"policy.json").read_text())
+            frame["score"], frame["candidate"] = score(frame)
+            frame["near_historical_site"] = persistent(frame,rule["persistent_cells"])
+            frame["cutoff"] = np.where(frame.near_historical_site,rule["persistent_cutoff"],rule["cutoff"])
+            st.metric("Candidate observations",f"{frame.candidate.sum():,} of {len(frame):,}")
+            st.caption("Candidate counts are individual pixels. Below-threshold detections can still be real fires.")
+            st.dataframe(frame.sort_values("score",ascending=False),hide_index=True)
+            st.download_button("Download scores",frame.to_csv(index=False),"viserion_ensemble.csv",on_click="ignore")
+        except Exception as exc:
+            st.error(f"Scoring stopped. {exc}")
+
+with seasons:
+    report = json.loads((ROOT/"docs/holdout.json").read_text())
+    st.subheader("Later seasons · Dated WFIGS comparison")
+    year,area = st.columns([1,2])
+    selected = year.selectbox("Fire season",["2025","2024"])
+    areas = {"all":"All observations","reserved_blocks":"Reserved 100 km blocks",
+             "new_cells":"500 m cells absent in 2021–2023",
+             "reserved_without_history":"Reserved blocks away from persistent sites"}
+    region = area.selectbox("Geographic subset",list(areas),format_func=areas.get)
+    record = report[selected]
+    stats = record[region]
+    st.caption(f"Season totals · {record['granules']:,} acquisitions · {record['rows']:,} detections · {record['unresolved']:,} unresolved and excluded from reference metrics")
+    with st.expander(f"Catalog gaps · {len(record['missing_catalog_days'])} dates"):
+        st.write(", ".join(record["missing_catalog_days"]))
+        st.caption("No matching acquisition was returned by NASA for these dates. Fire activity is unknown.")
+    m = stats["ensemble"]
+    c = stats["control"]
+    for col,key,title in zip(st.columns(2),["events_detected","first_day_detected"],["Incidents identified","First observed day"]):
+        col.metric(title,f"{m[key]:,} / {m['events']:,}",f"{m[key]-c[key]:+} vs control")
+    for col,key,title in zip(st.columns(2),["wildfire_recall","recurring_recall"],["Wildfire row recall","Recurring proxy recall"]):
+        col.metric(title,f"{m[key]:.2%}",f"{100*(m[key]-c[key]):+.2f} pp vs control")
+    if region in ("new_cells","reserved_without_history"):
+        st.warning("The ensemble catches more wildfire incidents here but rejects fewer recurring proxies than the control. Review these candidates manually.")
+    else:
+        st.caption("Check the new-cell subset before extrapolating to unfamiliar locations. Recurrent-source screening is weaker there.")
+    st.caption("Control uses one row-weighted MODIS tree ensemble at 0.50. The full policy combines three models and uses geographic history. Subset counts include only incidents observed in the selected subset.")
+    st.dataframe(pd.DataFrame([{"Method":name,"Wildfire rows":r["wildfire_rows"],
+        "Recurring rows":r["recurring_rows"],"Recurring rows flagged":r["recurring_alerts"]}
+        for name,r in stats.items()]),hide_index=True)
+    st.info("First day means the first eligible VIIRS observation date within the subset. WFIGS perimeters do not identify the ignition time. Recurring sites outside mapped perimeters are proxy negatives, not confirmed industrial sources.")
+    st.download_button("Download evaluation JSON",json.dumps(report,indent=2),"viserion_holdout.json")
 
 
 with audit:

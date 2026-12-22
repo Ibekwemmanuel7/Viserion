@@ -20,18 +20,12 @@ THERMAL = ["BT_I4","BT_I5","BTD","view_zen"]
 FEATURES = ATM+SURFACE+THERMAL
 
 
-def references(frame, features, radius=750):
+def references(frame, features, radius=750, *, prepared=None):
     x,y = PROJ(frame.longitude.values,frame.latitude.values)
     points = shapely.points(x,y)
-    geoms, events = [], []
-    for feature in features:
-        p = feature["properties"]
-        if p["attr_IncidentTypeCategory"] != "WF" or not feature["geometry"]:
-            continue
-        g = transform(PROJ,shape(feature["geometry"]))
-        geoms.append(shapely.make_valid(g).buffer(radius))
-        events.append(p)
+    geoms, events = buffered(features,radius) if prepared is None else prepared
     e = pd.DataFrame(events)
+    # Dated membership is evaluated after the spatial query.
     def dates(field):
         return pd.to_datetime(e[field], unit="ms", utc=True).dt.normalize()
     start = dates("attr_FireDiscoveryDateTime")
@@ -83,10 +77,26 @@ def prepare(archive,tables,year):
     print(year,frame.reference.value_counts().to_dict(),frame.incident.nunique(),flush=True)
 
 
-if __name__=="__main__":
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive",type=Path)
     parser.add_argument("tables",type=Path)
     args = parser.parse_args()
     for year in (2023,2022,2021):
         prepare(args.archive,args.tables,year)
+
+
+def buffered(features, radius=750):
+    geoms, events = [], []
+    for feature in features:
+        p = feature["properties"]
+        if p["attr_IncidentTypeCategory"] != "WF" or not feature["geometry"]:
+            continue
+        g = transform(PROJ,shape(feature["geometry"]))
+        geoms.append(shapely.make_valid(g).buffer(radius))
+        events.append(p)
+    return geoms,events
+
+
+if __name__=="__main__":
+    main()

@@ -35,7 +35,7 @@ cdsapi>=0.7        # ERA5 from Copernicus CDS
 matplotlib>=3.8
 
 # ── Tabular ML baselines (optional) ──────────────────────────────────────────
-xgboost>=2.0
+xgboost>=3.2,<4
 lightgbm>=4.0
 
 # ── Hugging Face Hub (model download / upload) ───────────────────────────────

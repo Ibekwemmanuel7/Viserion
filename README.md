@@ -2,13 +2,28 @@
 
 Viserion studies whether satellite infrared measurements and geographic context can distinguish wildfire candidates from recurring thermal sources. It screens existing VIIRS observations. It has not been validated for emergency response, full-scene ignition detection or FireSat imagery.
 
-## Dated WFIGS validation
+## Primary model · MODIS ensemble
+
+[Study protocol](docs/PORTABLE.md) · [Held-out results](docs/holdout.json) · [Published ensemble](models/portable/) · [Dashboard](dashboard/README.md)
+
+Viserion now uses three gradient-boosted tree models with MODIS context, nearby detections and a frozen history of persistent sites. The models fit 2021–22 observations. We chose thresholds on 2023 and evaluated them unchanged in 2024 and 2025.
+
+| May–October | Eligible incidents identified | Control | First eligible day | Recurring proxy recall |
+|---|---:|---:|---:|---:|
+| 2024 | 661 / 679 | 609 / 679 | 658 / 679 | 84.58% |
+| 2025 | 494 / 505 | 460 / 505 | 494 / 505 | 77.04% |
+
+These are incidents with at least one eligible VIIRS observation linked to a dated WFIGS perimeter. Across both years 35,261 rows lacked a reference. The control uses one row-weighted tree ensemble and the same inputs. On previously unseen cells, incident detection improved but recurring-source recall fell to 28.21% and 16.82% respectively. Review unfamiliar locations manually. No operational alerting use is recommended.
+
+Run the dashboard with `python -m streamlit run dashboard/app.py`. For a complete overpass table, use `python -m viserion.portable observations.parquet scored.csv`.
+
+## Earlier neural model · Dated WFIGS validation
 
 [Read the study](docs/WFIGS.md) · [Download binary model](models/viserion_binary.safetensors) · [Inspect metrics](docs/wfigs_results.json)
 
 The retrained neural model identified **97.54% of wildfire-associated rows** and **69.64% of recurring-source proxies** on the resolved 2023 subset. It identified 366 of 404 eligible incidents, below the original model's 380. A tree ensemble with recovered MODIS land cover identified 383. Around 31% of rows lacked an adequate reference. Unseen-site recurrence recall remains weak.
 
-Run the new model locally with raw VIIRS patches and a Parquet table. See [model inputs](models/README.md).
+Run the earlier neural model locally with raw VIIRS patches and a Parquet table. See [model inputs](models/README.md).
 
 ```sh
 python -m viserion.binary observations.parquet raw_patches.npz scores.csv

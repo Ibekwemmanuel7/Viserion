@@ -45,5 +45,8 @@ def fetch(year, out):
 
 
 if __name__ == "__main__":
-    for y in (2023,2022,2021):
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("years",type=int,nargs="*",default=[2023,2022,2021])
+    for y in parser.parse_args().years:
         fetch(y,Path("data/raw"))
