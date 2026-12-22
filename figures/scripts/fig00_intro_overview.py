@@ -2,9 +2,9 @@
 Fig 1.0 — Introduction data-sources overview
 ============================================
 
-Section 1 narrative figure for FireSight-IR.
+Section 1 narrative figure for Viserion.
 Four panels on the western CONUS study domain showing the four data
-streams that feed the FireSight-IR pipeline:
+streams that feed the Viserion pipeline:
 
     A. VIIRS fire pixels coloured by FRP
     B. ERA5 atmospheric water vapour (TCWV) — August 2020
@@ -394,7 +394,7 @@ panel_C_modis(axes[1, 0], modis_da, uv)
 panel_D_osm  (axes[1, 1], osm_lat, osm_lon)
 
 fig.suptitle(
-    'FireSight-IR  ·  Multi-source data inputs  ·  Western CONUS, 2018–2023',
+    'Viserion  ·  Multi-source data inputs  ·  Western CONUS, 2018–2023',
     fontsize=13, y=0.96, x=0.5, ha='center', weight='bold')
 
 # Save (don't use bbox='tight' — it crops the suptitle)

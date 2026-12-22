@@ -1,4 +1,7 @@
-# FireSight-IR
+# Viserion historical technical report
+
+> This report preserves the original claims for traceability. The [current model card](MODEL_CARD.md) supersedes them. Validation measures agreement with weak labels. Low-confidence detections may occupy class 0. The original implementation contains five convolutions. The available cache has constant land-cover fields and scaled auxiliary targets. The August audit and baseline updates appear in Section 8.
+
 
 A physics-informed neural network pipeline for wildfire detection and false-alarm rejection on satellite multispectral infrared data.
 
@@ -23,7 +26,7 @@ May 2026
 
 ## Abstract
 
-This work presents FireSight-IR, a physics-informed neural network
+This work presents Viserion, a physics-informed neural network
 pipeline for classifying satellite-derived fire pixel detections into
 three classes: wildfire, false-alarm, and non-fire. The system is
 built as a software response to the false-alarm gap exposed in FireSat
@@ -204,7 +207,7 @@ context.
 
 ![Figure 1.0](../figures/publication/fig00_intro_overview.png)
 
-**Figure 1.0.** Multi-source data inputs for FireSight-IR. Panel A:
+**Figure 1.0.** Multi-source data inputs for Viserion. Panel A:
 VIIRS active fire detections 2018 to 2023, coloured by Fire Radiative
 Power on a log scale. Panel B: ERA5 total column water vapour for
 August 2020 (representative of peak fire-season conditions). Panel C:
@@ -315,7 +318,7 @@ data alone is ambiguous.
 
 ### 2.4 Where this work sits
 
-FireSight-IR is positioned at the intersection of three lines of
+Viserion is positioned at the intersection of three lines of
 work. It uses VIIRS data as a publicly available analogue for
 FireSat-class observations, building on the MWIR/LWIR detection
 heritage of Giglio et al. (2003) and Schroeder et al. (2014). It
@@ -372,7 +375,7 @@ density markers.
 
 ![Figure 1.1](../figures/publication/fig01_study_area.png)
 
-**Figure 1.1.** FireSight-IR study domain on a western CONUS Albers
+**Figure 1.1.** Viserion study domain on a western CONUS Albers
 Equal Area projection. The dark blue rectangle delineates the
 inclusive bounding box (130 to 100 W longitude, 30 to 52 N latitude).
 Light gray dots mark ERA5 reanalysis grid centres on a 1 degree
@@ -606,7 +609,7 @@ pixels, validation 76,084 pixels, grand total 1,149,722 pixels.
 
 ### 4.1 Multi-branch design
 
-FireSight-IR uses a four-branch fusion architecture in which each
+Viserion uses a four-branch fusion architecture in which each
 physically distinct data stream is encoded by its own subnetwork
 before the branch outputs are concatenated and fused for the final
 classification. The four branches process spatial IR patches with a
@@ -637,7 +640,7 @@ The full architecture is shown in Figure 3.1.
 
 ![Figure 3.1](../figures/publication/fig31_architecture.png)
 
-**Figure 3.1.** FireSight-IR architecture. Four branches encode
+**Figure 3.1.** Viserion architecture. Four branches encode
 physically distinct input streams in parallel: a convolutional
 encoder over multispectral IR patches (orange), a residual MLP over
 ERA5 atmospheric state (blue), a residual MLP over MODIS land cover
@@ -1263,7 +1266,7 @@ acceptable only because the wildfire precision of 99.87% means the
 flagged detections that reach the operator are almost always real.
 
 These metrics suggest that a FireSat-class operational pipeline
-could use a FireSight-IR-style discriminator as a second-stage
+could use a Viserion-style discriminator as a second-stage
 filter on the raw thermal anomaly stream, with the discriminator's
 P(wildfire) score either thresholded (producing binary
 flagged-or-not labels) or passed through directly to support
@@ -1535,7 +1538,7 @@ Section 8.3 should be executed:
    ground truth (e.g., MTBS or CalFire perimeters for any fires
    FireSat observes in 2025 or later).
 
-This is the experiment that would convert FireSight-IR from a
+This is the experiment that would convert Viserion from a
 research prototype on a proxy dataset to a candidate component for
 operational use.
 
@@ -1565,7 +1568,7 @@ features.
 
 ## 10. Conclusion
 
-This report presented FireSight-IR, a physics-informed four-branch
+This report presented Viserion, a physics-informed four-branch
 neural network for wildfire and false-alarm pixel classification
 on VIIRS multispectral infrared data. The work was motivated by
 the false-alarm gap exposed in FireSat Protoflight first-light
@@ -1655,7 +1658,7 @@ Research Blog.
 
 ## Appendix A. Complete feature catalogue
 
-The 42 input features used by FireSight-IR are listed below.
+The 42 input features used by Viserion are listed below.
 Coverage column indicates the fraction of fire pixels for which the
 feature has non-zero, non-imputed values.
 

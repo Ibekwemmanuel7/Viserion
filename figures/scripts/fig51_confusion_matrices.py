@@ -2,7 +2,7 @@
 Fig 5.1 — Confusion matrices (validation + test)
 ================================================
 
-Section 7 (Results) figure for FireSight-IR.
+Section 7 (Results) figure for Viserion.
 Two side-by-side confusion matrices:
   · Left  — 2023 held-out validation (76,084 pixels)
   · Right — 2018–2022 test set       (~214,728 pixels)
@@ -139,7 +139,7 @@ def main():
     cb.set_label('Row-normalised fraction', fontsize=9)
     cb.ax.tick_params(labelsize=8)
 
-    fig.suptitle('FireSight-IR  ·  Confusion matrices',
+    fig.suptitle('Viserion  ·  Confusion matrices',
                  fontsize=12, fontweight='bold', y=0.97)
 
     fig.set_facecolor('white')

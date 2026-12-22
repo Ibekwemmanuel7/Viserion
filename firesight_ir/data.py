@@ -2,7 +2,7 @@
 firesight_ir.data
 =================
 
-PyTorch Dataset for FireSight-IR. Reads pre-cached numpy memmaps for
+PyTorch Dataset for Viserion. Reads pre-cached numpy memmaps for
 fast iteration on Colab. The memmap caches are produced by the feature
 engineering notebook from the master HDF5 archive.
 
@@ -23,7 +23,7 @@ PathLike = Union[str, Path]
 
 
 class FireSightDataset(Dataset):
-    """Dataset over the pre-cached FireSight-IR memmaps.
+    """Dataset over the pre-cached Viserion memmaps.
 
     Parameters
     ----------
@@ -65,7 +65,7 @@ class FireSightDataset(Dataset):
         zero_srf: bool = False,
         zero_derived: bool = False,
     ):
-        self.indices = np.sort(np.asarray(indices))
+        self.indices = np.asarray(indices)
         self.augment = augment
         self.zero_atm = zero_atm
         self.zero_srf = zero_srf

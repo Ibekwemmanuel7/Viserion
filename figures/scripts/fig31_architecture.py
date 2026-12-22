@@ -2,7 +2,7 @@
 Fig 3.1 — System architecture diagram
 ======================================
 
-Section 5 (Methodology) figure for FireSight-IR.
+Section 5 (Methodology) figure for Viserion.
 Block diagram of the 4-branch fusion PINN.
 
 Total trainable parameters: 202,228.
@@ -103,7 +103,7 @@ ax.set_aspect('equal'); ax.axis('off')
 
 # Title
 ax.text(50, 107,
-        'FireSight-IR  ·  Multi-branch physics-informed neural architecture',
+        'Viserion  ·  Multi-branch physics-informed neural architecture',
         ha='center', va='center', fontsize=13, fontweight='bold')
 ax.text(50, 103.5,
         'Total trainable parameters: 202,228',

@@ -2,7 +2,7 @@
 Fig 5.3 — P(wildfire) probability histogram
 ============================================
 
-Section 7 (Results) headline figure for FireSight-IR.
+Section 7 (Results) headline figure for Viserion.
 Distribution of the model's wildfire-probability score P(wildfire) on the
 2023 validation set, stratified by true class. The non-overlap between
 the wildfire and false-alarm distributions is the geometric proof of
@@ -143,7 +143,7 @@ def main():
     ax.grid(True, axis='y', alpha=0.35, color=PALETTE['grid'], zorder=0)
     ax.spines['top'].set_visible(False)
     ax.spines['right'].set_visible(False)
-    ax.set_title('FireSight-IR  ·  Wildfire-probability score distribution by true class\n'
+    ax.set_title('Viserion  ·  Wildfire-probability score distribution by true class\n'
                  'Validation set, 2023 (n = '
                  f'{len(p_wf_nf) + len(p_wf_wf) + len(p_wf_fa):,} pixels)',
                  loc='left', fontsize=11)

@@ -2,7 +2,7 @@
 firesight_ir.inference
 ======================
 
-Convenience wrappers for running the trained FireSight-IR model on new
+Convenience wrappers for running the trained Viserion model on new
 data without going through the full notebook pipeline.
 
 Public surface:
@@ -92,6 +92,13 @@ def predict(
             f"Inputs disagree on N: patches={len(patches_t)}, atm={len(atm_t)}, "
             f"srf={len(srf_t)}, derived={len(derived_t)}"
         )
+
+    if batch_size <= 0:
+        raise ValueError("batch_size must be positive")
+    if n == 0:
+        return (np.empty(0, dtype=np.int64),
+                np.empty((0, len(CLASS_NAMES)), dtype=np.float32),
+                np.empty(0, dtype=np.float32))
 
     logits_chunks = []
     trans_chunks = []

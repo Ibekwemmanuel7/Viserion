@@ -2,7 +2,7 @@
 05_export_to_huggingface.py
 ============================
 
-Upload the trained FireSight-IR model to Hugging Face Hub.
+Upload the trained Viserion model to Hugging Face Hub.
 
 What gets pushed:
   * firesight_pinn_best.pt        : main trained checkpoint (epoch 23)

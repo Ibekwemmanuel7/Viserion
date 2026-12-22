@@ -2,7 +2,7 @@
 Fig 6.1 — Ablation metric comparison
 =====================================
 
-Section 8 (Ablation) figure for FireSight-IR.
+Section 8 (Ablation) figure for Viserion.
 2x2 grid of bar charts comparing four model variants on four key metrics:
   · Validation accuracy
   · Wildfire recall
@@ -134,7 +134,7 @@ def main():
         ax.spines['right'].set_visible(False)
         ax.set_title(f'{letter}.  {mname}', loc='left', fontsize=10.5)
 
-    fig.suptitle('FireSight-IR  ·  Ablation comparison  ·  '
+    fig.suptitle('Viserion  ·  Ablation comparison  ·  '
                  '2023 validation metrics',
                  fontsize=12, fontweight='bold', y=0.97)
     fig.set_facecolor('white')

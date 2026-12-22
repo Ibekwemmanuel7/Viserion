@@ -171,8 +171,22 @@ class FireSightPINN(nn.Module):
         kwargs are forwarded to the constructor (n_atm, n_srf, n_derived,
         n_classes, dropout). Defaults match the trained checkpoint.
         """
-        ckpt = torch.load(path, map_location=map_location, weights_only=False)
+        import numpy as np
+
+        # Legacy NumPy 2 checkpoints contain scalar metrics alongside tensors.
+        def scalar(dtype, data):
+            if dtype.kind not in "fiu" or not isinstance(data, bytes):
+                raise ValueError("Unexpected checkpoint scalar")
+            return np.frombuffer(data, dtype=dtype).item()
+
+        scalar.__qualname__ = "scalar"
+        scalar.__module__ = "numpy._core.multiarray"
+        with torch.serialization.safe_globals([
+            scalar, np.dtype, type(np.dtype("float64")), type(np.dtype("float32"))
+        ]):
+            ckpt = torch.load(path, map_location=map_location, weights_only=True)
         model = cls(**kwargs)
+        model.scaler_sha256 = ckpt.get("scaler_sha256")
         state = (
             ckpt["model_state_dict"]
             if isinstance(ckpt, dict) and "model_state_dict" in ckpt

@@ -2,7 +2,7 @@
 Fig 1.1 — Study area co-location map
 ====================================
 
-Publication-quality figure for FireSight-IR Section 2 (Data).
+Publication-quality figure for Viserion Section 2 (Data).
 Shows the western CONUS study domain with ERA5 0.25° grid and OSM
 industrial zones overlaid on state boundaries.
 
@@ -186,7 +186,7 @@ ax.legend(handles=handles, loc='lower left', bbox_to_anchor=(0.005, 0.005),
           handlelength=1.5, borderpad=0.5, labelspacing=0.4)
 
 ax.set_title(
-    f'FireSight-IR Study Domain  ·  Western CONUS  ·  2018–2023\n'
+    f'Viserion Study Domain  ·  Western CONUS  ·  2018–2023\n'
     f'{abs(LON_MIN)}° to {abs(LON_MAX)}° W,  {LAT_MIN}° to {LAT_MAX}° N    '
     f'ERA5 {ERA5_RESOLUTION}° atmospheric grid    OSM industrial proximity',
     fontsize=10, pad=10, loc='left')

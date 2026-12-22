@@ -2,7 +2,7 @@
 Fig 2.2: Train/validation/test split visualization (v2)
 ========================================================
 
-Section 3.7 figure for FireSight-IR.
+Section 3.7 figure for Viserion.
 
 Shows the temporal-holdout split design:
   * 2018 to 2022: stratified 80/20 train/test

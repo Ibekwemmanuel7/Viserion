@@ -2,7 +2,7 @@
 Fig 5.2 — ROC curves (per class)
 =================================
 
-Section 7 (Results) figure for FireSight-IR.
+Section 7 (Results) figure for Viserion.
 One-vs-rest ROC curves for each of the three classes on the 2023
 held-out validation set and the 2018–2022 test set.
 
@@ -104,7 +104,7 @@ def main():
     draw_roc(ax_test, test_labels, test_probs,
              'B.  Test — 2018–2022 (random 20%)')
 
-    fig.suptitle('FireSight-IR  ·  Per-class ROC curves (one-vs-rest)',
+    fig.suptitle('Viserion  ·  Per-class ROC curves (one-vs-rest)',
                  fontsize=12, fontweight='bold', y=1.00)
     fig.tight_layout(rect=[0, 0, 1, 0.96])
     fig.set_facecolor('white')

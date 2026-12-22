@@ -2,7 +2,7 @@
 Fig 4.1 — Training curves and loss-component breakdown
 =======================================================
 
-Section 6 (Training) figure for FireSight-IR.
+Section 6 (Training) figure for Viserion.
 
 Top panel:
   · Training and validation loss across 30 epochs (left y-axis)
@@ -195,7 +195,7 @@ def main():
                      '(λ-weighted contributions)',
                      loc='left', fontsize=11)
 
-    fig.suptitle('FireSight-IR  ·  Training dynamics over 30 epochs',
+    fig.suptitle('Viserion  ·  Training dynamics over 30 epochs',
                  fontsize=12, fontweight='bold', y=0.995)
 
     pdf = OUTPUT_DIR / 'fig41_training_curves.pdf'

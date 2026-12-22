@@ -10,7 +10,7 @@ scipy>=1.11
 scikit-learn>=1.3
 
 # ── Deep learning ────────────────────────────────────────────────────────────
-torch>=2.1
+torch>=2.6
 # (CUDA wheel pinning is environment-specific. On Colab T4, pip installs the
 # matching wheel automatically.)
 
@@ -42,7 +42,7 @@ lightgbm>=4.0
 huggingface_hub>=0.20
 
 # ── Dashboard (optional) ─────────────────────────────────────────────────────
-streamlit>=1.30
+streamlit>=1.45
 
 # ── Utilities ────────────────────────────────────────────────────────────────
 tqdm>=4.66

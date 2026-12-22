@@ -2,7 +2,7 @@
 firesight_ir.losses
 ===================
 
-Composite physics-informed loss used to train FireSight-IR.
+Composite physics-informed loss used to train Viserion.
 
     L_total = L_CE
             + lambda_BL * L_BeerLambert
@@ -54,7 +54,7 @@ TCWV_BL_COEFFICIENT: float = 0.05
 
 
 class PINNLoss(nn.Module):
-    """Composite physics-informed loss for FireSight-IR.
+    """Composite physics-informed loss for Viserion.
 
     Parameters
     ----------
@@ -111,6 +111,8 @@ class PINNLoss(nn.Module):
         labels: torch.Tensor,
         aux: torch.Tensor,
     ):
+        if not torch.isfinite(aux).all() or ((aux[:, 2] < 0) | (aux[:, 2] > 1)).any():
+            raise ValueError("Expected finite auxiliary features and unscaled transmittance in [0, 1]")
         L_ce = self.ce(logits, labels)
         L_bl = self.mse(transmittance, aux[:, 2:3])
 

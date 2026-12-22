@@ -1,5 +1,5 @@
 """
-FireSight-IR
+Viserion
 ============
 
 A physics-informed neural network for wildfire detection and false-alarm

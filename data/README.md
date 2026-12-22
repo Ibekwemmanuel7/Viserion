@@ -1,6 +1,6 @@
 # Data
 
-Raw and processed datasets used by FireSight-IR. The contents of this
+Raw and processed datasets used by Viserion. The contents of this
 folder are gitignored because they are large (tens of GB across all
 modules) and are reproducible from public sources.
 

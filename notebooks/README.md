@@ -1,6 +1,8 @@
+> Historical notebooks only. Use the [Viserion builder](../scripts/README.md) for new archives. Original cells can overwrite historical caches and use ambiguous coordinate joins and scaled physics targets.
+
 # Notebooks
 
-Canonical pipeline notebooks for FireSight-IR. One notebook per module in
+Canonical pipeline notebooks for Viserion. One notebook per module in
 the data/training/analysis pipeline. Older iterations have been moved to
 [`legacy/`](legacy/) for reference.
 
