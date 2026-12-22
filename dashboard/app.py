@@ -13,7 +13,8 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from viserion import Viserion, predict
-from viserion.portable import MODEL, REQUIRED, persistent, score
+from viserion.portable import MODEL, REQUIRED, persistent
+from viserion.repeat import screen as screen_repeats
 from viserion.features import COLUMNS, aligned_rows, decisions, normalize, transform
 
 CLASS_NAMES = ("Low confidence", "Wildfire candidate", "Potential static source")
@@ -22,7 +23,7 @@ st.set_page_config(page_title="Viserion | Thermal observations", layout="wide")
 st.title("Viserion")
 st.caption("VIIRS thermal anomaly research · Western United States · 2018–2025")
 st.warning("Research only. Reference labels include recurring-source proxies. Unsuitable for emergency decisions.")
-seasons, primary, audit, screen = st.tabs(["2024–2025 validation", "MODIS screening", "Earlier studies", "Legacy classification"])
+seasons, primary, industrial, audit, screen = st.tabs(["Original validation", "MODIS screening", "Repeat & industrial audit", "Earlier studies", "Legacy classification"])
 
 
 @st.cache_resource
@@ -35,16 +36,28 @@ with primary:
     st.info("The cutoff is 0.27 for most sites and 0.995 near historically persistent sites. Real fires can occur close to these sites. Review both sides of the cutoff.")
     st.write("Supply complete S-NPP granules within 32–49° N and 125–109° W. The model counts nearby detections within each granule. A filtered subset changes its scores.")
     st.caption("Use 2019 MODIS IGBP codes 1–17, temperatures in K, power in MW and angles in degrees. Scores are ranking values, not probabilities.")
-    st.download_button("Download input template", pd.DataFrame(columns=REQUIRED).to_csv(index=False), "viserion_overpass.csv")
+    st.caption("For repeat screening add a UTC date column and include earlier complete granules from the same year. Omit date for the fixed historical lookup only. Retain the baseline flag and inspect the repeat queue.")
+    st.download_button("Download input template", pd.DataFrame(columns=["date",*REQUIRED]).to_csv(index=False), "viserion_overpass.csv")
     source = st.file_uploader("VIIRS detections with MODIS context",type=["csv","parquet"],key="portable")
     if st.button("Score complete granules",disabled=source is None,type="primary"):
         try:
             frame = (pd.read_csv(source) if source.name.lower().endswith(".csv") else pd.read_parquet(source))
             rule = json.loads((MODEL/"policy.json").read_text())
-            frame["score"], frame["candidate"] = score(frame)
+            if "date" in frame and frame.date.isna().all():
+                frame = frame.drop(columns="date")
+            if "date" not in frame:
+                st.info("No dates supplied. Within-season repeat checks are disabled.")
+            results = screen_repeats(frame)
+            frame[results.columns] = results
             frame["near_historical_site"] = persistent(frame,rule["persistent_cells"])
             frame["cutoff"] = np.where(frame.near_historical_site,rule["persistent_cutoff"],rule["cutoff"])
-            st.metric("Candidate observations",f"{frame.candidate.sum():,} of {len(frame):,}")
+            for col,title,count in zip(st.columns(3),["Original candidates","Priority queue","Repeat review"],
+                                       [frame.baseline.sum(),frame.candidate.sum(),frame.repeat_review.sum()]):
+                col.metric(title,f"{count:,}")
+            st.warning("Wildfire detections can enter repeat review. Do not discard this queue.")
+            if frame.repeat_review.any():
+                with st.expander("Inspect repeat detections"):
+                    st.dataframe(frame[frame.repeat_review],hide_index=True)
             st.caption("Candidate counts are individual pixels. Below-threshold detections can still be real fires.")
             st.dataframe(frame.sort_values("score",ascending=False),hide_index=True)
             st.download_button("Download scores",frame.to_csv(index=False),"viserion_ensemble.csv",on_click="ignore")
@@ -83,6 +96,31 @@ with seasons:
     st.info("First day means the first eligible VIIRS observation date within the subset. WFIGS perimeters do not identify the ignition time. Recurring sites outside mapped perimeters are proxy negatives, not confirmed industrial sources.")
     st.download_button("Download evaluation JSON",json.dumps(report,indent=2),"viserion_holdout.json")
 
+
+with industrial:
+    evidence = json.loads((ROOT/"docs/industrial.json").read_text())
+    st.subheader("Repeat review · 2024–2025 replay")
+    st.write("The screening rule preserves original flags and separates isolated repeat detections for review. It cannot improve screening on a first visit without historical information.")
+    st.warning("301 wildfire-associated observations entered review. Incident and first-day detection totals stayed unchanged. Historical replay cannot guarantee future performance.")
+    subset = st.radio("Location history",["unseen","absent_2018_23","all"],
+        format_func={"unseen":"Absent in 2021–23","absent_2018_23":"Absent in 2018–23 and away from prior sites","all":"All locations"}.get)
+    rows = []
+    for y in ("2024","2025"):
+        a = evidence[y][subset]
+        rows.append({"Season":y,"Recurring proxies":a["recurring"],"Original flags":a["before"],
+                     "Priority flags":a["after"],"Moved to review":a["before"]-a["after"]})
+    st.dataframe(pd.DataFrame(rows),hide_index=True)
+    st.subheader("Independent facility check")
+    st.markdown("[EPA reporting inventory](https://www.epa.gov/ghgreporting/data-sets) · 497 point emitters. Only unique facility matches outside buffered wildfire perimeters count. Proximity cannot establish the cause of a thermal signal.")
+    radius = st.select_slider("Facility match radius (m)",[375,500,750],value=500)
+    rows = []
+    for y in ("2024","2025"):
+        a = evidence[y][str(radius)][subset]
+        rows.append({"Season":y,"Facilities":a["sites"],"Nearby observations":a["rows"],
+                     "Original flags":a["before"],"Priority flags":a["after"],"Facilities changed":a["sites_changed"]})
+    st.dataframe(pd.DataFrame(rows),hide_index=True)
+    st.caption("At 500 m the 30 matches in cells absent in 2021–23 showed no reduction in flags. Different radii can exclude ambiguous matches.")
+    st.download_button("Download industrial replay",json.dumps(evidence,indent=2),"industrial.json")
 
 with audit:
     st.subheader("Dated WFIGS comparison · 2023")

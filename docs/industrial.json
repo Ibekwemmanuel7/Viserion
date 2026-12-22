@@ -1,0 +1,375 @@
+{
+  "epa_url": "https://www.epa.gov/system/files/other-files/2024-10/2023_data_summary_spreadsheets.zip",
+  "epa_sha256": "895349c8008b7962dba68659c8187cec6b340d68be84ccb3f0e7fb6037bf8345",
+  "facilities": 497,
+  "2024": {
+    "baseline": {
+      "wildfire_rows": 138787,
+      "recurring_rows": 8740,
+      "wildfire_recall": 0.9968945218212081,
+      "recurring_recall": 0.845766590389016,
+      "recurring_alerts": 1348,
+      "abstentions": 0,
+      "events": 679,
+      "events_detected": 661,
+      "first_day_detected": 658
+    },
+    "updated": {
+      "wildfire_rows": 138787,
+      "recurring_rows": 8740,
+      "wildfire_recall": 0.9950571739428045,
+      "recurring_recall": 0.8789473684210526,
+      "recurring_alerts": 1058,
+      "abstentions": 0,
+      "events": 679,
+      "events_detected": 661,
+      "first_day_detected": 658
+    },
+    "unseen": {
+      "recurring": 1365,
+      "before": 980,
+      "after": 928,
+      "unresolved_review": 62
+    },
+    "all": {
+      "recurring": 8740,
+      "before": 1348,
+      "after": 1058,
+      "unresolved_review": 75
+    },
+    "outside_prior_index": {
+      "recurring": 1333,
+      "before": 965,
+      "after": 928,
+      "unresolved_review": 50
+    },
+    "absent_2018_23": {
+      "recurring": 1218,
+      "before": 879,
+      "after": 843,
+      "unresolved_review": 48
+    },
+    "wildfire_rows_to_review": 255,
+    "review_count": 620,
+    "new_cell_incidents": {
+      "baseline": {
+        "wildfire_rows": 136839,
+        "recurring_rows": 1365,
+        "wildfire_recall": 0.9986261226697067,
+        "recurring_recall": 0.28205128205128205,
+        "recurring_alerts": 980,
+        "abstentions": 0,
+        "events": 674,
+        "events_detected": 657,
+        "first_day_detected": 654
+      },
+      "candidate": {
+        "wildfire_rows": 136839,
+        "recurring_rows": 1365,
+        "wildfire_recall": 0.9967918502766024,
+        "recurring_recall": 0.3201465201465201,
+        "recurring_alerts": 928,
+        "abstentions": 0,
+        "events": 674,
+        "events_detected": 657,
+        "first_day_detected": 654
+      }
+    },
+    "375": {
+      "all": {
+        "rows": 1917,
+        "sites": 53,
+        "before": 14,
+        "after": 5,
+        "sites_changed": 1
+      },
+      "unseen": {
+        "rows": 11,
+        "sites": 9,
+        "before": 2,
+        "after": 2,
+        "sites_changed": 0
+      },
+      "outside_prior_index": {
+        "rows": 6,
+        "sites": 4,
+        "before": 2,
+        "after": 2,
+        "sites_changed": 0
+      },
+      "absent_2018_23": {
+        "rows": 6,
+        "sites": 4,
+        "before": 2,
+        "after": 2,
+        "sites_changed": 0
+      },
+      "no_prior_days": {
+        "rows": 48,
+        "sites": 40,
+        "before": 3,
+        "after": 3,
+        "sites_changed": 0
+      }
+    },
+    "500": {
+      "all": {
+        "rows": 2328,
+        "sites": 63,
+        "before": 18,
+        "after": 9,
+        "sites_changed": 1
+      },
+      "unseen": {
+        "rows": 15,
+        "sites": 11,
+        "before": 4,
+        "after": 4,
+        "sites_changed": 0
+      },
+      "outside_prior_index": {
+        "rows": 8,
+        "sites": 4,
+        "before": 4,
+        "after": 4,
+        "sites_changed": 0
+      },
+      "absent_2018_23": {
+        "rows": 8,
+        "sites": 4,
+        "before": 4,
+        "after": 4,
+        "sites_changed": 0
+      },
+      "no_prior_days": {
+        "rows": 58,
+        "sites": 47,
+        "before": 6,
+        "after": 6,
+        "sites_changed": 0
+      }
+    },
+    "750": {
+      "all": {
+        "rows": 2983,
+        "sites": 69,
+        "before": 18,
+        "after": 18,
+        "sites_changed": 0
+      },
+      "unseen": {
+        "rows": 36,
+        "sites": 26,
+        "before": 12,
+        "after": 12,
+        "sites_changed": 0
+      },
+      "outside_prior_index": {
+        "rows": 24,
+        "sites": 16,
+        "before": 12,
+        "after": 12,
+        "sites_changed": 0
+      },
+      "absent_2018_23": {
+        "rows": 22,
+        "sites": 15,
+        "before": 11,
+        "after": 11,
+        "sites_changed": 0
+      },
+      "no_prior_days": {
+        "rows": 75,
+        "sites": 57,
+        "before": 12,
+        "after": 12,
+        "sites_changed": 0
+      }
+    }
+  },
+  "2025": {
+    "baseline": {
+      "wildfire_rows": 79888,
+      "recurring_rows": 10839,
+      "wildfire_recall": 0.9993490887242139,
+      "recurring_recall": 0.7703662699511025,
+      "recurring_alerts": 2489,
+      "abstentions": 0,
+      "events": 505,
+      "events_detected": 494,
+      "first_day_detected": 494
+    },
+    "updated": {
+      "wildfire_rows": 79888,
+      "recurring_rows": 10839,
+      "wildfire_recall": 0.9987732825956339,
+      "recurring_recall": 0.8040409631884861,
+      "recurring_alerts": 2124,
+      "abstentions": 0,
+      "events": 505,
+      "events_detected": 494,
+      "first_day_detected": 494
+    },
+    "unseen": {
+      "recurring": 2503,
+      "before": 2082,
+      "after": 1930,
+      "unresolved_review": 36
+    },
+    "all": {
+      "recurring": 10839,
+      "before": 2489,
+      "after": 2124,
+      "unresolved_review": 47
+    },
+    "outside_prior_index": {
+      "recurring": 2473,
+      "before": 2072,
+      "after": 1928,
+      "unresolved_review": 34
+    },
+    "absent_2018_23": {
+      "recurring": 2421,
+      "before": 2041,
+      "after": 1899,
+      "unresolved_review": 32
+    },
+    "wildfire_rows_to_review": 46,
+    "review_count": 458,
+    "new_cell_incidents": {
+      "baseline": {
+        "wildfire_rows": 79071,
+        "recurring_rows": 2503,
+        "wildfire_recall": 0.9993929506392989,
+        "recurring_recall": 0.16819816220535358,
+        "recurring_alerts": 2082,
+        "abstentions": 0,
+        "events": 501,
+        "events_detected": 491,
+        "first_day_detected": 491
+      },
+      "candidate": {
+        "wildfire_rows": 79071,
+        "recurring_rows": 2503,
+        "wildfire_recall": 0.9988111950019603,
+        "recurring_recall": 0.2289252896524171,
+        "recurring_alerts": 1930,
+        "abstentions": 0,
+        "events": 501,
+        "events_detected": 491,
+        "first_day_detected": 491
+      }
+    },
+    "375": {
+      "all": {
+        "rows": 2253,
+        "sites": 62,
+        "before": 15,
+        "after": 7,
+        "sites_changed": 3
+      },
+      "unseen": {
+        "rows": 13,
+        "sites": 10,
+        "before": 2,
+        "after": 2,
+        "sites_changed": 0
+      },
+      "outside_prior_index": {
+        "rows": 12,
+        "sites": 9,
+        "before": 2,
+        "after": 2,
+        "sites_changed": 0
+      },
+      "absent_2018_23": {
+        "rows": 11,
+        "sites": 8,
+        "before": 2,
+        "after": 2,
+        "sites_changed": 0
+      },
+      "no_prior_days": {
+        "rows": 57,
+        "sites": 49,
+        "before": 7,
+        "after": 7,
+        "sites_changed": 0
+      }
+    },
+    "500": {
+      "all": {
+        "rows": 2857,
+        "sites": 75,
+        "before": 20,
+        "after": 12,
+        "sites_changed": 3
+      },
+      "unseen": {
+        "rows": 15,
+        "sites": 12,
+        "before": 2,
+        "after": 2,
+        "sites_changed": 0
+      },
+      "outside_prior_index": {
+        "rows": 13,
+        "sites": 10,
+        "before": 2,
+        "after": 2,
+        "sites_changed": 0
+      },
+      "absent_2018_23": {
+        "rows": 12,
+        "sites": 9,
+        "before": 2,
+        "after": 2,
+        "sites_changed": 0
+      },
+      "no_prior_days": {
+        "rows": 68,
+        "sites": 58,
+        "before": 10,
+        "after": 10,
+        "sites_changed": 0
+      }
+    },
+    "750": {
+      "all": {
+        "rows": 3690,
+        "sites": 73,
+        "before": 17,
+        "after": 15,
+        "sites_changed": 2
+      },
+      "unseen": {
+        "rows": 24,
+        "sites": 20,
+        "before": 4,
+        "after": 4,
+        "sites_changed": 0
+      },
+      "outside_prior_index": {
+        "rows": 20,
+        "sites": 16,
+        "before": 4,
+        "after": 4,
+        "sites_changed": 0
+      },
+      "absent_2018_23": {
+        "rows": 19,
+        "sites": 15,
+        "before": 4,
+        "after": 4,
+        "sites_changed": 0
+      },
+      "no_prior_days": {
+        "rows": 79,
+        "sites": 66,
+        "before": 12,
+        "after": 12,
+        "sites_changed": 0
+      }
+    }
+  }
+}

@@ -1,5 +1,12 @@
 # Viserion
 
+## Repeat review
+
+The MODIS upload tab and portable CLI now preserve the original `baseline` flag and split it into priority `candidate` and `repeat_review`. Inspect both queues. Add UTC `date` values and complete earlier granules from one season to enable prior-day checks. Without dates only the fixed historical checks run. The existing `portable.score` API and original validation tab retain the baseline. Use `viserion.repeat.screen` for both queues.
+
+The [industrial audit](docs/INDUSTRIAL.md) found fewer priority flags on recurring proxies in previously unseen cells. Incident and first-day hits were unchanged, but 301 wildfire-associated rows moved to review. The small unseen EPA facility subset showed no reduction. Do not discard repeat detections.
+
+
 Viserion studies whether satellite infrared measurements and geographic context can distinguish wildfire candidates from recurring thermal sources. It screens existing VIIRS observations. It has not been validated for emergency response, full-scene ignition detection or FireSat imagery.
 
 ## Primary model · MODIS ensemble

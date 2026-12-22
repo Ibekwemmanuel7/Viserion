@@ -90,5 +90,7 @@ if __name__=="__main__":
     parser.add_argument("output",type=Path)
     args = parser.parse_args()
     data = pd.read_parquet(args.table)
-    data["score"],data["candidate"] = score(data)
+    from .repeat import screen
+    results = screen(data)
+    data[results.columns] = results
     data.to_csv(args.output,index=False,mode="x")

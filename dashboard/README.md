@@ -1,5 +1,12 @@
 # Viserion dashboard
 
+## Repeat review
+
+The MODIS upload tab and portable CLI now preserve the original `baseline` flag and split it into priority `candidate` and `repeat_review`. Inspect both queues. Add UTC `date` values and complete earlier granules from one season to enable prior-day checks. Without dates only the fixed historical checks run. The existing `portable.score` API and original validation tab retain the baseline. Use `viserion.repeat.screen` for both queues.
+
+The [industrial audit](../docs/INDUSTRIAL.md) found fewer priority flags on recurring proxies in previously unseen cells. Incident and first-day hits were unchanged, but 301 wildfire-associated rows moved to review. The small unseen EPA facility subset showed no reduction. Do not discard repeat detections.
+
+
 Run `python -m streamlit run dashboard/app.py` at the repository root. The dashboard opens with the 2024–25 comparison. Select either season and compare all observations, reserved blocks, new cells, or reserved areas away from historical sites.
 
 Use **MODIS screening** for CSV or Parquet uploads. Download the template first. Supply complete S-NPP granules clipped to the study extent. Each granule_id must identify exactly one acquisition. Provide latitude, longitude, igbp (2019 MODIS LC_Type1 codes 1–17), BT_I4, BT_I5, BT_I4_bg, BT_I5_bg, MAD_I4, MAD_I5, frp_mw, sol_zen and view_zen. Temperatures and deviations are in K, angles in degrees and power in MW. Missing granule neighbors will change scores. The dashboard cannot confirm that uploaded granules are complete.
