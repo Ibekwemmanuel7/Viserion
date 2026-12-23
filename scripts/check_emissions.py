@@ -32,9 +32,14 @@ def check(row):
 
 
 if __name__=="__main__":
+    import sys
+    facility = "--facility" in sys.argv
     folders = ["viirs_test/2024","viirs_test/2025","july_sample/2026","late_sample/2026"]
-    cases = pd.concat([pd.read_csv(Path("data/raw")/f/"new_checks.csv") for f in folders])
+    if facility:
+        folders.append("early_sample/2026")
+    filename = "facility_checks.csv" if facility else "new_checks.csv"
+    cases = pd.concat([pd.read_csv(Path("data/raw")/f/filename) for f in folders])
     with ThreadPoolExecutor(4) as pool:
         rows = list(pool.map(check,cases.itertuples()))
     print(len(rows),[r for r in rows if r["reports"]])
-    Path("docs/emissions_checks.json").write_text(json.dumps(rows,indent=2)+"\n")
+    Path("docs/facility_checks.json" if facility else "docs/emissions_checks.json").write_text(json.dumps(rows,indent=2)+"\n")

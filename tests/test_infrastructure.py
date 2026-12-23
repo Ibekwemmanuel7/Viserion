@@ -146,3 +146,46 @@ def test_emissions_release():
             for metric in ("wildfire_recall","events_detected","first_day_detected"):
                 assert path["before"][metric]==path["after"][metric]
     assert data["Aug-Oct"]["first_registry"]["single"]["after"]==16
+
+
+def test_facility_review_guards(monkeypatch):
+    from scipy.spatial import cKDTree
+    frame = observations().assign(sol_zen=110., frp_mw=1.5)
+    monkeypatch.setattr(infra, "fractions", lambda d: (np.full(len(d), .01), np.full(len(d), .01)))
+    ev = infra.assess(frame)
+    xy = infra.spatial(frame)[0]
+    monkeypatch.setattr(infra,"reporting_tree",lambda: cKDTree(xy[:1]))
+    assert infra.facility_review(frame,ev,[.4,.5])[1].tolist()==[True,False]
+    for changed in (frame.assign(sol_zen=60),frame.assign(frp_mw=34),frame.assign(latitude=42)):
+        assert not infra.facility_review(changed,ev,[.4,.4])[1].any()
+    monkeypatch.setattr(infra,"reporting_tree",lambda: cKDTree(xy))
+    assert not infra.facility_review(frame,ev,[.4,.4])[1].any()
+
+
+def test_unseen_release_and_satellite_evidence():
+    docs = infra.MODEL.parents[1]/"docs"
+    def load(name):
+        return json.loads((docs/(name+".json")).read_text())
+    remaining = [r for r in load("records")["rows"] if not r["matches"]]
+    assert len(remaining)==9
+    for name in ("goes","modis_checks"):
+        rows = load(name)
+        assert [{k:r[k] for k in remaining[0]} for r in rows]==remaining
+        for r in rows:
+            if name=="goes":
+                assert len(r["scans"])==6 and not any(v["hits"] for v in r["scans"])
+            else:
+                assert r["files"] and not r["hits"]
+    results = load("unseen")
+    assert results["full"]["unseen"]["sites"]==9
+    assert len(pd.read_csv(infra.MODEL/"ghgrp2023.csv"))==497
+    for path in ("single","priority"):
+        cohort = results["previous"]["unseen"][path]
+        assert (cohort["before"],cohort["after"])==(2,1)
+        for period in ("2024","2025","May-Jun","July","Aug-Oct"):
+            m = results[period][path]
+            assert m["fires"]==0
+            for key in ("events_detected","first_day_detected","wildfire_recall"):
+                assert m["before"][key]==m["after"][key]
+    assert len(load("facility_checks"))==2
+    assert not any(r["reports"] for r in load("facility_checks"))

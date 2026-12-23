@@ -1,8 +1,12 @@
 # Viserion dashboard
 
-## Industrial records and 2026 validation
+## Nighttime review at previously unseen facilities
 
-The **Industrial records** tab shows [evidence and validation](../docs/EMISSIONS.md) for the current screening rule. Twelve of 21 unresolved cases had nearby industrial records. Nine had same-month generation. Individual causes remain uncertain.
+The **Industrial records** tab includes [the current validation and satellite checks](../docs/UNSEEN.md). Across nine facilities with no 2018–25 archive match, one of two flags moved to review. The separate May–June sample had no initial flags in this cohort. All nine residual cases from the earlier industrial audit remain unresolved. No additional wildfire reference rows moved out of priority.
+
+## Earlier industrial records and 2026 validation
+
+The **Industrial records** tab shows [evidence and validation](../docs/EMISSIONS.md) for the emissions screening rule. Twelve of 21 unresolved cases had nearby industrial records. Nine had same-month generation. Individual causes remain uncertain.
 
 In August–October 2026, history-free flags on first facility visits fell from 23 to 16. Standard priority flags stayed at six. Both paths retained 270 of 279 wildfire incidents with satellite matches. Check the exported emissions_review subset of infrastructure_review. All rows remain available.
 

@@ -24,11 +24,16 @@ def compare(sample):
     return summary
 
 
-def evaluate(root, sites):
+def evaluate(root, sites, *, facility=False):
     d = pd.read_parquet(root/"reference.parquet")
     ev = assess(d)
     scores = screen(d)
     distance, extra = emissions_review(d,ev,scores.score)
+    if facility:
+        from .infrastructure import facility_review
+        ev["infrastructure_review"] |= extra
+        _, extra = facility_review(d,ev,scores.score)
+        extra &= ~ev.infrastructure_review
     summary = dict(rows=len(d),dates=sorted(d.date.unique().tolist()),
                    snapshot=(root/"snapshot.txt").read_text())
     manifest = json.loads((root/"manifest.json").read_text())
@@ -52,7 +57,7 @@ def evaluate(root, sites):
     matches["source"] = sites.source.to_numpy()[ids[matches.index]]
     summary["first_registry"] = compare(first_granule(matches))
     unknown = d.loc[sample.single & extra & (d.reference<0),["latitude","longitude","granule_id"]]
-    unknown.to_csv(root/"new_checks.csv",index=False,float_format="%.9f")
+    unknown.to_csv(root/("facility_checks.csv" if facility else "new_checks.csv"),index=False,float_format="%.9f")
     print(root,summary["single"]["fires"],summary["priority"]["fires"],
           summary["first_recurring"],summary["first_registry"],flush=True)
     return summary,matches

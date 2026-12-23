@@ -87,6 +87,20 @@ def emissions_review(frame, ev, scores):
     return distance, eligible & ~ev.infrastructure_review
 
 
+@lru_cache(maxsize=1)
+def reporting_tree():
+    return cKDTree(spatial(pd.read_csv(MODEL/"ghgrp2023.csv"))[0])
+
+
+def facility_review(frame, ev, scores):
+    """Nighttime review near a single 2023 direct emitter, independent of thermal history."""
+    distances = reporting_tree().query(spatial(frame)[0], k=2)[0]
+    eligible = (ev.review_eligible & (distances[:,0] <= 250) & (distances[:,1] > 500)
+                & (frame.sol_zen.to_numpy(float) >= 100) & (frame.frp_mw.to_numpy(float) <= 2)
+                & (np.asarray(scores) < .5))
+    return distances[:,0], eligible
+
+
 def triage(frame, *, single=False):
     """Keep original decisions alongside a separately inspectable review queue."""
     if single:
@@ -102,9 +116,14 @@ def triage(frame, *, single=False):
     result["nei_distance_m"] = distance
     result["emissions_review"] = result.candidate & additional
     result["infrastructure_review"] = result.candidate & (ev.infrastructure_review | additional)
+    distance, facility = facility_review(frame, ev, result.score)
+    result["ghgrp_distance_m"] = distance
+    result["facility_review"] = result.candidate & ~result.infrastructure_review & facility
+    result["infrastructure_review"] |= result.facility_review
     result["candidate"] = result.candidate & ~result.infrastructure_review
     result["review_reason"] = np.where(result.infrastructure_review, review_reasons(frame, ev), "")
     result.loc[result.emissions_review,"review_reason"] = "near inventoried emissions source"
+    result.loc[result.facility_review,"review_reason"] = "weak nighttime signal near direct emitter"
     result["built_core"] = ev.built_core
     result["built_area"] = ev.built_area
     result["built_index"] = ev.built_index

@@ -22,7 +22,7 @@ CLASS_NAMES = ("Low confidence", "Wildfire candidate", "Potential static source"
 
 st.set_page_config(page_title="Viserion | Thermal observations", layout="wide")
 st.title("Viserion")
-st.caption("VIIRS thermal anomaly research · Western United States · 2018–2025 and July–October 2026 samples")
+st.caption("VIIRS thermal anomaly research · Western United States · 2018–2025 and May–October 2026 samples")
 st.warning("Research only. Reference labels include recurring-source proxies. Unsuitable for emergency decisions.")
 seasons, primary, visit, expanded, industrial, audit, screen, emissions = st.tabs(["Original validation", "MODIS screening", "First visit", "Infrastructure", "Repeat audit", "Earlier studies", "Legacy classification", "Industrial records"])
 
@@ -58,7 +58,7 @@ with primary:
             for col,title,count in zip(st.columns(4),["Original candidates","Priority queue","Repeat review","Built-up review"],
                                        [frame.baseline.sum(),frame.candidate.sum(),frame.repeat_review.sum(),frame.infrastructure_review.sum()]):
                 col.metric(title,f"{count:,}")
-            st.caption(f"{int(results.emissions_review.sum())} built-up reviews added by the emissions inventory. Review reasons and distance in meters are in the export.")
+            st.caption(f"{int(results.emissions_review.sum())} reviews added by the emissions inventory and {int(results.facility_review.sum())} by nighttime facility screening. Review reasons and distance in meters are in the export.")
             st.warning("Inspect both review queues. A built-up location can contain a real wildfire.")
             if frame.infrastructure_review.any():
                 with st.expander("Inspect built-up detections",expanded=True):
@@ -116,7 +116,7 @@ with visit:
             observations = pd.read_csv(upload) if upload.name.lower().endswith(".csv") else pd.read_parquet(upload)
             observations = observations.reset_index(drop=True)
             marks = annotate(observations).join(triage(observations,single=True))
-            st.caption(f"{int(marks.emissions_review.sum())} additional reviews near emissions sources. The export retains every observation.")
+            st.caption(f"{int(marks.emissions_review.sum())} reviews near emissions sources and {int(marks.facility_review.sum())} nighttime facility reviews. The export retains every observation.")
             st.metric("Built-up review",int(marks.infrastructure_review.sum()))
             st.caption("Previous candidate uses the single-overpass cutoff of 0.27. Candidate excludes built-up review. All rows remain in the export.")
             observations[marks.columns] = marks
@@ -311,7 +311,41 @@ with screen:
             st.error(f"Classification stopped. {exc}")
 
 with emissions:
-    st.subheader("Industrial records for the remaining detections")
+    st.subheader("First visits at facilities without earlier archive matches")
+    unseen = json.loads((ROOT/"docs/unseen.json").read_text())
+    st.caption("No thermal observation within 500 m in the available 2018–25 archive. Facilities can be known to the static inventory. First visit means the first qualifying granule in each selected period.")
+    path = st.radio("Current screening comparison",["single","priority"],horizontal=True,
+                    format_func=lambda v:"No thermal history" if v=="single" else "Standard priority")
+    groups = []
+    for key,title in [("early","May–June · separate check"),("previous","July–October · development"),("full","May–October · combined")]:
+        cohort = unseen[key]["unseen"]
+        groups.append({"2026 window":title,"Facilities":cohort["sites"],"Rows":cohort["rows"],
+                       "Previous flags":cohort[path]["before"],"Current flags":cohort[path]["after"]})
+    st.dataframe(pd.DataFrame(groups),hide_index=True)
+    st.warning("One weak nighttime detection near a refinery moved to review. Its cause is unresolved. May–June had no flags in this cohort. The data cannot establish a true false-alarm reduction.")
+    st.write("Wildfire and recurring-source checks")
+    rows = []
+    for period in ("May-Jun","July","Aug-Oct","2024","2025"):
+        rec = unseen[period][path]
+        old,new = rec["before"],rec["after"]
+        rows.append({"Window":period+" 2026" if period[0].isalpha() else period,
+                     "Associated incidents":new["events"],"Previous hits":old["events_detected"],
+                     "Current hits":new["events_detected"],"Added reviews":rec["added"],
+                     "Unresolved":rec["unresolved"],"Wildfire rows diverted":rec["fires"],
+                     "Recurring flags before":old["recurring_alerts"],"Recurring flags now":new["recurring_alerts"]})
+    st.dataframe(pd.DataFrame(rows),hide_index=True)
+    st.caption("Separate windows may share incidents. Each window resets within-season history. Inspect facility_review rows in both upload exports.")
+    st.download_button("Download unseen-facility results",json.dumps(unseen,indent=2),"unseen.json")
+    st.subheader("Satellite checks for the nine remaining cases")
+    scans = json.loads((ROOT/"docs/goes.json").read_text())
+    modis = json.loads((ROOT/"docs/modis_checks.json").read_text())
+    details = [{"UTC":r["utc"],"Latitude":r["latitude"],"Longitude":r["longitude"],
+                "GOES scans":len(r["scans"]),"GOES matches":sum(len(v["hits"]) for v in r["scans"]),
+                "MODIS files":len(m["files"]),"MODIS matches":len(m["hits"])} for r,m in zip(scans,modis)]
+    st.dataframe(pd.DataFrame(details),hide_index=True)
+    st.caption("GOES-18 within 4 km and 30 minutes. Terra and Aqua within 1.5 km using granules overlapping a four-hour window on either side. All nine causes remain unresolved.")
+    st.download_button("Download satellite evidence",json.dumps(dict(goes=scans,modis=modis),indent=2),"satellite_checks.json")
+    st.subheader("Earlier industrial records for 21 detections")
     evidence = json.loads((ROOT/"docs/records.json").read_text())
     cases = evidence["rows"]
     matched = sum(bool(r["matches"]) for r in cases)
@@ -330,7 +364,7 @@ with emissions:
     st.dataframe(pd.DataFrame(evidence_rows),hide_index=True)
     st.caption("Each case can have several records. Point matches use 500 m. Solar polygons show zero for a point inside the mapped array. Monthly generation comes from EIA-923.")
     st.download_button("Download industrial evidence",json.dumps(evidence,indent=2),"records.json")
-    st.subheader("Effect of adding 2020 emissions locations")
+    st.subheader("Earlier comparison using 2020 emissions locations")
     data = json.loads((ROOT/"docs/emissions.json").read_text())
     workflow = st.radio("Screening path",["single","priority"],horizontal=True,key="emissions_path",
         format_func=lambda v:"No thermal history" if v=="single" else "Standard priority")
