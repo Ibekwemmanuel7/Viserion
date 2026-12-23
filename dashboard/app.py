@@ -24,7 +24,7 @@ st.set_page_config(page_title="Viserion | Thermal observations", layout="wide")
 st.title("Viserion")
 st.caption("VIIRS thermal anomaly research · Western United States · 2018–2025 and May–October 2026 samples")
 st.warning("Research only. Reference labels include recurring-source proxies. Unsuitable for emergency decisions.")
-seasons, primary, visit, expanded, industrial, audit, screen, emissions, local = st.tabs(["Original validation", "MODIS screening", "First visit", "Infrastructure", "Repeat audit", "Earlier studies", "Legacy classification", "Industrial records", "Local fire reports"])
+seasons, primary, visit, expanded, industrial, audit, screen, emissions, local, cold = st.tabs(["Original validation", "MODIS screening", "First visit", "Infrastructure", "Repeat audit", "Earlier studies", "Legacy classification", "Industrial records", "Local fire reports", "Unseen sites"])
 
 
 @st.cache_resource
@@ -52,12 +52,13 @@ with primary:
             frame[results.columns] = results
             advisory = annotate(frame)
             frame[advisory.columns] = advisory
-            st.caption(f"{int(frame.industrial_advisory.sum()):,} industrial advisories, including {int((frame.industrial_advisory & frame.candidate).sum()):,} in the priority queue. Advisories never change the wildfire decision.")
+            st.caption(f"{int(frame.industrial_advisory.sum()):,} industrial advisories, including {int((frame.industrial_advisory & frame.candidate).sum()):,} in the priority queue. An advisory plus weak daytime contrast can route a candidate to review.")
             frame["near_historical_site"] = persistent(frame,rule["persistent_cells"])
             frame["cutoff"] = np.where(frame.near_historical_site,rule["persistent_cutoff"],rule["cutoff"])
             for col,title,count in zip(st.columns(4),["Original candidates","Priority queue","Repeat review","Built-up review"],
                                        [frame.baseline.sum(),frame.candidate.sum(),frame.repeat_review.sum(),frame.infrastructure_review.sum()]):
                 col.metric(title,f"{count:,}")
+            st.metric("Weak daytime contrast reviews",int(results.contrast_review.sum()))
             st.caption(f"Solar advisories {int(results.solar_advisory.sum())} · weak signals near emitters {int(results.small_source_review.sum())} · nighttime signals returned to priority {int(results.night_restored.sum())}")
             st.caption(f"{int(results.emissions_review.sum())} reviews added by the emissions inventory and {int(results.facility_review.sum())} by nighttime facility screening. Review reasons and distance in meters are in the export.")
             st.warning("Inspect both review queues. A built-up location can contain a real wildfire.")
@@ -109,7 +110,7 @@ with seasons:
 with visit:
     st.subheader("First visit · Industrial context")
     st.write("Score complete overpasses without prior detections, dates or facility coordinates. This classifier compares thermal and neighborhood patterns with static 2019 MODIS land cover. It cannot identify the cause of a heat source.")
-    st.warning("An industrial advisory can coincide with a wildfire. It never removes or delays a wildfire candidate. Use MODIS screening for the separate wildfire decision.")
+    st.warning("An industrial advisory can coincide with a wildfire. Inspect the contrast review queue. The rule also requires low power, weak daytime contrast and built-up context.")
     st.download_button("Download first-visit template",pd.DataFrame(columns=REQUIRED).to_csv(index=False),"first_visit.csv")
     upload = st.file_uploader("Single-visit measurements",type=["parquet","csv"],key="visit")
     if st.button("Assess industrial context",disabled=upload is None):
@@ -117,6 +118,7 @@ with visit:
             observations = pd.read_csv(upload) if upload.name.lower().endswith(".csv") else pd.read_parquet(upload)
             observations = observations.reset_index(drop=True)
             marks = annotate(observations).join(triage(observations,single=True))
+            st.metric("Weak daytime contrast reviews",int(marks.contrast_review.sum()))
             st.caption(f"Solar advisories {int(marks.solar_advisory.sum())} · weak signals near emitters {int(marks.small_source_review.sum())} · nighttime signals returned to priority {int(marks.night_restored.sum())}")
             st.caption(f"{int(marks.emissions_review.sum())} reviews near emissions sources and {int(marks.facility_review.sum())} nighttime facility reviews. The export retains every observation.")
             st.metric("Built-up review",int(marks.infrastructure_review.sum()))
@@ -436,3 +438,40 @@ with local:
     st.warning("Review every diversion. Historical data informed these rules. Windows can share incidents.")
     st.download_button("Download expanded evaluation",json.dumps(validation,indent=2),"solar.json")
     st.download_button("Download added sites and history status",(ROOT/"docs/site_cohort.csv").read_bytes(),"site_cohort.csv")
+
+with cold:
+    st.subheader("First visits away from mapped facilities")
+    st.write("The stricter comparison excludes sites within 1 km of the static emitter inventories and those inside mapped solar arrays. The archive check uses available 2018–25 observations.")
+    sensor = st.radio("Satellite",["S-NPP","NOAA-20"],horizontal=True)
+    track = st.radio("Queue",["single","priority"],key="cold_mode",horizontal=True,
+                     format_func=lambda x:"No thermal history" if x=="single" else "Standard priority")
+    report = json.loads((ROOT/("docs/cold.json" if sensor=="S-NPP" else "docs/noaa20.json")).read_text())
+    rows = []
+    for key,title in [("no_history","500 m history check only"),("cold","500 m history + map exclusion"),("wide","1 km history + map exclusion")]:
+        a = report["cohorts"][key]
+        m = a[track]
+        rows.append({"May–October 2026":title,"Sites":a["sites"],"Rows":a["rows"],
+                     "Prior flags":m["before"],"Current flags":m["after"],
+                     "Prior sites flagged":m["sites_before"],"Current sites flagged":m["sites_after"]})
+    st.dataframe(pd.DataFrame(rows),hide_index=True)
+    st.warning("One S-NPP flag moved to review. The NOAA-20 comparison showed no decrease at unseen sites. These are small samples and proximity alone cannot establish false alarms.")
+    st.caption("S-NPP cases informed development. NOAA-20 is a separate satellite replay with overlapping locations and dates. It is experimental and does not change the upload input format.")
+    rows = []
+    for k,a in report.items():
+        if k=="cohorts":
+            continue
+        m = a[track]
+        rows.append({"Window":("2026 full season" if k=="NOAA20" else k+" 2026" if k[0].isalpha() else k),
+                     "Observations":a["rows"],"Incidents":m["after"]["events"],
+                     "Prior hits":m["before"]["events_detected"],"Current hits":m["after"]["events_detected"],
+                     "Added reviews":m["added"],"Wildfire rows diverted":m["wildfires"]})
+    st.dataframe(pd.DataFrame(rows),hide_index=True)
+    st.download_button("Download satellite comparison",json.dumps(report,indent=2),sensor+"_comparison.json")
+    st.subheader("Five cases without a confirmed cause")
+    evidence = json.loads((ROOT/"docs/dispatch.json").read_text())
+    st.write("The expanded NFIRS search found no corroborating incident. The distances below are to a named road, not a confirmed incident location. Repeat detections are on other dates within 500 m.")
+    rows = [{"UTC":r["utc"],"Latitude":r["latitude"],"Longitude":r["longitude"],"Dispatch lead":r["lead"],
+             "Alarm offset (min)":r["alarm_minutes"],"Road distance (m)":r["road_m"],
+             "Other dates":len({v["date"] for v in r["signals"]})} for r in evidence]
+    st.dataframe(pd.DataFrame(rows),hide_index=True)
+    st.download_button("Download case evidence",json.dumps(evidence,indent=2),"dispatch.json")

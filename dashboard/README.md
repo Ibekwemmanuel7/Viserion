@@ -1,8 +1,12 @@
 # Viserion dashboard
 
-## Local fire reports and 4,500 industrial sites
+## First visits away from mapped emitters
 
-The **Local fire reports** tab shows [the latest study](../docs/LOCAL.md). Four of nine unresolved detections matched nearby department reports. All four now stay in priority. Five remain unresolved.
+The **Unseen sites** tab shows [the stricter comparison and dispatch follow-up](../docs/COLD.md). One S-NPP flag moved to review across seven sites. NOAA-20 flags held at seven across eight sites. No additional wildfire-associated candidate moved to review in either replay. All five residual observations remain unresolved.
+
+## Earlier local fire reports and 4,500 industrial sites
+
+The **Local fire reports** tab shows [the earlier study](../docs/LOCAL.md). Four of nine unresolved detections matched nearby department reports. All four now stay in priority. Five remain unresolved.
 
 The unseen evaluation cohort grew from 9 to 27 observed facilities. Both workflows retained 12 first-visit flags in this expanded cohort. History-free recurring-source flags fell by 25 in 2026 with unchanged wildfire incident hits. Solar overlap is advisory only.
 
@@ -26,7 +30,7 @@ Both dashboard uploads and the first_visit and portable CLIs now split `previous
 
 ## First-visit industrial advisory
 
-Use the **First visit** dashboard tab or `python -m viserion.first_visit observations.parquet annotated.csv` with complete overpasses and MODIS context. The single-overpass classifier requires no thermal history. It adds an industrial score and advisory without changing wildfire decisions.
+Use the **First visit** dashboard tab or `python -m viserion.first_visit observations.parquet annotated.csv` with complete overpasses and MODIS context. The single-overpass classifier requires no thermal history. The advisory contributes to contrast_review only when the other weak-contrast conditions also hold.
 
 At 500 m it annotated 72 of 84 geographically held-out facilities on their first qualifying 2024–25 overpass versus 68 for the older ranking. Among 11 with no earlier archive match, it annotated 7 versus 8. Suppressing all advisories would lose 36 wildfire incident hits. See [methods and limitations](../docs/FIRST_VISIT.md) and [results](../docs/first_visit.json).
 

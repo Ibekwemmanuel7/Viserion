@@ -1,0 +1,135 @@
+[
+  {
+    "utc": "2024-05-11T19:42:00Z",
+    "latitude": 40.43662,
+    "longitude": -111.88166,
+    "code": "631",
+    "lead": "Authorized burn",
+    "alarm_minutes": 59,
+    "road_m": 15420,
+    "signals": [
+      {
+        "sensor": "S-NPP 2019",
+        "date": "2019-05-14",
+        "meters": 366,
+        "granule": "2019-05-14_06"
+      }
+    ]
+  },
+  {
+    "utc": "2024-05-11T19:42:00Z",
+    "latitude": 40.43493,
+    "longitude": -111.88845,
+    "code": "631",
+    "lead": "Authorized burn",
+    "alarm_minutes": 59,
+    "road_m": 15256,
+    "signals": [
+      {
+        "sensor": "S-NPP 2019",
+        "date": "2019-05-14",
+        "meters": 296,
+        "granule": "2019-05-14_06"
+      }
+    ]
+  },
+  {
+    "utc": "2024-09-07T20:48:00Z",
+    "latitude": 37.64668,
+    "longitude": -122.42612,
+    "code": "551",
+    "lead": "Police assistance",
+    "alarm_minutes": -12,
+    "road_m": 1598,
+    "signals": [
+      {
+        "sensor": "S-NPP 2018",
+        "date": "2018-09-07",
+        "meters": 79,
+        "granule": "2018-09-07_06"
+      },
+      {
+        "sensor": "S-NPP 2019",
+        "date": "2019-09-10",
+        "meters": 180,
+        "granule": "2019-09-10_06"
+      }
+    ]
+  },
+  {
+    "utc": "2025-06-03T21:48:00Z",
+    "latitude": 46.00768,
+    "longitude": -122.84563,
+    "code": "611",
+    "lead": "Canceled response",
+    "alarm_minutes": 25,
+    "road_m": 667,
+    "signals": [
+      {
+        "sensor": "S-NPP 2018",
+        "date": "2018-08-19",
+        "meters": 258,
+        "granule": "2018-08-19_07"
+      },
+      {
+        "sensor": "S-NPP 2022",
+        "date": "2022-07-18",
+        "meters": 168,
+        "granule": "2022-07-18_07"
+      },
+      {
+        "sensor": "S-NPP 2023",
+        "date": "2023-05-29",
+        "meters": 34,
+        "granule": "2023-05-29_07"
+      },
+      {
+        "sensor": "S-NPP",
+        "date": "2026-05-21",
+        "meters": 84,
+        "granule": "VNP14IMG.A2026141.2200.002.2026142073601.nc"
+      },
+      {
+        "sensor": "S-NPP",
+        "date": "2026-07-29",
+        "meters": 196,
+        "granule": "VNP14IMG.A2026210.2206.002.2026211073648.nc"
+      }
+    ]
+  },
+  {
+    "utc": "2025-06-09T19:54:00Z",
+    "latitude": 45.15071,
+    "longitude": -122.88969,
+    "code": "153",
+    "lead": "Construction or demolition landfill fire",
+    "alarm_minutes": -126,
+    "road_m": 3244,
+    "signals": [
+      {
+        "sensor": "S-NPP 2018",
+        "date": "2018-08-06",
+        "meters": 186,
+        "granule": "2018-08-06_07"
+      },
+      {
+        "sensor": "S-NPP 2023",
+        "date": "2023-07-25",
+        "meters": 203,
+        "granule": "2023-07-25_06"
+      },
+      {
+        "sensor": "S-NPP",
+        "date": "2025-08-09",
+        "meters": 291,
+        "granule": "VNP14IMG.A2025221.2054.002.2025226182747.nc"
+      },
+      {
+        "sensor": "S-NPP",
+        "date": "2026-07-09",
+        "meters": 274,
+        "granule": "VNP14IMG.A2026190.2000.002.2026191052939.nc"
+      }
+    ]
+  }
+]

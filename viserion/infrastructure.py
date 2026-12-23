@@ -138,6 +138,24 @@ def protect_night(frame, scores):
     return (frame.sol_zen.to_numpy(float)>=100) & (np.asarray(scores)>=.6) & (nearest>1000)
 
 
+def contrast_review(frame, ev):
+    """Weak daytime contrast with independent cross-fitted industrial context."""
+    from .first_visit import assess as industrial_scores
+    t4 = frame.BT_I4.to_numpy(float)
+    t5 = frame.BT_I5.to_numpy(float)
+    bg4 = frame.BT_I4_bg.to_numpy(float)
+    bg5 = frame.BT_I5_bg.to_numpy(float)
+    possible = (ev.review_eligible.to_numpy() & (ev.built_index.to_numpy()>=.10)
+                & (frame.frp_mw.to_numpy(float)<=5) & (frame.sol_zen.to_numpy(float)<70)
+                & (bg4>0) & (bg5>0) & (t4>bg4) & (t4-bg4<=15) & (np.abs(t5-bg5)<=1))
+    result = np.zeros(len(frame),dtype=bool)
+    if possible.any():
+        use = frame.granule_id.isin(frame.granule_id.iloc[np.flatnonzero(possible)]).to_numpy()
+        _,_,advisory = industrial_scores(frame.iloc[np.flatnonzero(use)])
+        result[use] = advisory & possible[use]
+    return result
+
+
 def triage(frame, *, single=False):
     """Keep original decisions alongside a separately inspectable review queue."""
     if single:
@@ -162,11 +180,14 @@ def triage(frame, *, single=False):
     result["small_source_review"] = result.candidate & ~result.infrastructure_review & small_source_review(frame,ev,result.score)
     result["infrastructure_review"] |= result.small_source_review
     result["solar_advisory"] = result.candidate & solar_advisory(frame,ev,result.score)
+    result["contrast_review"] = result.candidate & ~result.infrastructure_review & contrast_review(frame,ev)
+    result["infrastructure_review"] |= result.contrast_review
     result["candidate"] = result.candidate & ~result.infrastructure_review
     result["review_reason"] = np.where(result.infrastructure_review, review_reasons(frame, ev), "")
     result.loc[result.emissions_review,"review_reason"] = "near inventoried emissions source"
     result.loc[result.facility_review,"review_reason"] = "weak nighttime signal near direct emitter"
     result.loc[result.small_source_review,"review_reason"] = "weak signal near inventoried CO or NOx source"
+    result.loc[result.contrast_review,"review_reason"] = "weak daytime contrast with industrial context"
     result["built_core"] = ev.built_core
     result["built_area"] = ev.built_area
     result["built_index"] = ev.built_index

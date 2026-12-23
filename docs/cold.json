@@ -1,0 +1,342 @@
+{
+  "2024": {
+    "rows": 163673,
+    "dates": 167,
+    "single": {
+      "before": {
+        "wildfire_rows": 138787,
+        "recurring_rows": 8740,
+        "wildfire_recall": 0.9968945218212081,
+        "recurring_recall": 0.6443935926773455,
+        "recurring_alerts": 3108,
+        "abstentions": 0,
+        "events": 679,
+        "events_detected": 661,
+        "first_day_detected": 658
+      },
+      "after": {
+        "wildfire_rows": 138787,
+        "recurring_rows": 8740,
+        "wildfire_recall": 0.9968945218212081,
+        "recurring_recall": 0.6443935926773455,
+        "recurring_alerts": 3108,
+        "abstentions": 0,
+        "events": 679,
+        "events_detected": 661,
+        "first_day_detected": 658
+      },
+      "added": 1,
+      "wildfires": 0,
+      "unresolved": 1
+    },
+    "priority": {
+      "before": {
+        "wildfire_rows": 138787,
+        "recurring_rows": 8740,
+        "wildfire_recall": 0.9950571739428045,
+        "recurring_recall": 0.8790617848970251,
+        "recurring_alerts": 1057,
+        "abstentions": 0,
+        "events": 679,
+        "events_detected": 661,
+        "first_day_detected": 658
+      },
+      "after": {
+        "wildfire_rows": 138787,
+        "recurring_rows": 8740,
+        "wildfire_recall": 0.9950571739428045,
+        "recurring_recall": 0.8790617848970251,
+        "recurring_alerts": 1057,
+        "abstentions": 0,
+        "events": 679,
+        "events_detected": 661,
+        "first_day_detected": 658
+      },
+      "added": 1,
+      "wildfires": 0,
+      "unresolved": 1
+    }
+  },
+  "2025": {
+    "rows": 109842,
+    "dates": 181,
+    "single": {
+      "before": {
+        "wildfire_rows": 79888,
+        "recurring_rows": 10839,
+        "wildfire_recall": 0.9993490887242139,
+        "recurring_recall": 0.6098348556139865,
+        "recurring_alerts": 4229,
+        "abstentions": 0,
+        "events": 505,
+        "events_detected": 494,
+        "first_day_detected": 494
+      },
+      "after": {
+        "wildfire_rows": 79888,
+        "recurring_rows": 10839,
+        "wildfire_recall": 0.9993490887242139,
+        "recurring_recall": 0.6099271150475136,
+        "recurring_alerts": 4228,
+        "abstentions": 0,
+        "events": 505,
+        "events_detected": 494,
+        "first_day_detected": 494
+      },
+      "added": 1,
+      "wildfires": 0,
+      "unresolved": 0
+    },
+    "priority": {
+      "before": {
+        "wildfire_rows": 79888,
+        "recurring_rows": 10839,
+        "wildfire_recall": 0.9987732825956339,
+        "recurring_recall": 0.8043177414890672,
+        "recurring_alerts": 2121,
+        "abstentions": 0,
+        "events": 505,
+        "events_detected": 494,
+        "first_day_detected": 494
+      },
+      "after": {
+        "wildfire_rows": 79888,
+        "recurring_rows": 10839,
+        "wildfire_recall": 0.9987732825956339,
+        "recurring_recall": 0.8043177414890672,
+        "recurring_alerts": 2121,
+        "abstentions": 0,
+        "events": 505,
+        "events_detected": 494,
+        "first_day_detected": 494
+      },
+      "added": 0,
+      "wildfires": 0,
+      "unresolved": 0
+    }
+  },
+  "May-Jun": {
+    "rows": 19870,
+    "dates": 59,
+    "single": {
+      "before": {
+        "wildfire_rows": 13708,
+        "recurring_rows": 2692,
+        "wildfire_recall": 0.9986868981616575,
+        "recurring_recall": 0.6764487369985142,
+        "recurring_alerts": 871,
+        "abstentions": 0,
+        "events": 161,
+        "events_detected": 154,
+        "first_day_detected": 154
+      },
+      "after": {
+        "wildfire_rows": 13708,
+        "recurring_rows": 2692,
+        "wildfire_recall": 0.9986868981616575,
+        "recurring_recall": 0.6764487369985142,
+        "recurring_alerts": 871,
+        "abstentions": 0,
+        "events": 161,
+        "events_detected": 154,
+        "first_day_detected": 154
+      },
+      "added": 2,
+      "wildfires": 0,
+      "unresolved": 2
+    },
+    "priority": {
+      "before": {
+        "wildfire_rows": 13708,
+        "recurring_rows": 2692,
+        "wildfire_recall": 0.9986139480595273,
+        "recurring_recall": 0.9182763744427934,
+        "recurring_alerts": 220,
+        "abstentions": 0,
+        "events": 161,
+        "events_detected": 154,
+        "first_day_detected": 154
+      },
+      "after": {
+        "wildfire_rows": 13708,
+        "recurring_rows": 2692,
+        "wildfire_recall": 0.9986139480595273,
+        "recurring_recall": 0.9182763744427934,
+        "recurring_alerts": 220,
+        "abstentions": 0,
+        "events": 161,
+        "events_detected": 154,
+        "first_day_detected": 154
+      },
+      "added": 2,
+      "wildfires": 0,
+      "unresolved": 2
+    }
+  },
+  "July": {
+    "rows": 61224,
+    "dates": 25,
+    "single": {
+      "before": {
+        "wildfire_rows": 57945,
+        "recurring_rows": 1077,
+        "wildfire_recall": 0.9996548451117439,
+        "recurring_recall": 0.6852367688022284,
+        "recurring_alerts": 339,
+        "abstentions": 0,
+        "events": 191,
+        "events_detected": 188,
+        "first_day_detected": 188
+      },
+      "after": {
+        "wildfire_rows": 57945,
+        "recurring_rows": 1077,
+        "wildfire_recall": 0.9996548451117439,
+        "recurring_recall": 0.6852367688022284,
+        "recurring_alerts": 339,
+        "abstentions": 0,
+        "events": 191,
+        "events_detected": 188,
+        "first_day_detected": 188
+      },
+      "added": 0,
+      "wildfires": 0,
+      "unresolved": 0
+    },
+    "priority": {
+      "before": {
+        "wildfire_rows": 57945,
+        "recurring_rows": 1077,
+        "wildfire_recall": 0.9996203296229182,
+        "recurring_recall": 0.9442896935933147,
+        "recurring_alerts": 60,
+        "abstentions": 0,
+        "events": 191,
+        "events_detected": 188,
+        "first_day_detected": 188
+      },
+      "after": {
+        "wildfire_rows": 57945,
+        "recurring_rows": 1077,
+        "wildfire_recall": 0.9996203296229182,
+        "recurring_recall": 0.9442896935933147,
+        "recurring_alerts": 60,
+        "abstentions": 0,
+        "events": 191,
+        "events_detected": 188,
+        "first_day_detected": 188
+      },
+      "added": 0,
+      "wildfires": 0,
+      "unresolved": 0
+    }
+  },
+  "Aug-Oct": {
+    "rows": 80927,
+    "dates": 89,
+    "single": {
+      "before": {
+        "wildfire_rows": 66733,
+        "recurring_rows": 5238,
+        "wildfire_recall": 0.9994455516760823,
+        "recurring_recall": 0.586483390607102,
+        "recurring_alerts": 2166,
+        "abstentions": 0,
+        "events": 279,
+        "events_detected": 270,
+        "first_day_detected": 268
+      },
+      "after": {
+        "wildfire_rows": 66733,
+        "recurring_rows": 5238,
+        "wildfire_recall": 0.9994455516760823,
+        "recurring_recall": 0.5866743031691485,
+        "recurring_alerts": 2165,
+        "abstentions": 0,
+        "events": 279,
+        "events_detected": 270,
+        "first_day_detected": 268
+      },
+      "added": 2,
+      "wildfires": 0,
+      "unresolved": 1
+    },
+    "priority": {
+      "before": {
+        "wildfire_rows": 66733,
+        "recurring_rows": 5238,
+        "wildfire_recall": 0.9988011928131509,
+        "recurring_recall": 0.7416953035509737,
+        "recurring_alerts": 1353,
+        "abstentions": 0,
+        "events": 279,
+        "events_detected": 270,
+        "first_day_detected": 268
+      },
+      "after": {
+        "wildfire_rows": 66733,
+        "recurring_rows": 5238,
+        "wildfire_recall": 0.9988011928131509,
+        "recurring_recall": 0.7416953035509737,
+        "recurring_alerts": 1353,
+        "abstentions": 0,
+        "events": 279,
+        "events_detected": 270,
+        "first_day_detected": 268
+      },
+      "added": 1,
+      "wildfires": 0,
+      "unresolved": 1
+    }
+  },
+  "cohorts": {
+    "no_history": {
+      "rows": 30,
+      "sites": 27,
+      "single": {
+        "before": 12,
+        "after": 11,
+        "sites_before": 10,
+        "sites_after": 9
+      },
+      "priority": {
+        "before": 12,
+        "after": 11,
+        "sites_before": 10,
+        "sites_after": 9
+      }
+    },
+    "cold": {
+      "rows": 9,
+      "sites": 7,
+      "single": {
+        "before": 4,
+        "after": 3,
+        "sites_before": 3,
+        "sites_after": 2
+      },
+      "priority": {
+        "before": 4,
+        "after": 3,
+        "sites_before": 3,
+        "sites_after": 2
+      }
+    },
+    "wide": {
+      "rows": 6,
+      "sites": 5,
+      "single": {
+        "before": 3,
+        "after": 2,
+        "sites_before": 2,
+        "sites_after": 1
+      },
+      "priority": {
+        "before": 3,
+        "after": 2,
+        "sites_before": 2,
+        "sites_after": 1
+      }
+    }
+  }
+}
