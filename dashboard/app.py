@@ -22,7 +22,7 @@ CLASS_NAMES = ("Low confidence", "Wildfire candidate", "Potential static source"
 
 st.set_page_config(page_title="Viserion | Thermal observations", layout="wide")
 st.title("Viserion")
-st.caption("VIIRS thermal anomaly research · Western United States · 2018–2025")
+st.caption("VIIRS thermal anomaly research · Western United States · 2018–2025 and July 2026 sample")
 st.warning("Research only. Reference labels include recurring-source proxies. Unsuitable for emergency decisions.")
 seasons, primary, visit, expanded, industrial, audit, screen = st.tabs(["Original validation", "MODIS screening", "First visit", "Infrastructure", "Repeat audit", "Earlier studies", "Legacy classification"])
 
@@ -144,9 +144,29 @@ with visit:
     st.download_button("Download first-visit evaluation",json.dumps(report,indent=2),"first_visit.json")
 
 with expanded:
+    st.subheader("Independent checks on unresolved detections")
+    cases = json.loads((ROOT/"docs/heat_audit.json").read_text())
+    original = [r for r in cases if r["original"]]
+    linked = [r for r in original if r["reports"]]
+    for col, title, value in zip(st.columns(3), ["Original cases", "NOAA-20/21 heat matches", "Wildfire report matches"],
+                                 [len(original), sum(bool(r["heat"]) for r in original), len(linked)]):
+        col.metric(title, value)
+    st.warning("Four cases matched wildfire reports within 1 km and one hour. All four return to priority. NOAA-20/21 heat within 750 m and three hours supports a thermal signal. Its cause can remain unknown.")
+    st.caption("One case has both types of evidence. A missing match is inconclusive. WFIGS points and perimeter labels share a reporting system.")
+    subset = st.radio("Evidence sample", ["Original 36", "Revised review", "Wildfire report matches"], horizontal=True)
+    selected = {"Original 36":original, "Revised review":[r for r in cases if r["revised"]],
+                "Wildfire report matches":linked}[subset]
+    table = pd.DataFrame([{"UTC":r["utc"],"Latitude":r["latitude"],"Longitude":r["longitude"],
+        "Reported fire":", ".join(a["name"] for a in r["reports"]) or "No close match",
+        "NOAA-20 pixels":sum(h["granule"].startswith("VJ1") for h in r["heat"]),
+        "NOAA-21 pixels":sum(h["granule"].startswith("VJ2") for h in r["heat"]),"Revised routing":"Review" if r["revised"] else "Priority"}
+        for r in selected])
+    st.dataframe(table,hide_index=True)
+    st.caption("Revised review includes unresolved rows from either workflow. Some rows only qualify in the history-free workflow.")
+    st.download_button("Download evidence for both versions",json.dumps(cases,indent=2),"heat_audit.json")
     st.subheader("First-overpass screening near registered facilities")
     st.write("The additional 1,115 locations come from EPA TRI and EIA records. Neither registry enters the screening rule. These are matches by proximity, not confirmed causes of heat.")
-    summary = json.loads((ROOT/"docs/infrastructure.json").read_text())
+    summary = json.loads((ROOT/"docs/revised.json").read_text())
     cols = st.columns(3)
     for col,label,key in zip(cols,["Original EPA","Additional TRI","Additional EIA"],["GHGRP","TRI","EIA"]):
         col.metric(label,f"{summary['sites'][key]:,}")
@@ -161,18 +181,25 @@ with expanded:
         group = cohort[key]
         m = group[mode]
         rows.append({"Scope":label,"Sites":group["sites"],"Rows":group["rows"],
-                     "Flags before":m["before"],"After":m["after"],"Moved to review":m["before"]-m["after"],
-                     "Sites flagged before":m["sites_before"],"Sites flagged after":m["sites_after"]})
+                     "Without screening":m["before"],"Previous":m["legacy"],"Revised":m["after"],
+                     "Sites previously flagged":m["sites_legacy"],"Sites flagged after":m["sites_after"]})
     st.dataframe(pd.DataFrame(rows),hide_index=True)
     st.subheader("Wildfire checks · 2024–25")
     for yr in ("2024","2025"):
         record = summary[yr]
         prefix = "single_" if mode=="single" else ""
-        b,a = record[prefix+"before"],record[prefix+"after"]
+        b,a = record[prefix+"legacy"],record[prefix+"after"]
         st.write(f"{yr} · Incident hits {b['events_detected']} → {a['events_detected']} of {a['events']}. First-day hits {b['first_day_detected']} → {a['first_day_detected']}.")
-    st.warning("In the priority workflow, 36 of 37 diverted rows lacked a definitive reference. Review every diversion. Zero observed incident losses does not guarantee future safety.")
+    st.warning("The 2024–25 results informed rule changes. In the revised standard queue, 26 of 27 diversions have unresolved labels. Review every diversion.")
+    july = json.loads((ROOT/"docs/july_sample.json").read_text())
+    st.subheader("Separate July 2026 check")
+    old, new = july[mode]["legacy"], july[mode]["revised"]
+    st.write(f"{len(july['dates'])} dates with detections · {july['rows']:,} rows. Incident hits {old['events_detected']} → {new['events_detected']} of {new['events']}. First-day hits {old['first_day_detected']} → {new['first_day_detected']}.")
+    month = july["first_in_month"][mode]
+    st.write(f"First July flags within 500 m of a facility {month['legacy']} → {month['after']}. Recurring-source proxy alerts {old['recurring_alerts']} → {new['recurring_alerts']}.")
+    st.caption("No detections in the input table for July 11–16. July-only history. First sighting in this month does not establish a new location. The incident denominator requires a satellite match.")
     st.caption("Built fractions combine 10 m class-50 pixels over local windows. © ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium")
-    st.download_button("Download infrastructure evaluation",json.dumps(summary,indent=2),"infrastructure.json")
+    st.download_button("Download infrastructure evaluation",json.dumps(summary,indent=2),"revised.json")
 
 
 with industrial:

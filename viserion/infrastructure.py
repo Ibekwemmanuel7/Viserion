@@ -45,13 +45,30 @@ def evidence(frame):
     low_power = (x.frp_mw.values>0)&(x.frp_mw.values<=10)
     index = np.sqrt(central*area)
     return pd.DataFrame(dict(built_core=central,built_area=area,built_index=index,
-        review_eligible=isolated&low_power&np.isfinite(index)),index=frame.index)
+        neighbors_5km=x.neighbors5000.values,review_eligible=isolated&low_power&np.isfinite(index)),index=frame.index)
+
+
+def review_reasons(frame, ev):
+    power = frame.frp_mw.to_numpy(float)
+    broad = (power <= 5) & (ev.built_area >= .35)
+    compact = ((power <= .5) & (ev.built_core >= .2) & (ev.built_index >= .15)
+               & (ev.built_core >= 2 * ev.built_area))
+    compact |= (power <= 5) & (ev.built_core >= .8) & (ev.built_core >= 2 * ev.built_area)
+    dense = ((power > 0) & (power <= 2) & (ev.neighbors_5km <= 3)
+             & (ev.built_area >= .5) & (ev.built_core >= .5))
+    return np.select([ev.review_eligible & broad, ev.review_eligible & compact, dense],
+                     ["broad built-up area", "compact built-up core", "dense low-power group"], default="")
+
+
+def revised_review(frame, ev):
+    return pd.Series(review_reasons(frame, ev) != "", index=ev.index)
 
 
 def assess(frame):
     ev = evidence(frame)
     threshold = json.loads((MODEL/"policy.json").read_text())["cutoff"]
-    ev["infrastructure_review"] = ev.review_eligible & (ev.built_index>=threshold)
+    ev["legacy_review"] = ev.review_eligible & (ev.built_index>=threshold)
+    ev["infrastructure_review"] = revised_review(frame, ev)
     return ev
 
 def triage(frame, *, single=False):
@@ -67,6 +84,7 @@ def triage(frame, *, single=False):
     result["previous_candidate"] = result.candidate
     result["infrastructure_review"] = result.candidate & ev.infrastructure_review
     result["candidate"] = result.candidate & ~result.infrastructure_review
+    result["review_reason"] = np.where(result.infrastructure_review, review_reasons(frame, ev), "")
     result["built_core"] = ev.built_core
     result["built_area"] = ev.built_area
     result["built_index"] = ev.built_index

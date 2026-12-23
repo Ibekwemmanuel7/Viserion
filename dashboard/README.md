@@ -2,7 +2,9 @@
 
 ## First-visit infrastructure review
 
-The [2024–25 replay](../docs/INFRASTRUCTURE.md) covers a registry of 1,612 facilities. At 56 newly added sites with qualifying detections within 500 m, history-free flags fell from 35 to 30. WFIGS incident hits stayed at 1,155 of 1,184. Facility proximity alone cannot confirm false alarms.
+The [evidence audit](../docs/HEAT_AUDIT.md) found four close wildfire reports among 36 unresolved diversions. All four now stay in priority. On the 2024–25 replay, first-visit flags at 56 additional facilities fell from 30 to 28 without history and rose from 14 to 15 with history. Facility proximity alone cannot confirm false alarms.
+
+Incident hits held at 1,155 of 1,184 in the replay and 188 of 191 in a separate July 2026 sample. First July facility flags were unchanged. Use the **Infrastructure** tab to inspect the case evidence and both versions.
 
 Both dashboard uploads and the first_visit and portable CLIs now split `previous_candidate` into `candidate` and `infrastructure_review`. Check both queues and any `repeat_review` rows. Use `viserion.infrastructure.triage(frame, single=True)` for history-free screening.
 

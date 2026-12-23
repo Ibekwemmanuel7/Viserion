@@ -1,0 +1,1200 @@
+[
+  {
+    "utc": "2024-05-06T19:36:00Z",
+    "latitude": 32.64547,
+    "longitude": -114.52964,
+    "granule": "VNP14IMG.A2024127.1936.002.2024128034820.nc",
+    "original": true,
+    "revised": false,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [
+      {
+        "granule": "VJ114IMG.A2024127.2000.002.2024128032547.nc",
+        "meters": 324,
+        "minutes": 24,
+        "confidence": 9
+      },
+      {
+        "granule": "VJ114IMG.A2024127.2000.002.2024128032547.nc",
+        "meters": 618,
+        "minutes": 24,
+        "confidence": 8
+      },
+      {
+        "granule": "VJ114IMG.A2024127.2142.002.2024128034047.nc",
+        "meters": 370,
+        "minutes": 126,
+        "confidence": 8
+      },
+      {
+        "granule": "VJ114IMG.A2024127.2142.002.2024128034047.nc",
+        "meters": 400,
+        "minutes": 126,
+        "confidence": 8
+      },
+      {
+        "granule": "VJ214IMG.A2024127.2048.002.2025284043444.nc",
+        "meters": 670,
+        "minutes": 72,
+        "confidence": 9
+      }
+    ],
+    "catalog": [
+      "VJ114IMG.A2024127.2000.002.2024128032547.nc",
+      "VJ114IMG.A2024127.2142.002.2024128034047.nc",
+      "VJ214IMG.A2024127.2048.002.2025284043444.nc"
+    ]
+  },
+  {
+    "utc": "2024-05-11T19:42:00Z",
+    "latitude": 40.43662,
+    "longitude": -111.88166,
+    "granule": "VNP14IMG.A2024132.1942.002.2024133030717.nc",
+    "original": true,
+    "revised": false,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2024132.2006.002.2024134123701.nc",
+      "VJ214IMG.A2024132.1912.002.2025284060418.nc",
+      "VJ214IMG.A2024132.2054.002.2025284060417.nc"
+    ]
+  },
+  {
+    "utc": "2024-05-11T19:42:00Z",
+    "latitude": 40.43493,
+    "longitude": -111.88845,
+    "granule": "VNP14IMG.A2024132.1942.002.2024133030717.nc",
+    "original": true,
+    "revised": false,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2024132.2006.002.2024134123701.nc",
+      "VJ214IMG.A2024132.1912.002.2025284060418.nc",
+      "VJ214IMG.A2024132.2054.002.2025284060417.nc"
+    ]
+  },
+  {
+    "utc": "2024-05-12T09:42:00Z",
+    "latitude": 40.94173,
+    "longitude": -117.86069,
+    "granule": "VNP14IMG.A2024133.0942.002.2024133170116.nc",
+    "original": false,
+    "revised": true,
+    "standard": false,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2024133.1006.002.2024134132130.nc",
+      "VJ214IMG.A2024133.0912.002.2025284062847.nc",
+      "VJ214IMG.A2024133.1054.002.2025284062849.nc"
+    ]
+  },
+  {
+    "utc": "2024-05-13T09:24:00Z",
+    "latitude": 33.37797,
+    "longitude": -112.20212,
+    "granule": "VNP14IMG.A2024134.0924.002.2024134184608.nc",
+    "original": true,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2024134.0806.002.2024134160706.nc",
+      "VJ114IMG.A2024134.0948.002.2024134162452.nc",
+      "VJ214IMG.A2024134.0854.002.2025284064646.nc"
+    ]
+  },
+  {
+    "utc": "2024-05-26T21:36:00Z",
+    "latitude": 32.60167,
+    "longitude": -115.01959,
+    "granule": "VNP14IMG.A2024147.2136.002.2024166164005.nc",
+    "original": true,
+    "revised": false,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [
+      {
+        "granule": "VJ214IMG.A2024147.2112.002.2025284110646.nc",
+        "meters": 451,
+        "minutes": -24,
+        "confidence": 9
+      }
+    ],
+    "catalog": [
+      "VJ114IMG.A2024147.2024.002.2024148031004.nc",
+      "VJ214IMG.A2024147.2112.002.2025284110646.nc"
+    ]
+  },
+  {
+    "utc": "2024-06-07T09:54:00Z",
+    "latitude": 37.49351,
+    "longitude": -121.99104,
+    "granule": "VNP14IMG.A2024159.0954.002.2024166232027.nc",
+    "original": false,
+    "revised": true,
+    "standard": false,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2024159.1018.002.2024163135858.nc",
+      "VJ214IMG.A2024159.0930.002.2025284140616.nc",
+      "VJ214IMG.A2024159.1106.002.2025284140619.nc"
+    ]
+  },
+  {
+    "utc": "2024-06-21T20:12:00Z",
+    "latitude": 37.60876,
+    "longitude": -120.89394,
+    "granule": "VNP14IMG.A2024173.2012.002.2024174054648.nc",
+    "original": false,
+    "revised": true,
+    "standard": false,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2024173.2036.002.2024174030019.nc",
+      "VJ214IMG.A2024173.1948.002.2025284174226.nc",
+      "VJ214IMG.A2024173.2124.002.2025284174219.nc"
+    ]
+  },
+  {
+    "utc": "2024-06-22T19:54:00Z",
+    "latitude": 45.2261,
+    "longitude": -123.18611,
+    "granule": "VNP14IMG.A2024174.1954.002.2024175043618.nc",
+    "original": true,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [
+      {
+        "granule": "VJ214IMG.A2024174.2112.002.2025284180101.nc",
+        "meters": 259,
+        "minutes": 78,
+        "confidence": 7
+      }
+    ],
+    "catalog": [
+      "VJ114IMG.A2024174.2018.002.2024175024746.nc",
+      "VJ114IMG.A2024174.2200.002.2024175042822.nc",
+      "VJ214IMG.A2024174.2112.002.2025284180101.nc"
+    ]
+  },
+  {
+    "utc": "2024-07-01T20:24:00Z",
+    "latitude": 32.54572,
+    "longitude": -116.65348,
+    "granule": "VNP14IMG.A2024183.2024.002.2024184054152.nc",
+    "original": true,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [
+      {
+        "granule": "VJ214IMG.A2024183.2000.002.2025284202318.nc",
+        "meters": 517,
+        "minutes": -24,
+        "confidence": 9
+      }
+    ],
+    "catalog": [
+      "VJ114IMG.A2024183.2048.002.2024184023339.nc",
+      "VJ214IMG.A2024183.2000.002.2025284202318.nc",
+      "VJ214IMG.A2024183.2136.002.2025284202323.nc"
+    ]
+  },
+  {
+    "utc": "2024-07-06T09:06:00Z",
+    "latitude": 41.61892,
+    "longitude": -109.80356,
+    "granule": "VNP14IMG.A2024188.0906.002.2024188155939.nc",
+    "original": false,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2024188.0930.002.2024188143639.nc",
+      "VJ214IMG.A2024188.0842.002.2025284214254.nc",
+      "VJ214IMG.A2024188.1024.002.2025284214255.nc"
+    ]
+  },
+  {
+    "utc": "2024-07-07T20:12:00Z",
+    "latitude": 35.37158,
+    "longitude": -119.11436,
+    "granule": "VNP14IMG.A2024189.2012.002.2024190052742.nc",
+    "original": true,
+    "revised": false,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [
+      {
+        "granule": "VJ214IMG.A2024189.1948.002.2025284220016.nc",
+        "meters": 136,
+        "minutes": -24,
+        "confidence": 8
+      }
+    ],
+    "catalog": [
+      "VJ114IMG.A2024189.2036.002.2024190030137.nc",
+      "VJ214IMG.A2024189.1948.002.2025284220016.nc",
+      "VJ214IMG.A2024189.2124.002.2025284220019.nc"
+    ]
+  },
+  {
+    "utc": "2024-07-17T20:24:00Z",
+    "latitude": 45.60994,
+    "longitude": -122.77825,
+    "granule": "VNP14IMG.A2024199.2024.002.2024205173900.nc",
+    "original": true,
+    "revised": false,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [
+      {
+        "granule": "VJ114IMG.A2024199.2048.002.2024200024246.nc",
+        "meters": 337,
+        "minutes": 24,
+        "confidence": 8
+      }
+    ],
+    "catalog": [
+      "VJ114IMG.A2024199.2048.002.2024200024246.nc",
+      "VJ214IMG.A2024199.2000.002.2025285005159.nc",
+      "VJ214IMG.A2024199.2142.002.2025285005155.nc"
+    ]
+  },
+  {
+    "utc": "2024-07-18T20:06:00Z",
+    "latitude": 35.12471,
+    "longitude": -119.24472,
+    "granule": "VNP14IMG.A2024200.2006.002.2024205180028.nc",
+    "original": true,
+    "revised": false,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2024200.2030.002.2024201054311.nc",
+      "VJ214IMG.A2024200.2118.002.2025285011021.nc"
+    ]
+  },
+  {
+    "utc": "2024-07-18T20:06:00Z",
+    "latitude": 35.12696,
+    "longitude": -119.24704,
+    "granule": "VNP14IMG.A2024200.2006.002.2024205180028.nc",
+    "original": true,
+    "revised": false,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2024200.2030.002.2024201054311.nc",
+      "VJ214IMG.A2024200.2118.002.2025285011021.nc"
+    ]
+  },
+  {
+    "utc": "2024-07-20T09:48:00Z",
+    "latitude": 39.67366,
+    "longitude": -121.72856,
+    "granule": "VNP14IMG.A2024202.0948.002.2024213180147.nc",
+    "original": true,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [
+      {
+        "granule": "VJ114IMG.A2024202.1012.002.2024202171210.nc",
+        "meters": 294,
+        "minutes": 24,
+        "confidence": 8
+      }
+    ],
+    "catalog": [
+      "VJ114IMG.A2024202.1012.002.2024202171210.nc"
+    ]
+  },
+  {
+    "utc": "2024-07-20T09:48:00Z",
+    "latitude": 39.67431,
+    "longitude": -121.73349,
+    "granule": "VNP14IMG.A2024202.0948.002.2024213180147.nc",
+    "original": true,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [
+      {
+        "granule": "VJ114IMG.A2024202.1012.002.2024202171210.nc",
+        "meters": 195,
+        "minutes": 24,
+        "confidence": 8
+      }
+    ],
+    "catalog": [
+      "VJ114IMG.A2024202.1012.002.2024202171210.nc"
+    ]
+  },
+  {
+    "utc": "2024-07-20T21:06:00Z",
+    "latitude": 38.64522,
+    "longitude": -121.32573,
+    "granule": "VNP14IMG.A2024202.2106.002.2024213180131.nc",
+    "original": true,
+    "revised": false,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2024202.1954.002.2024203033539.nc",
+      "VJ114IMG.A2024202.2130.002.2024203033540.nc",
+      "VJ214IMG.A2024202.2042.002.2025285013520.nc"
+    ]
+  },
+  {
+    "utc": "2024-07-21T09:30:00Z",
+    "latitude": 33.82744,
+    "longitude": -117.17778,
+    "granule": "VNP14IMG.A2024203.0930.002.2024213183534.nc",
+    "original": true,
+    "revised": false,
+    "standard": true,
+    "single": true,
+    "reports": [
+      {
+        "id": "2024-CARRU-110467",
+        "name": "RIDER",
+        "meters": 451,
+        "seconds": -777
+      }
+    ],
+    "heat": [
+      {
+        "granule": "VJ114IMG.A2024203.0954.002.2024203164914.nc",
+        "meters": 406,
+        "minutes": 24,
+        "confidence": 8
+      },
+      {
+        "granule": "VJ214IMG.A2024203.0906.002.2025285014714.nc",
+        "meters": 167,
+        "minutes": -24,
+        "confidence": 8
+      }
+    ],
+    "catalog": [
+      "VJ114IMG.A2024203.0954.002.2024203164914.nc",
+      "VJ214IMG.A2024203.0906.002.2025285014714.nc"
+    ]
+  },
+  {
+    "utc": "2024-07-29T20:00:00Z",
+    "latitude": 32.68182,
+    "longitude": -115.6221,
+    "granule": "VNP14IMG.A2024211.2000.002.2024220233916.nc",
+    "original": true,
+    "revised": false,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2024211.2024.002.2024212031604.nc",
+      "VJ214IMG.A2024211.2112.002.2025285040756.nc"
+    ]
+  },
+  {
+    "utc": "2024-08-21T09:42:00Z",
+    "latitude": 48.49249,
+    "longitude": -122.56831,
+    "granule": "VNP14IMG.A2024234.0942.002.2024234163641.nc",
+    "original": false,
+    "revised": true,
+    "standard": false,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2024234.1006.002.2024234165501.nc",
+      "VJ214IMG.A2024234.0918.002.2025285120622.nc",
+      "VJ214IMG.A2024234.1100.002.2025285120621.nc"
+    ]
+  },
+  {
+    "utc": "2024-09-07T20:48:00Z",
+    "latitude": 37.64668,
+    "longitude": -122.42612,
+    "granule": "VNP14IMG.A2024251.2048.002.2024254175853.nc",
+    "original": true,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2024251.2112.002.2024252022841.nc",
+      "VJ214IMG.A2024251.2024.002.2025285160652.nc",
+      "VJ214IMG.A2024251.2206.002.2025285160654.nc"
+    ]
+  },
+  {
+    "utc": "2024-09-12T20:54:00Z",
+    "latitude": 38.38615,
+    "longitude": -121.95097,
+    "granule": "VNP14IMG.A2024256.2054.002.2024257041832.nc",
+    "original": true,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2024256.2118.002.2024257023201.nc",
+      "VJ214IMG.A2024256.2030.002.2025285171449.nc",
+      "VJ214IMG.A2024256.2212.002.2025285171447.nc"
+    ]
+  },
+  {
+    "utc": "2024-09-14T20:18:00Z",
+    "latitude": 47.19167,
+    "longitude": -119.33436,
+    "granule": "VNP14IMG.A2024258.2018.002.2024259053108.nc",
+    "original": false,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [
+      {
+        "granule": "VJ114IMG.A2024258.2042.002.2024259030156.nc",
+        "meters": 213,
+        "minutes": 24,
+        "confidence": 8
+      },
+      {
+        "granule": "VJ114IMG.A2024258.2042.002.2024259030156.nc",
+        "meters": 199,
+        "minutes": 24,
+        "confidence": 8
+      }
+    ],
+    "catalog": [
+      "VJ114IMG.A2024258.2042.002.2024259030156.nc",
+      "VJ214IMG.A2024258.1954.002.2025285173918.nc",
+      "VJ214IMG.A2024258.2136.002.2025285173922.nc"
+    ]
+  },
+  {
+    "utc": "2024-09-20T10:24:00Z",
+    "latitude": 37.62382,
+    "longitude": -120.91596,
+    "granule": "VNP14IMG.A2024264.1024.002.2024264190504.nc",
+    "original": true,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [
+      {
+        "granule": "VJ114IMG.A2024264.0906.002.2024264145052.nc",
+        "meters": 77,
+        "minutes": -78,
+        "confidence": 8
+      },
+      {
+        "granule": "VJ114IMG.A2024264.1048.002.2024264164321.nc",
+        "meters": 228,
+        "minutes": 24,
+        "confidence": 8
+      },
+      {
+        "granule": "VJ214IMG.A2024264.1000.002.2025285185123.nc",
+        "meters": 37,
+        "minutes": -24,
+        "confidence": 8
+      },
+      {
+        "granule": "VJ214IMG.A2024264.1000.002.2025285185123.nc",
+        "meters": 367,
+        "minutes": -24,
+        "confidence": 8
+      }
+    ],
+    "catalog": [
+      "VJ114IMG.A2024264.0906.002.2024264145052.nc",
+      "VJ114IMG.A2024264.1048.002.2024264164321.nc",
+      "VJ214IMG.A2024264.1000.002.2025285185123.nc"
+    ]
+  },
+  {
+    "utc": "2024-09-28T20:54:00Z",
+    "latitude": 32.40879,
+    "longitude": -117.05904,
+    "granule": "VNP14IMG.A2024272.2054.002.2024275174744.nc",
+    "original": true,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [
+      {
+        "granule": "VJ214IMG.A2024272.2030.002.2025285202517.nc",
+        "meters": 113,
+        "minutes": -24,
+        "confidence": 8
+      }
+    ],
+    "catalog": [
+      "VJ114IMG.A2024272.2118.002.2024273025252.nc",
+      "VJ214IMG.A2024272.2030.002.2025285202517.nc"
+    ]
+  },
+  {
+    "utc": "2024-10-07T19:48:00Z",
+    "latitude": 37.43446,
+    "longitude": -120.78484,
+    "granule": "VNP14IMG.A2024281.1948.002.2024284174025.nc",
+    "original": true,
+    "revised": false,
+    "standard": true,
+    "single": true,
+    "reports": [
+      {
+        "id": "2024-CAMMU-023490",
+        "name": "HWY 99  N/ SHANKS RD OFF RAMP",
+        "meters": 482,
+        "seconds": 79
+      }
+    ],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2024281.2012.002.2024283145943.nc",
+      "VJ114IMG.A2024281.2148.002.2024283145313.nc",
+      "VJ214IMG.A2024281.2100.002.2025286154244.nc"
+    ]
+  },
+  {
+    "utc": "2024-10-10T20:30:00Z",
+    "latitude": 32.98958,
+    "longitude": -113.50422,
+    "granule": "VNP14IMG.A2024284.2030.002.2024285054339.nc",
+    "original": true,
+    "revised": false,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2024284.2054.002.2024289130113.nc",
+      "VJ214IMG.A2024284.2006.002.2025286162415.nc"
+    ]
+  },
+  {
+    "utc": "2024-10-12T10:06:00Z",
+    "latitude": 48.49314,
+    "longitude": -122.5675,
+    "granule": "VNP14IMG.A2024286.1006.002.2024286183114.nc",
+    "original": false,
+    "revised": true,
+    "standard": false,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2024286.0854.002.2024289133800.nc",
+      "VJ114IMG.A2024286.1030.002.2024289133801.nc",
+      "VJ214IMG.A2024286.0942.002.2025286164815.nc",
+      "VJ214IMG.A2024286.1124.002.2025286164816.nc"
+    ]
+  },
+  {
+    "utc": "2024-10-22T21:42:00Z",
+    "latitude": 35.38221,
+    "longitude": -118.91583,
+    "granule": "VNP14IMG.A2024296.2142.002.2024303143245.nc",
+    "original": true,
+    "revised": false,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2024296.2030.002.2024297024102.nc",
+      "VJ214IMG.A2024296.2118.002.2025286184713.nc"
+    ]
+  },
+  {
+    "utc": "2025-05-08T19:54:00Z",
+    "latitude": 34.45509,
+    "longitude": -114.35597,
+    "granule": "VNP14IMG.A2025128.1954.002.2025133143845.nc",
+    "original": false,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2025128.2018.002.2025132142330.nc",
+      "VJ214IMG.A2025128.2106.002.2025327024828.nc"
+    ]
+  },
+  {
+    "utc": "2025-05-09T09:54:00Z",
+    "latitude": 37.49372,
+    "longitude": -121.99062,
+    "granule": "VNP14IMG.A2025129.0954.002.2025133184002.nc",
+    "original": false,
+    "revised": true,
+    "standard": false,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2025129.1018.002.2025132171816.nc",
+      "VJ214IMG.A2025129.0930.002.2025327030428.nc",
+      "VJ214IMG.A2025129.1106.002.2025327030430.nc"
+    ]
+  },
+  {
+    "utc": "2025-06-02T10:48:00Z",
+    "latitude": 35.29148,
+    "longitude": -118.99624,
+    "granule": "VNP14IMG.A2025153.1048.002.2025153190956.nc",
+    "original": true,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2025153.0930.002.2025153153504.nc",
+      "VJ214IMG.A2025153.0836.002.2025327085211.nc",
+      "VJ214IMG.A2025153.1018.002.2025327085207.nc"
+    ]
+  },
+  {
+    "utc": "2025-06-02T10:48:00Z",
+    "latitude": 35.29233,
+    "longitude": -118.99453,
+    "granule": "VNP14IMG.A2025153.1048.002.2025153190956.nc",
+    "original": false,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2025153.0930.002.2025153153504.nc",
+      "VJ214IMG.A2025153.0836.002.2025327085211.nc",
+      "VJ214IMG.A2025153.1018.002.2025327085207.nc"
+    ]
+  },
+  {
+    "utc": "2025-06-03T21:48:00Z",
+    "latitude": 46.00768,
+    "longitude": -122.84563,
+    "granule": "VNP14IMG.A2025154.2148.002.2025155072036.nc",
+    "original": true,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2025154.2030.002.2025155030547.nc",
+      "VJ114IMG.A2025154.2212.002.2025155044518.nc",
+      "VJ214IMG.A2025154.1942.002.2025327090843.nc",
+      "VJ214IMG.A2025154.2124.002.2025327090907.nc"
+    ]
+  },
+  {
+    "utc": "2025-06-09T19:54:00Z",
+    "latitude": 45.15071,
+    "longitude": -122.88969,
+    "granule": "VNP14IMG.A2025160.1954.002.2025161051903.nc",
+    "original": true,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2025160.2018.002.2025161025726.nc",
+      "VJ114IMG.A2025160.2200.002.2025161052529.nc",
+      "VJ214IMG.A2025160.2112.002.2025327100814.nc"
+    ]
+  },
+  {
+    "utc": "2025-06-09T21:36:00Z",
+    "latitude": 35.65211,
+    "longitude": -118.32165,
+    "granule": "VNP14IMG.A2025160.2136.002.2025161051904.nc",
+    "original": true,
+    "revised": false,
+    "standard": true,
+    "single": true,
+    "reports": [
+      {
+        "id": "2025-CASQF-000584",
+        "name": "Bella",
+        "meters": 620,
+        "seconds": -947
+      }
+    ],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2025160.2018.002.2025161025726.nc",
+      "VJ114IMG.A2025160.2154.002.2025161052528.nc",
+      "VJ214IMG.A2025160.2106.002.2025327100815.nc"
+    ]
+  },
+  {
+    "utc": "2025-06-11T11:12:00Z",
+    "latitude": 48.49297,
+    "longitude": -122.56667,
+    "granule": "VNP14IMG.A2025162.1112.002.2025162185159.nc",
+    "original": false,
+    "revised": true,
+    "standard": false,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2025162.0954.002.2025162181829.nc",
+      "VJ114IMG.A2025162.1136.002.2025162174631.nc",
+      "VJ214IMG.A2025162.0906.002.2025327103734.nc",
+      "VJ214IMG.A2025162.1048.002.2025327103734.nc"
+    ]
+  },
+  {
+    "utc": "2025-06-11T11:12:00Z",
+    "latitude": 48.47019,
+    "longitude": -122.55351,
+    "granule": "VNP14IMG.A2025162.1112.002.2025162185159.nc",
+    "original": false,
+    "revised": true,
+    "standard": false,
+    "single": true,
+    "reports": [],
+    "heat": [
+      {
+        "granule": "VJ214IMG.A2025162.0906.002.2025327103734.nc",
+        "meters": 338,
+        "minutes": -126,
+        "confidence": 8
+      },
+      {
+        "granule": "VJ214IMG.A2025162.1048.002.2025327103734.nc",
+        "meters": 200,
+        "minutes": -24,
+        "confidence": 8
+      },
+      {
+        "granule": "VJ214IMG.A2025162.1048.002.2025327103734.nc",
+        "meters": 286,
+        "minutes": -24,
+        "confidence": 8
+      }
+    ],
+    "catalog": [
+      "VJ114IMG.A2025162.0954.002.2025162181829.nc",
+      "VJ114IMG.A2025162.1136.002.2025162174631.nc",
+      "VJ214IMG.A2025162.0906.002.2025327103734.nc",
+      "VJ214IMG.A2025162.1048.002.2025327103734.nc"
+    ]
+  },
+  {
+    "utc": "2025-06-12T09:18:00Z",
+    "latitude": 35.39475,
+    "longitude": -118.92223,
+    "granule": "VNP14IMG.A2025163.0918.002.2025163163013.nc",
+    "original": false,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [
+      {
+        "granule": "VJ114IMG.A2025163.0942.002.2025163153022.nc",
+        "meters": 128,
+        "minutes": 24,
+        "confidence": 8
+      },
+      {
+        "granule": "VJ214IMG.A2025163.0854.002.2025327104936.nc",
+        "meters": 381,
+        "minutes": -24,
+        "confidence": 8
+      },
+      {
+        "granule": "VJ214IMG.A2025163.0854.002.2025327104936.nc",
+        "meters": 399,
+        "minutes": -24,
+        "confidence": 8
+      }
+    ],
+    "catalog": [
+      "VJ114IMG.A2025163.0942.002.2025163153022.nc",
+      "VJ214IMG.A2025163.0854.002.2025327104936.nc",
+      "VJ214IMG.A2025163.1030.002.2025327104938.nc"
+    ]
+  },
+  {
+    "utc": "2025-06-29T10:42:00Z",
+    "latitude": 36.53337,
+    "longitude": -119.30036,
+    "granule": "VNP14IMG.A2025180.1042.002.2025180193639.nc",
+    "original": false,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [
+      {
+        "granule": "VJ114IMG.A2025180.0924.002.2025180161618.nc",
+        "meters": 223,
+        "minutes": -78,
+        "confidence": 8
+      },
+      {
+        "granule": "VJ214IMG.A2025180.1012.002.2025327150636.nc",
+        "meters": 336,
+        "minutes": -30,
+        "confidence": 8
+      }
+    ],
+    "catalog": [
+      "VJ114IMG.A2025180.0924.002.2025180161618.nc",
+      "VJ214IMG.A2025180.1012.002.2025327150636.nc"
+    ]
+  },
+  {
+    "utc": "2025-07-03T20:48:00Z",
+    "latitude": 46.15838,
+    "longitude": -123.40553,
+    "granule": "VNP14IMG.A2025184.2048.002.2025185043121.nc",
+    "original": true,
+    "revised": false,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2025184.2112.002.2025185023940.nc",
+      "VJ214IMG.A2025184.2018.002.2025327193342.nc",
+      "VJ214IMG.A2025184.2200.002.2025327193337.nc"
+    ]
+  },
+  {
+    "utc": "2025-07-10T20:12:00Z",
+    "latitude": 37.60614,
+    "longitude": -120.89587,
+    "granule": "VNP14IMG.A2025191.2012.002.2025197141256.nc",
+    "original": false,
+    "revised": true,
+    "standard": false,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2025191.2036.002.2025192044221.nc",
+      "VJ214IMG.A2025191.1948.002.2025327214135.nc",
+      "VJ214IMG.A2025191.2130.002.2025327214137.nc"
+    ]
+  },
+  {
+    "utc": "2025-07-27T10:18:00Z",
+    "latitude": 32.58067,
+    "longitude": -115.48648,
+    "granule": "VNP14IMG.A2025208.1018.002.2025210082804.nc",
+    "original": true,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2025208.0900.002.2025209230401.nc",
+      "VJ214IMG.A2025208.0948.002.2025328021942.nc"
+    ]
+  },
+  {
+    "utc": "2025-08-05T22:06:00Z",
+    "latitude": 38.05151,
+    "longitude": -122.13008,
+    "granule": "VNP14IMG.A2025217.2206.002.2025218090241.nc",
+    "original": false,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [
+      {
+        "granule": "VJ214IMG.A2025217.2142.002.2025328045109.nc",
+        "meters": 562,
+        "minutes": -24,
+        "confidence": 8
+      }
+    ],
+    "catalog": [
+      "VJ114IMG.A2025217.2048.002.2025218023344.nc",
+      "VJ214IMG.A2025217.2000.002.2025328045109.nc",
+      "VJ214IMG.A2025217.2142.002.2025328045109.nc"
+    ]
+  },
+  {
+    "utc": "2025-08-05T22:06:00Z",
+    "latitude": 38.05815,
+    "longitude": -122.13029,
+    "granule": "VNP14IMG.A2025217.2206.002.2025218090241.nc",
+    "original": true,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [
+      {
+        "granule": "VJ214IMG.A2025217.2142.002.2025328045109.nc",
+        "meters": 330,
+        "minutes": -24,
+        "confidence": 8
+      }
+    ],
+    "catalog": [
+      "VJ114IMG.A2025217.2048.002.2025218023344.nc",
+      "VJ214IMG.A2025217.2000.002.2025328045109.nc",
+      "VJ214IMG.A2025217.2142.002.2025328045109.nc"
+    ]
+  },
+  {
+    "utc": "2025-08-14T21:00:00Z",
+    "latitude": 42.93276,
+    "longitude": -123.39947,
+    "granule": "VNP14IMG.A2025226.2100.002.2025228035749.nc",
+    "original": true,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2025226.2124.002.2025227060255.nc",
+      "VJ214IMG.A2025226.2030.002.2025328072730.nc",
+      "VJ214IMG.A2025226.2212.002.2025328072725.nc"
+    ]
+  },
+  {
+    "utc": "2025-08-20T20:42:00Z",
+    "latitude": 37.6829,
+    "longitude": -113.0797,
+    "granule": "VNP14IMG.A2025232.2042.002.2025233200343.nc",
+    "original": true,
+    "revised": false,
+    "standard": true,
+    "single": true,
+    "reports": [
+      {
+        "id": "2025-UTSWS-000419",
+        "name": "1400 W",
+        "meters": 129,
+        "seconds": 486
+      }
+    ],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2025232.1930.002.2025233010033.nc",
+      "VJ114IMG.A2025232.2106.002.2025233033909.nc",
+      "VJ214IMG.A2025232.2018.002.2025328090945.nc"
+    ]
+  },
+  {
+    "utc": "2025-08-23T08:24:00Z",
+    "latitude": 45.62951,
+    "longitude": -109.2327,
+    "granule": "VNP14IMG.A2025235.0824.002.2025235183447.nc",
+    "original": false,
+    "revised": true,
+    "standard": false,
+    "single": true,
+    "reports": [],
+    "heat": [
+      {
+        "granule": "VJ114IMG.A2025235.0848.002.2025235182158.nc",
+        "meters": 315,
+        "minutes": 24,
+        "confidence": 8
+      }
+    ],
+    "catalog": [
+      "VJ114IMG.A2025235.0848.002.2025235182158.nc",
+      "VJ114IMG.A2025235.1030.002.2025235185709.nc",
+      "VJ214IMG.A2025235.0800.002.2025328100117.nc",
+      "VJ214IMG.A2025235.0936.002.2025328100121.nc"
+    ]
+  },
+  {
+    "utc": "2025-08-25T20:54:00Z",
+    "latitude": 42.93341,
+    "longitude": -123.39919,
+    "granule": "VNP14IMG.A2025237.2054.002.2025241035214.nc",
+    "original": true,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2025237.2118.002.2025238025845.nc",
+      "VJ214IMG.A2025237.2024.002.2025328103355.nc",
+      "VJ214IMG.A2025237.2206.002.2025328103352.nc"
+    ]
+  },
+  {
+    "utc": "2025-09-09T09:48:00Z",
+    "latitude": 40.94157,
+    "longitude": -117.86069,
+    "granule": "VNP14IMG.A2025252.0948.002.2025253172237.nc",
+    "original": false,
+    "revised": true,
+    "standard": false,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2025252.0830.002.2025253185532.nc",
+      "VJ114IMG.A2025252.1012.002.2025253185436.nc",
+      "VJ214IMG.A2025252.0924.002.2025329070100.nc"
+    ]
+  },
+  {
+    "utc": "2025-09-10T11:06:00Z",
+    "latitude": 48.49314,
+    "longitude": -122.56874,
+    "granule": "VNP14IMG.A2025253.1106.002.2025253203527.nc",
+    "original": false,
+    "revised": true,
+    "standard": false,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2025253.0948.002.2025254012835.nc",
+      "VJ114IMG.A2025253.1130.002.2025254012859.nc",
+      "VJ214IMG.A2025253.0900.002.2025329072433.nc",
+      "VJ214IMG.A2025253.1042.002.2025329072432.nc"
+    ]
+  },
+  {
+    "utc": "2025-09-15T21:00:00Z",
+    "latitude": 38.3835,
+    "longitude": -121.94986,
+    "granule": "VNP14IMG.A2025258.2100.002.2025259045255.nc",
+    "original": false,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2025258.2118.002.2025259025929.nc",
+      "VJ214IMG.A2025258.2030.002.2025329085003.nc",
+      "VJ214IMG.A2025258.2212.002.2025329085002.nc"
+    ]
+  },
+  {
+    "utc": "2025-09-22T20:24:00Z",
+    "latitude": 35.88299,
+    "longitude": -114.96384,
+    "granule": "VNP14IMG.A2025265.2024.002.2025266061239.nc",
+    "original": true,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2025265.2048.002.2025266023705.nc",
+      "VJ214IMG.A2025265.2000.002.2025329103006.nc",
+      "VJ214IMG.A2025265.2142.002.2025329103004.nc"
+    ]
+  },
+  {
+    "utc": "2025-09-22T20:24:00Z",
+    "latitude": 35.89169,
+    "longitude": -114.95618,
+    "granule": "VNP14IMG.A2025265.2024.002.2025266061239.nc",
+    "original": true,
+    "revised": true,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2025265.2048.002.2025266023705.nc",
+      "VJ214IMG.A2025265.2000.002.2025329103006.nc",
+      "VJ214IMG.A2025265.2142.002.2025329103004.nc"
+    ]
+  },
+  {
+    "utc": "2025-09-23T20:06:00Z",
+    "latitude": 33.43443,
+    "longitude": -112.36115,
+    "granule": "VNP14IMG.A2025266.2006.002.2025267224217.nc",
+    "original": false,
+    "revised": true,
+    "standard": false,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2025266.2030.002.2025267031439.nc",
+      "VJ214IMG.A2025266.1942.002.2025329104537.nc",
+      "VJ214IMG.A2025266.2118.002.2025329104537.nc"
+    ]
+  },
+  {
+    "utc": "2025-10-07T20:48:00Z",
+    "latitude": 36.31765,
+    "longitude": -119.2146,
+    "granule": "VNP14IMG.A2025280.2048.002.2025282040114.nc",
+    "original": true,
+    "revised": false,
+    "standard": true,
+    "single": true,
+    "reports": [],
+    "heat": [],
+    "catalog": [
+      "VJ114IMG.A2025280.2106.002.2025281032744.nc",
+      "VJ214IMG.A2025280.2018.002.2025340053602.nc",
+      "VJ214IMG.A2025280.2200.002.2025340053603.nc"
+    ]
+  }
+]

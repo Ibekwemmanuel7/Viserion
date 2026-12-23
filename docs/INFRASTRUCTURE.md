@@ -1,5 +1,7 @@
 # Infrastructure review on the first overpass
 
+This page describes the previous rule. See the [current audit and rule](HEAT_AUDIT.md). The evaluation command now writes both versions to revised.json.
+
 The history-free path uses the existing MODIS ensemble at 0.27 with a complete VIIRS granule. The standard path also applies persistent-cell and repeat checks. Both preserve the input rows. Inspect both candidate and review queues. The older industrial advisory remains a separate annotation.
 
 ## Evidence and decision

@@ -65,3 +65,43 @@ def test_first_visit_partition(monkeypatch):
     assert result.infrastructure_review.tolist() == [True, False]
     assert not result.candidate.any()
     assert result.index.equals(d.index)
+
+
+def test_revised_power_and_density_guards():
+    frame = pd.DataFrame({"frp_mw": [5, 5.01, .5, .51, 2, 2.01, 2, 0]})
+    ev = pd.DataFrame(dict(
+        built_area=[.35,.35,.1,.1,.5,.5,.5,.5],
+        built_core=[.4,.4,.3,.3,.6,.6,.6,.6],
+        neighbors_5km=[0,0,0,0,3,3,4,0],
+        review_eligible=[True]*4+[False]*4))
+    ev["built_index"] = np.sqrt(ev.built_area * ev.built_core)
+    assert infra.revised_review(frame,ev).tolist()==[True,False,True,False,True,False,False,False]
+
+
+def test_case_reconciliation():
+    docs = Path(__file__).resolve().parents[1]/"docs"
+    cases = json.loads((docs/"heat_audit.json").read_text())
+    assert len({(r["granule"],r["latitude"],r["longitude"]) for r in cases})==len(cases)
+    assert sum(r["original"] for r in cases)==36
+    assert sum(bool(r["reports"]) for r in cases)==4
+    assert sum(bool(r["heat"]) for r in cases if r["original"])==12
+    for row in cases:
+        assert row["catalog"]
+        for event in row["reports"]:
+            assert row["original"] and not row["revised"]
+            assert event["meters"]<=1000 and abs(event["seconds"])<=3600
+        for heat in row["heat"]:
+            assert heat["granule"] in row["catalog"]
+            assert heat["meters"]<=750 and abs(heat["minutes"])<=180
+    data = json.loads((docs/"revised.json").read_text())
+    assert sum(r["standard"] and r["revised"] for r in cases)==sum(
+        data[y]["unresolved_moved"] for y in ("2024","2025"))
+    for y in ("2024","2025"):
+        assert data[y]["wildfire_rows_moved"]==data[y]["single_fire_moved"]==0
+        for prefix in ("","single_"):
+            for key in ("events_detected","first_day_detected","wildfire_recall"):
+                assert data[y][prefix+"legacy"][key]==data[y][prefix+"after"][key]
+    july = json.loads((docs/"july_sample.json").read_text())
+    for mode in ("single","priority"):
+        assert july[mode]["revised"]["fire_diversions"]==0
+        assert july[mode]["revised"]["events_detected"]==july[mode]["legacy"]["events_detected"]

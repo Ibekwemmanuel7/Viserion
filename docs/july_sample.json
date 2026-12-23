@@ -1,0 +1,109 @@
+{
+  "rows": 61224,
+  "dates": [
+    "2026-07-01",
+    "2026-07-02",
+    "2026-07-03",
+    "2026-07-04",
+    "2026-07-05",
+    "2026-07-06",
+    "2026-07-07",
+    "2026-07-08",
+    "2026-07-09",
+    "2026-07-10",
+    "2026-07-17",
+    "2026-07-18",
+    "2026-07-19",
+    "2026-07-20",
+    "2026-07-21",
+    "2026-07-22",
+    "2026-07-23",
+    "2026-07-24",
+    "2026-07-25",
+    "2026-07-26",
+    "2026-07-27",
+    "2026-07-28",
+    "2026-07-29",
+    "2026-07-30",
+    "2026-07-31"
+  ],
+  "perimeter_sha256": "aa03163036c37ff7c59878d14161c501bed422bc905be396f17a9de52c617801",
+  "catalog": 218,
+  "unavailable": 0,
+  "single": {
+    "legacy": {
+      "wildfire_rows": 57945,
+      "recurring_rows": 1077,
+      "wildfire_recall": 0.9996548451117439,
+      "recurring_recall": 0.6128133704735376,
+      "recurring_alerts": 417,
+      "abstentions": 0,
+      "events": 191,
+      "events_detected": 188,
+      "first_day_detected": 188,
+      "fire_diversions": 0,
+      "review_rows": 3
+    },
+    "revised": {
+      "wildfire_rows": 57945,
+      "recurring_rows": 1077,
+      "wildfire_recall": 0.9996548451117439,
+      "recurring_recall": 0.61652739090065,
+      "recurring_alerts": 413,
+      "abstentions": 0,
+      "events": 191,
+      "events_detected": 188,
+      "first_day_detected": 188,
+      "fire_diversions": 0,
+      "review_rows": 8
+    }
+  },
+  "priority": {
+    "legacy": {
+      "wildfire_rows": 57945,
+      "recurring_rows": 1077,
+      "wildfire_recall": 0.9996203296229182,
+      "recurring_recall": 0.9442896935933147,
+      "recurring_alerts": 60,
+      "abstentions": 0,
+      "events": 191,
+      "events_detected": 188,
+      "first_day_detected": 188,
+      "fire_diversions": 0,
+      "review_rows": 1
+    },
+    "revised": {
+      "wildfire_rows": 57945,
+      "recurring_rows": 1077,
+      "wildfire_recall": 0.9996203296229182,
+      "recurring_recall": 0.9442896935933147,
+      "recurring_alerts": 60,
+      "abstentions": 0,
+      "events": 191,
+      "events_detected": 188,
+      "first_day_detected": 188,
+      "fire_diversions": 0,
+      "review_rows": 1
+    }
+  },
+  "first_in_month": {
+    "rows": 68,
+    "sites": 60,
+    "single": {
+      "before": 22,
+      "after": 20,
+      "sites_before": 19,
+      "sites_after": 17,
+      "legacy": 20,
+      "sites_legacy": 17
+    },
+    "priority": {
+      "before": 7,
+      "after": 6,
+      "sites_before": 6,
+      "sites_after": 5,
+      "legacy": 6,
+      "sites_legacy": 5
+    }
+  }
+}

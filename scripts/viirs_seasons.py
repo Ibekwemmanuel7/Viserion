@@ -14,14 +14,14 @@ COLS = {"latitude":"latitude","longitude":"longitude","BT_I4":"T4","BT_I5":"T5",
         "sol_zen":"SolZenAng","view_zen":"ViewZenAng","frp_mw":"power"}
 
 
-def acquire(year):
+def acquire(year, window=None):
     import earthaccess as e
     if not e.login(strategy="netrc").authenticated:
         raise RuntimeError("Earthdata login required")
     dest = RAW/str(year)
     dest.mkdir(exist_ok=True,parents=True)
     granules = e.search_data(short_name="VNP14IMG",version="002",
-        bounding_box=(-125,32,-109,49),temporal=(f"{year}-05-01T00:00:00Z",f"{year}-10-31T23:59:59Z"))
+        bounding_box=(-125,32,-109,49),temporal=window or (f"{year}-05-01T00:00:00Z",f"{year}-10-31T23:59:59Z"))
     files = {g.data_links()[0].split("/")[-1]:g for g in granules}
     if not files or len(files)!=len(granules):
         raise ValueError("Empty or duplicate catalog")
