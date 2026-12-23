@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT))
 from viserion import Viserion, predict
 from viserion.portable import MODEL, REQUIRED, persistent
 from viserion.repeat import screen as screen_repeats
+from viserion.first_visit import annotate
 from viserion.features import COLUMNS, aligned_rows, decisions, normalize, transform
 
 CLASS_NAMES = ("Low confidence", "Wildfire candidate", "Potential static source")
@@ -23,7 +24,7 @@ st.set_page_config(page_title="Viserion | Thermal observations", layout="wide")
 st.title("Viserion")
 st.caption("VIIRS thermal anomaly research · Western United States · 2018–2025")
 st.warning("Research only. Reference labels include recurring-source proxies. Unsuitable for emergency decisions.")
-seasons, primary, industrial, audit, screen = st.tabs(["Original validation", "MODIS screening", "Repeat & industrial audit", "Earlier studies", "Legacy classification"])
+seasons, primary, visit, industrial, audit, screen = st.tabs(["Original validation", "MODIS screening", "First visit", "Repeat & industrial audit", "Earlier studies", "Legacy classification"])
 
 
 @st.cache_resource
@@ -49,6 +50,9 @@ with primary:
                 st.info("No dates supplied. Within-season repeat checks are disabled.")
             results = screen_repeats(frame)
             frame[results.columns] = results
+            advisory = annotate(frame)
+            frame[advisory.columns] = advisory
+            st.caption(f"{int(frame.industrial_advisory.sum()):,} industrial advisories, including {int((frame.industrial_advisory & frame.candidate).sum()):,} in the priority queue. Advisories never change the wildfire decision.")
             frame["near_historical_site"] = persistent(frame,rule["persistent_cells"])
             frame["cutoff"] = np.where(frame.near_historical_site,rule["persistent_cutoff"],rule["cutoff"])
             for col,title,count in zip(st.columns(3),["Original candidates","Priority queue","Repeat review"],
@@ -96,6 +100,42 @@ with seasons:
     st.info("First day means the first eligible VIIRS observation date within the subset. WFIGS perimeters do not identify the ignition time. Recurring sites outside mapped perimeters are proxy negatives, not confirmed industrial sources.")
     st.download_button("Download evaluation JSON",json.dumps(report,indent=2),"viserion_holdout.json")
 
+
+with visit:
+    st.subheader("First visit · Industrial context")
+    st.write("Score complete overpasses without prior detections, dates or facility coordinates. This classifier compares thermal and neighborhood patterns with static 2019 MODIS land cover. It cannot identify the cause of a heat source.")
+    st.warning("An industrial advisory can coincide with a wildfire. It never removes or delays a wildfire candidate. Use MODIS screening for the separate wildfire decision.")
+    st.download_button("Download first-visit template",pd.DataFrame(columns=REQUIRED).to_csv(index=False),"first_visit.csv")
+    upload = st.file_uploader("Single-visit measurements",type=["parquet","csv"],key="visit")
+    if st.button("Assess industrial context",disabled=upload is None):
+        try:
+            observations = pd.read_csv(upload) if upload.name.lower().endswith(".csv") else pd.read_parquet(upload)
+            marks = annotate(observations)
+            observations[marks.columns] = marks
+            st.metric("Industrial advisories",f"{int(marks.industrial_advisory.sum()):,} / {len(marks):,}")
+            st.dataframe(observations.sort_values("industrial_score",ascending=False),hide_index=True)
+            st.download_button("Download advisory results",observations.to_csv(index=False),"first_visit_scores.csv",on_click="ignore")
+        except Exception as exc:
+            st.error(f"Unable to score these observations. {exc}")
+    st.subheader("Facilities excluded from fitting · 2024–25")
+    report = json.loads((ROOT/"docs/first_visit.json").read_text())
+    st.caption("Each model excludes its assigned 100 km blocks and a 2 km buffer. The EPA inventory supplies labels for other regions. A match establishes proximity only.")
+    distance = st.select_slider("Unique EPA match radius in meters",[375,500,750],value=500,key="visit_distance")
+    data = report[str(distance)]
+    table = []
+    for key,title in [("first","First qualifying overpass"),("no_earlier_match","First overpass · no 2018–23 match"),("all","All qualifying overpasses")]:
+        a = data[key]
+        table.append({"Scope":title,"Facilities":a["sites"],"Advised facilities":a["sites_flagged"],
+                      "Nearby rows":a["rows"],"Advised rows":a["review_rows"],
+                      "Priority flags":a["priority_rows"],"Flags annotated":a["priority_annotated"]})
+    st.dataframe(pd.DataFrame(table),hide_index=True)
+    st.write(f"First-overpass sites advised: {data['first']['sites_flagged']} vs {data['comparator_first_sites']} using the previous ranking. With no earlier match: {data['no_earlier_match']['sites_flagged']} vs {data['comparator_novel_sites']}.")
+    st.caption("This retrospective comparison matches 624 wildfire annotations for each ranking. Advisories are not removed false alarms.")
+    st.caption("A facility counts once if any matching observation was advised. The no-earlier-match subset is small. Scores are rankings, not calibrated probabilities.")
+    for yr in ("2024","2025"):
+        a=report[yr]
+        st.write(f"{yr} · {a['wildfire_review']:,} wildfire-associated rows received industrial advisories. Suppressing all advisories would lose {a['before']['events_detected']-a['if_vetoed']['events_detected']} incident hits.")
+    st.download_button("Download first-visit evaluation",json.dumps(report,indent=2),"first_visit.json")
 
 with industrial:
     evidence = json.loads((ROOT/"docs/industrial.json").read_text())

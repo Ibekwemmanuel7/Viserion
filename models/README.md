@@ -1,5 +1,11 @@
 # Primary model · MODIS ensemble
 
+## First-visit industrial advisory
+
+Use the **First visit** dashboard tab or `python -m viserion.first_visit observations.parquet annotated.csv` with complete overpasses and MODIS context. The single-overpass classifier requires no thermal history. It adds an industrial score and advisory without changing wildfire decisions.
+
+At 500 m it annotated 72 of 84 geographically held-out facilities on their first qualifying 2024–25 overpass versus 68 for the older ranking. Among 11 with no earlier archive match, it annotated 7 versus 8. Suppressing all advisories would lose 36 wildfire incident hits. See [methods and limitations](../docs/FIRST_VISIT.md) and [results](../docs/first_visit.json).
+
 The [portable ensemble](../models/portable/) includes three XGBoost members and a versioned decision policy. Use [the evaluation protocol](../docs/PORTABLE.md) for geographic scope, temporal partitions, limitations and reproduction. [Held-out results](../docs/holdout.json) show stronger incident coverage but lower recurrence recall in unfamiliar cells. For research only. The earlier binary model below remains available.
 
 # Viserion binary research release

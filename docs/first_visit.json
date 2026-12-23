@@ -1,0 +1,249 @@
+{
+  "sha256": {
+    "block0.ubj": "619e241c3907b6a1fc6add1d4edf774cdc48b5577371944bf5fe29c00acd2ee7",
+    "block1.ubj": "487850828703a75074fa6af6cd8e52697ffe205e2f0ced9cff5117bc9128ab4e",
+    "block2.ubj": "36cbe96b78b152fcc83f3d25a2aad2a2845f4982d1ec59c68b2364b0ee7bf62f",
+    "block3.ubj": "58ccdbb6f3a87c0507963005ea40b6c17ed0f489447e94ceb10d52904ad08038",
+    "block4.ubj": "cbd7c221d7447f9a9892e7adb307b85e59efd5d72f1407d903bed544b42fd474",
+    "policy.json": "796093a046cbb40179bc99cb39d14cebc7bc7f16a7dab3798dd158e75141a65b",
+    "urban.bin": "9829b6f2eb27c53f10e292f80a5b6fa605ba94b3c457b5a34ae6ae49b5770dfd"
+  },
+  "2024": {
+    "before": {
+      "wildfire_rows": 138787,
+      "recurring_rows": 8740,
+      "wildfire_recall": 0.9950571739428045,
+      "recurring_recall": 0.8789473684210526,
+      "recurring_alerts": 1058,
+      "abstentions": 0,
+      "events": 679,
+      "events_detected": 661,
+      "first_day_detected": 658
+    },
+    "if_vetoed": {
+      "wildfire_rows": 138787,
+      "recurring_rows": 8740,
+      "wildfire_recall": 0.9935008322105097,
+      "recurring_recall": 0.8850114416475973,
+      "recurring_alerts": 1005,
+      "abstentions": 0,
+      "events": 679,
+      "events_detected": 637,
+      "first_day_detected": 634
+    },
+    "industrial": {
+      "rows": 2328,
+      "sites": 63,
+      "review_rows": 1738,
+      "sites_flagged": 54,
+      "strict_sites": 23,
+      "priority_rows": 9,
+      "priority_annotated": 2,
+      "no_history_flags": 776,
+      "no_history_annotated": 376
+    },
+    "review": 8093,
+    "wildfire_review": 502,
+    "priority_review": 707,
+    "unresolved_priority_review": 438
+  },
+  "2025": {
+    "before": {
+      "wildfire_rows": 79888,
+      "recurring_rows": 10839,
+      "wildfire_recall": 0.9987732825956339,
+      "recurring_recall": 0.8040409631884861,
+      "recurring_alerts": 2124,
+      "abstentions": 0,
+      "events": 505,
+      "events_detected": 494,
+      "first_day_detected": 494
+    },
+    "if_vetoed": {
+      "wildfire_rows": 79888,
+      "recurring_rows": 10839,
+      "wildfire_recall": 0.9974213899459243,
+      "recurring_recall": 0.8096687886336378,
+      "recurring_alerts": 2063,
+      "abstentions": 0,
+      "events": 505,
+      "events_detected": 482,
+      "first_day_detected": 482
+    },
+    "industrial": {
+      "rows": 2857,
+      "sites": 75,
+      "review_rows": 2216,
+      "sites_flagged": 65,
+      "strict_sites": 31,
+      "priority_rows": 12,
+      "priority_annotated": 4,
+      "no_history_flags": 856,
+      "no_history_annotated": 410
+    },
+    "review": 8385,
+    "wildfire_review": 122,
+    "priority_review": 540,
+    "unresolved_priority_review": 371
+  },
+  "fire_budget": {
+    "advisory": 624,
+    "baseline": 624
+  },
+  "375": {
+    "all": {
+      "rows": 4170,
+      "sites": 70,
+      "review_rows": 3258,
+      "sites_flagged": 62,
+      "strict_sites": 28,
+      "priority_rows": 12,
+      "priority_annotated": 3,
+      "no_history_flags": 1175,
+      "no_history_annotated": 615
+    },
+    "first": {
+      "rows": 74,
+      "sites": 70,
+      "review_rows": 66,
+      "sites_flagged": 62,
+      "strict_sites": 18,
+      "priority_rows": 7,
+      "priority_annotated": 2,
+      "no_history_flags": 14,
+      "no_history_annotated": 8
+    },
+    "comparator_first_sites": 60,
+    "comparator_novel_sites": 8,
+    "first_auc": 0.9934212811187774,
+    "first_baseline_auc": 0.9957929668550453,
+    "no_earlier_match": {
+      "rows": 10,
+      "sites": 10,
+      "review_rows": 7,
+      "sites_flagged": 7,
+      "strict_sites": 2,
+      "priority_rows": 3,
+      "priority_annotated": 1,
+      "no_history_flags": 3,
+      "no_history_annotated": 1
+    },
+    "no_prior_days": {
+      "rows": 105,
+      "sites": 62,
+      "review_rows": 90,
+      "sites_flagged": 54,
+      "strict_sites": 15,
+      "priority_rows": 10,
+      "priority_annotated": 3,
+      "no_history_flags": 25,
+      "no_history_annotated": 15
+    },
+    "baseline_auc": 0.9947283549632228,
+    "auc": 0.9940568076920652
+  },
+  "500": {
+    "all": {
+      "rows": 5185,
+      "sites": 84,
+      "review_rows": 3954,
+      "sites_flagged": 72,
+      "strict_sites": 35,
+      "priority_rows": 21,
+      "priority_annotated": 6,
+      "no_history_flags": 1632,
+      "no_history_annotated": 786
+    },
+    "first": {
+      "rows": 91,
+      "sites": 84,
+      "review_rows": 76,
+      "sites_flagged": 72,
+      "strict_sites": 19,
+      "priority_rows": 13,
+      "priority_annotated": 4,
+      "no_history_flags": 24,
+      "no_history_annotated": 13
+    },
+    "comparator_first_sites": 68,
+    "comparator_novel_sites": 8,
+    "first_auc": 0.9936392383197001,
+    "first_baseline_auc": 0.9935860458279573,
+    "no_earlier_match": {
+      "rows": 13,
+      "sites": 11,
+      "review_rows": 7,
+      "sites_flagged": 7,
+      "strict_sites": 1,
+      "priority_rows": 6,
+      "priority_annotated": 1,
+      "no_history_flags": 6,
+      "no_history_annotated": 1
+    },
+    "no_prior_days": {
+      "rows": 126,
+      "sites": 71,
+      "review_rows": 103,
+      "sites_flagged": 59,
+      "strict_sites": 15,
+      "priority_rows": 16,
+      "priority_annotated": 5,
+      "no_history_flags": 33,
+      "no_history_annotated": 18
+    },
+    "baseline_auc": 0.9925137238953067,
+    "auc": 0.9921872106254036
+  },
+  "750": {
+    "all": {
+      "rows": 6673,
+      "sites": 89,
+      "review_rows": 4921,
+      "sites_flagged": 72,
+      "strict_sites": 29,
+      "priority_rows": 33,
+      "priority_annotated": 9,
+      "no_history_flags": 2194,
+      "no_history_annotated": 908
+    },
+    "first": {
+      "rows": 100,
+      "sites": 89,
+      "review_rows": 77,
+      "sites_flagged": 72,
+      "strict_sites": 13,
+      "priority_rows": 19,
+      "priority_annotated": 7,
+      "no_history_flags": 32,
+      "no_history_annotated": 15
+    },
+    "comparator_first_sites": 69,
+    "comparator_novel_sites": 10,
+    "first_auc": 0.985773339430662,
+    "first_baseline_auc": 0.9910299531267863,
+    "no_earlier_match": {
+      "rows": 18,
+      "sites": 15,
+      "review_rows": 9,
+      "sites_flagged": 8,
+      "strict_sites": 0,
+      "priority_rows": 7,
+      "priority_annotated": 1,
+      "no_history_flags": 8,
+      "no_history_annotated": 1
+    },
+    "no_prior_days": {
+      "rows": 154,
+      "sites": 81,
+      "review_rows": 121,
+      "sites_flagged": 65,
+      "strict_sites": 13,
+      "priority_rows": 24,
+      "priority_annotated": 7,
+      "no_history_flags": 43,
+      "no_history_annotated": 20
+    },
+    "baseline_auc": 0.9906064125327652,
+    "auc": 0.9891393414052466
+  }
+}

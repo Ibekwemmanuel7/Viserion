@@ -1,5 +1,11 @@
 # Viserion dashboard
 
+## First-visit industrial advisory
+
+Use the **First visit** dashboard tab or `python -m viserion.first_visit observations.parquet annotated.csv` with complete overpasses and MODIS context. The single-overpass classifier requires no thermal history. It adds an industrial score and advisory without changing wildfire decisions.
+
+At 500 m it annotated 72 of 84 geographically held-out facilities on their first qualifying 2024–25 overpass versus 68 for the older ranking. Among 11 with no earlier archive match, it annotated 7 versus 8. Suppressing all advisories would lose 36 wildfire incident hits. See [methods and limitations](../docs/FIRST_VISIT.md) and [results](../docs/first_visit.json).
+
 ## Repeat review
 
 The MODIS upload tab and portable CLI now preserve the original `baseline` flag and split it into priority `candidate` and `repeat_review`. Inspect both queues. Add UTC `date` values and complete earlier granules from one season to enable prior-day checks. Without dates only the fixed historical checks run. The existing `portable.score` API and original validation tab retain the baseline. Use `viserion.repeat.screen` for both queues.
