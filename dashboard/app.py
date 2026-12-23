@@ -447,10 +447,49 @@ with cold:
     sensor = st.radio("Satellite",["S-NPP","NOAA-20"],horizontal=True)
     track = st.radio("Queue",["single","priority"],key="cold_mode",horizontal=True,
                      format_func=lambda x:"No thermal history" if x=="single" else "Standard priority")
+    product = "VNP14IMG" if sensor=="S-NPP" else "VJ114IMG"
+    st.subheader("2025 coverage of 803 facilities")
+    window = st.radio("2025 study",["paired","annual"],horizontal=True,
+                      format_func=lambda x:"New dates on both satellites" if x=="paired" else "Full calendar year")
+    folder = ROOT/"docs/coverage"
+    key = window+"_"+product
+    annual = json.loads((folder/f"{key}.json").read_text())
+    summary = annual[track]
+    sites_file = folder/f"{key}_sites.csv"
+    sites = pd.read_csv(sites_file,dtype={"id":str})
+    if window=="paired":
+        st.caption("January through April and November through December were unused when selecting the 803 locations. The screening rules stayed fixed.")
+    else:
+        st.caption("The annual replay includes the paired months. May through October S-NPP data helped select this cohort. The two windows overlap.")
+    a,b,c = st.columns(3)
+    a.metric("Sites within a footprint",f"{int(sites.footprint_days.gt(0).sum())} / 803")
+    b.metric("Sites with heat within 500 m",int(sites.rows_500m.gt(0).sum()))
+    c.metric("Unique sites outside fire buffers",summary["target_first"]["sites"])
+    st.caption(f"{annual['granules']:,} granules | {annual['rows']:,} regional detections | {sites.footprint_days.min()} to {sites.footprint_days.max()} nominal footprint days per site. Clouds and missing pixels can obscure a site.")
+    st.dataframe(pd.DataFrame([{"First qualifying granule":title,"Sites":summary[k]["sites"],
+        "Rows":summary[k]["rows"],"Initial flags":summary[k]["before"],"Screened flags":summary[k]["after"]}
+        for k,title in [("target_first","803 fixed locations"),("target_recurring","Fixed locations with recurring heat"),
+                        ("all_first","Full registry"),("recurring_first","Full registry with recurring heat")]]),hide_index=True)
+    st.warning("A site with no detection or no initial flag cannot demonstrate false-alarm rejection. Nearby heat can come from a real fire.")
+    with st.expander("Explore nearby detections and download locations"):
+        radius = st.select_slider("Search radius in metres",[500,1000,2000,5000],value=5000)
+        sites["Nearby heat"] = np.where(sites[f"rows_{radius}m"].gt(0),"Detected","None")
+        st.caption(f"{int(sites[f'rows_{radius}m'].gt(0).sum())} locations within {radius:,} m of a detection. Larger radii are for context only. Matching stays at 500 m.")
+        st.scatter_chart(sites,x="longitude",y="latitude",color="Nearby heat")
+        st.dataframe(sites[sites[f"rows_{radius}m"].gt(0)],hide_index=True)
+        st.download_button("Download all 803 locations",sites_file.read_bytes(),sites_file.name)
+        st.download_button("Download first visits without history for 2025",(folder/f"{key}_first.csv").read_bytes(),f"{key}_first.csv")
+    st.dataframe(pd.DataFrame([{"Regional comparison":label,"Recurring flags":summary[k]["recurring_alerts"],
+        "Incident hits":summary[k]["events_detected"],"Matched incidents":summary[k]["events"],
+        "First-day hits":summary[k]["first_day_detected"],"Wildfire recall":f"{summary[k]['wildfire_recall']:.3%}"}
+        for k,label in [("before","Initial"),("after","Screened")]]),hide_index=True)
+    audits = json.loads((folder/f"{product}_checks.json").read_text())
+    overlaps = sum(bool(r["reports"]) and r[window] for r in audits)
+    st.caption(f"Across both queues, {overlaps} of {annual['audited']} diverted observations had a WFIGS wildfire discovery within 1 km and one hour. Missing reports cannot establish a false alarm.")
+    st.subheader("2026 validation")
     period = st.radio("2026 validation window",["winter","spring"],horizontal=True,
                       format_func=lambda v:"January and February" if v=="winter" else "March and April")
     spring = json.loads((ROOT/f"docs/{period}.json").read_text())
-    product = "VNP14IMG" if sensor=="S-NPP" else "VJ114IMG"
     sample = spring[product]
     study = sample[track]
     st.subheader("Independent test of the angle safeguard" if period=="winter" else "Original time holdout and safety review")

@@ -1,5 +1,9 @@
 # Primary model · MODIS ensemble
 
+## 803-site geographic and temporal audit
+
+The [2025 coverage study](coverage/README.md) follows 803 facilities across two VIIRS sensors. Only four sites had a unique qualifying detection. The one initial candidate remained flagged. Regional wildfire incident detection held steady while the full registry saw fewer flags. The **Unseen sites** tab separates the paired six-month test from the annual replay.
+
 ## Early 2026 independent validation
 
 The [two-satellite study](HOLDOUT.md) expands the registry to 9,179 locations. The **Unseen sites** tab separates new registry entries from locations without archived detections. On the January and February holdout the guarded screen reduced first-visit flags from 10 to 9 on S-NPP and 17 to 15 on NOAA-20. Wildfire hits held at 5 of 5 and 7 of 7. Strict unseen-site evidence remains insufficient. A March and April discovery-point match prompted the new viewing-angle safeguard.

@@ -1,0 +1,121 @@
+{
+  "rows": 25247,
+  "wfigs": "c842f825a6397577454a639101173f371266e2bd6e1412ecb6c7fa0366af7bfe",
+  "granules": 1563,
+  "parts": {
+    "coverage/winter/VJ114IMG/2025": {
+      "granules": 515,
+      "dates": 59,
+      "manifest_sha256": "570f19a681058f1d214551b911ef2707824be8423799f34aa34c9865d47e32fe"
+    },
+    "coverage/spring/VJ114IMG/2025": {
+      "granules": 533,
+      "dates": 61,
+      "manifest_sha256": "f1750f33b4685abd0d02c93c09188f791a3e014a92fd6166b69a0c6f1bdb9071"
+    },
+    "coverage/autumn/VJ114IMG/2025": {
+      "granules": 515,
+      "dates": 61,
+      "manifest_sha256": "820776d99e246c3aa957e251298be50a021a6a998fa1d9bc2415ad4b33da6a53"
+    }
+  },
+  "single": {
+    "before": {
+      "wildfire_rows": 2303,
+      "recurring_rows": 6267,
+      "wildfire_recall": 0.9852366478506296,
+      "recurring_recall": 0.7226743258337323,
+      "recurring_alerts": 1738,
+      "abstentions": 0,
+      "events": 30,
+      "events_detected": 27,
+      "first_day_detected": 27
+    },
+    "after": {
+      "wildfire_rows": 2303,
+      "recurring_rows": 6267,
+      "wildfire_recall": 0.9852366478506296,
+      "recurring_recall": 0.7319291527046433,
+      "recurring_alerts": 1680,
+      "abstentions": 0,
+      "events": 30,
+      "events_detected": 27,
+      "first_day_detected": 27
+    },
+    "wildfire_diversions": 0,
+    "all_first": {
+      "sites": 168,
+      "rows": 184,
+      "before": 53,
+      "after": 48
+    },
+    "target_first": {
+      "sites": 0,
+      "rows": 0,
+      "before": 0,
+      "after": 0
+    },
+    "recurring_first": {
+      "sites": 77,
+      "rows": 80,
+      "before": 8,
+      "after": 7
+    },
+    "target_recurring": {
+      "sites": 0,
+      "rows": 0,
+      "before": 0,
+      "after": 0
+    }
+  },
+  "priority": {
+    "before": {
+      "wildfire_rows": 2303,
+      "recurring_rows": 6267,
+      "wildfire_recall": 0.9852366478506296,
+      "recurring_recall": 0.8450614329025052,
+      "recurring_alerts": 971,
+      "abstentions": 0,
+      "events": 30,
+      "events_detected": 27,
+      "first_day_detected": 27
+    },
+    "after": {
+      "wildfire_rows": 2303,
+      "recurring_rows": 6267,
+      "wildfire_recall": 0.9852366478506296,
+      "recurring_recall": 0.8452209988830381,
+      "recurring_alerts": 970,
+      "abstentions": 0,
+      "events": 30,
+      "events_detected": 27,
+      "first_day_detected": 27
+    },
+    "wildfire_diversions": 0,
+    "all_first": {
+      "sites": 168,
+      "rows": 184,
+      "before": 41,
+      "after": 40
+    },
+    "target_first": {
+      "sites": 0,
+      "rows": 0,
+      "before": 0,
+      "after": 0
+    },
+    "recurring_first": {
+      "sites": 77,
+      "rows": 80,
+      "before": 0,
+      "after": 0
+    },
+    "target_recurring": {
+      "sites": 0,
+      "rows": 0,
+      "before": 0,
+      "after": 0
+    }
+  },
+  "audited": 66
+}

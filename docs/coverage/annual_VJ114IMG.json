@@ -1,0 +1,136 @@
+{
+  "rows": 135579,
+  "wfigs": "c842f825a6397577454a639101173f371266e2bd6e1412ecb6c7fa0366af7bfe",
+  "granules": 3147,
+  "parts": {
+    "coverage/winter/VJ114IMG/2025": {
+      "granules": 515,
+      "dates": 59,
+      "manifest_sha256": "570f19a681058f1d214551b911ef2707824be8423799f34aa34c9865d47e32fe"
+    },
+    "coverage/spring/VJ114IMG/2025": {
+      "granules": 533,
+      "dates": 61,
+      "manifest_sha256": "f1750f33b4685abd0d02c93c09188f791a3e014a92fd6166b69a0c6f1bdb9071"
+    },
+    "coverage/autumn/VJ114IMG/2025": {
+      "granules": 515,
+      "dates": 61,
+      "manifest_sha256": "820776d99e246c3aa957e251298be50a021a6a998fa1d9bc2415ad4b33da6a53"
+    },
+    "coverage/early/VJ114IMG/2025": {
+      "granules": 533,
+      "dates": 61,
+      "manifest_sha256": "ad25e296c3700fea6327b65e4abfdb29d74cc317ce073df8e65562a4bb80e1a2"
+    },
+    "coverage/summer/VJ114IMG/2025": {
+      "granules": 265,
+      "dates": 31,
+      "manifest_sha256": "a1649bc129d0f8cda81ecee6ddb4800fe12028883a4c55829c01660ff90a83ec"
+    },
+    "coverage/late/VJ114IMG/2025": {
+      "granules": 786,
+      "dates": 92,
+      "manifest_sha256": "25bc0fc387910766ff65f10c3a12a66c98c26265dd048b67bf47bf9d9648f0bd"
+    }
+  },
+  "single": {
+    "before": {
+      "wildfire_rows": 82086,
+      "recurring_rows": 18409,
+      "wildfire_recall": 0.9990741417537704,
+      "recurring_recall": 0.6152968656635341,
+      "recurring_alerts": 7082,
+      "abstentions": 0,
+      "events": 560,
+      "events_detected": 547,
+      "first_day_detected": 547
+    },
+    "after": {
+      "wildfire_rows": 82086,
+      "recurring_rows": 18409,
+      "wildfire_recall": 0.9990741417537704,
+      "recurring_recall": 0.6352327665815634,
+      "recurring_alerts": 6715,
+      "abstentions": 0,
+      "events": 560,
+      "events_detected": 547,
+      "first_day_detected": 547
+    },
+    "wildfire_diversions": 0,
+    "all_first": {
+      "sites": 281,
+      "rows": 301,
+      "before": 92,
+      "after": 80
+    },
+    "target_first": {
+      "sites": 3,
+      "rows": 3,
+      "before": 1,
+      "after": 1
+    },
+    "recurring_first": {
+      "sites": 124,
+      "rows": 128,
+      "before": 22,
+      "after": 18
+    },
+    "target_recurring": {
+      "sites": 0,
+      "rows": 0,
+      "before": 0,
+      "after": 0
+    }
+  },
+  "priority": {
+    "before": {
+      "wildfire_rows": 82086,
+      "recurring_rows": 18409,
+      "wildfire_recall": 0.9984650244865142,
+      "recurring_recall": 0.81796947145418,
+      "recurring_alerts": 3351,
+      "abstentions": 0,
+      "events": 560,
+      "events_detected": 547,
+      "first_day_detected": 547
+    },
+    "after": {
+      "wildfire_rows": 82086,
+      "recurring_rows": 18409,
+      "wildfire_recall": 0.9984650244865142,
+      "recurring_recall": 0.8182410777337172,
+      "recurring_alerts": 3346,
+      "abstentions": 0,
+      "events": 560,
+      "events_detected": 547,
+      "first_day_detected": 547
+    },
+    "wildfire_diversions": 0,
+    "all_first": {
+      "sites": 281,
+      "rows": 301,
+      "before": 67,
+      "after": 63
+    },
+    "target_first": {
+      "sites": 3,
+      "rows": 3,
+      "before": 1,
+      "after": 1
+    },
+    "recurring_first": {
+      "sites": 124,
+      "rows": 128,
+      "before": 4,
+      "after": 4
+    },
+    "target_recurring": {
+      "sites": 0,
+      "rows": 0,
+      "before": 0,
+      "after": 0
+    }
+  },
+  "audited": 391
+}
