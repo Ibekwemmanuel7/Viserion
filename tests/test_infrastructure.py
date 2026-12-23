@@ -105,3 +105,44 @@ def test_case_reconciliation():
     for mode in ("single","priority"):
         assert july[mode]["revised"]["fire_diversions"]==0
         assert july[mode]["revised"]["events_detected"]==july[mode]["legacy"]["events_detected"]
+
+
+def test_emissions_thresholds(monkeypatch):
+    from scipy.spatial import cKDTree
+    from viserion.portable import spatial
+    frame = observations()
+    tree = cKDTree(spatial(frame)[0])
+    monkeypatch.setattr(infra,"emissions_tree",lambda:tree)
+    monkeypatch.setattr(infra,"fractions",lambda d:(np.full(len(d),.1),np.full(len(d),.1)))
+    ev = infra.assess(frame)
+    assert infra.emissions_review(frame,ev,[.49,.5])[1].tolist()==[True,False]
+    assert not infra.emissions_review(frame.assign(frp_mw=6),ev,[.4,.4])[1].any()
+    assert not infra.emissions_review(frame.assign(latitude=41),ev,[.4,.4])[1].any()
+    assert not infra.emissions_review(frame,ev.assign(infrastructure_review=True),[.4,.4])[1].any()
+
+
+def test_emissions_release():
+    docs = infra.MODEL.parents[1]/"docs"
+    records = json.loads((docs/"records.json").read_text())["rows"]
+    original = json.loads((docs/"heat_audit.json").read_text())
+    def key(r):
+        return r["granule"],r["latitude"],r["longitude"]
+    assert len(records)==21
+    assert sum(bool(r["matches"]) for r in records)==12
+    assert sum(any(h.get("monthly_mwh",0)>0 for h in r["matches"]) for r in records)==9
+    assert set(map(key,records))=={key(r) for r in original if r["original"] and not r["reports"] and not r["heat"]}
+    assert all(0<=a["meters"]<=500 for r in records for a in r["matches"])
+    assert len(pd.read_csv(infra.MODEL/"nei2020.csv"))==2115
+    data = json.loads((docs/"emissions.json").read_text())
+    checks = json.loads((docs/"emissions_checks.json").read_text())
+    periods = ["July","Aug-Oct","2024","2025"]
+    assert sum(data[k]["single"]["unresolved"] for k in periods)==len(checks)
+    assert not any(v["reports"] for v in checks)
+    for k in periods:
+        assert data[k]["missing"]==0
+        for mode in ("single","priority"):
+            path = data[k][mode]
+            assert path["fires"]==0
+            for metric in ("wildfire_recall","events_detected","first_day_detected"):
+                assert path["before"][metric]==path["after"][metric]
+    assert data["Aug-Oct"]["first_registry"]["single"]["after"]==16

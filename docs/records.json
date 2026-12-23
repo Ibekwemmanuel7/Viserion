@@ -1,0 +1,408 @@
+{
+  "sources": {
+    "nei23.zip": {
+      "url": "https://gaftp.epa.gov/Air/nei/2023/data_summaries/eis_report_38234_2023NEI_facility_summary_21jul2026.zip",
+      "sha256": "b938b10ecb83acfac37ebefc1a4d86b383144ee6f473cd0902d6b0343d6cffcd"
+    },
+    "nei20.zip": {
+      "url": "https://gaftp.epa.gov/Air/nei/2020/data_summaries/Facility%20Level%20by%20Pollutant.zip",
+      "sha256": "b1f4cb147aedbc1608c9439148da507e4fcceadfa5b4057ff64546b53162392e"
+    },
+    "denue02.zip": {
+      "url": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_02_csv.zip",
+      "sha256": "edd718aa2868026e193640ab03b086ef154d2e4bcac789ad39c87c27a67548ec"
+    },
+    "tri2024.csv": {
+      "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_US/csv",
+      "sha256": "e12594e9447cdbb9843ac1d3de90ec6e08732a249c116191da8117fe1432768c"
+    },
+    "eia923_2024.zip": {
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2024.zip",
+      "sha256": "272055f2d748f6486fc3076abd5a40ec736dbff45458bdb4c895761278c50f2b"
+    },
+    "eia923_2025.zip": {
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2025.zip",
+      "sha256": "1bff7092a86f6678c069c986829da5a23104048fc1aafb65b0776e3c904284de"
+    },
+    "eia8602023.zip": {
+      "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602023.zip",
+      "sha256": "1447e23e608bea1523961542a90eb93ea86715067a37f211282541461049b46f"
+    },
+    "solar.zip": {
+      "url": "https://energy.usgs.gov/uspvdb/assets/data/uspvdbGeoJSON.zip",
+      "sha256": "ce5180752d80008c0ec99d67aa831564faf9c69dec859615722fc51f768fab1f"
+    }
+  },
+  "rows": [
+    {
+      "utc": "2024-05-11T19:42:00Z",
+      "latitude": 40.43662,
+      "longitude": -111.88166,
+      "granule": "VNP14IMG.A2024132.1942.002.2024133030717.nc",
+      "matches": []
+    },
+    {
+      "utc": "2024-05-11T19:42:00Z",
+      "latitude": 40.43493,
+      "longitude": -111.88845,
+      "granule": "VNP14IMG.A2024132.1942.002.2024133030717.nc",
+      "matches": []
+    },
+    {
+      "utc": "2024-05-13T09:24:00Z",
+      "latitude": 33.37797,
+      "longitude": -112.20212,
+      "granule": "VNP14IMG.A2024134.0924.002.2024134184608.nc",
+      "matches": []
+    },
+    {
+      "utc": "2024-07-18T20:06:00Z",
+      "latitude": 35.12471,
+      "longitude": -119.24472,
+      "granule": "VNP14IMG.A2024200.2006.002.2024205180028.nc",
+      "matches": [
+        {
+          "source": "USPVDB v4",
+          "name": "Algonquin SKIC 20 Solar, LLC",
+          "id": 59412,
+          "year": 2015,
+          "meters": 0,
+          "monthly_mwh": 3840
+        },
+        {
+          "source": "EIA-860 2023",
+          "id": 59412,
+          "name": "Algonquin SKIC20 Solar LLC",
+          "meters": 200,
+          "monthly_mwh": 3840
+        },
+        {
+          "source": "EIA-860 2023",
+          "id": 60242,
+          "name": "Algonquin SKIC 10 Solar, LLC",
+          "meters": 199,
+          "monthly_mwh": 663
+        }
+      ]
+    },
+    {
+      "utc": "2024-07-18T20:06:00Z",
+      "latitude": 35.12696,
+      "longitude": -119.24704,
+      "granule": "VNP14IMG.A2024200.2006.002.2024205180028.nc",
+      "matches": [
+        {
+          "source": "USPVDB v4",
+          "name": "Algonquin SKIC 10 Solar, LLC",
+          "id": 60242,
+          "year": 2017,
+          "meters": 0,
+          "monthly_mwh": 663
+        },
+        {
+          "source": "EIA-860 2023",
+          "id": 59412,
+          "name": "Algonquin SKIC20 Solar LLC",
+          "meters": 351,
+          "monthly_mwh": 3840
+        },
+        {
+          "source": "EIA-860 2023",
+          "id": 60242,
+          "name": "Algonquin SKIC 10 Solar, LLC",
+          "meters": 348,
+          "monthly_mwh": 663
+        }
+      ]
+    },
+    {
+      "utc": "2024-07-20T21:06:00Z",
+      "latitude": 38.64522,
+      "longitude": -121.32573,
+      "granule": "VNP14IMG.A2024202.2106.002.2024213180131.nc",
+      "matches": []
+    },
+    {
+      "utc": "2024-07-29T20:00:00Z",
+      "latitude": 32.68182,
+      "longitude": -115.6221,
+      "granule": "VNP14IMG.A2024211.2000.002.2024220233916.nc",
+      "matches": [
+        {
+          "source": "NEI 2023",
+          "id": "22540811",
+          "sector": "221114",
+          "meters": 451,
+          "name": "CED WISTARIO SOLAR, LLC"
+        },
+        {
+          "source": "USPVDB v4",
+          "name": "Centinela Solar Energy",
+          "id": 58430,
+          "year": 2014,
+          "meters": 0,
+          "monthly_mwh": 37852
+        }
+      ]
+    },
+    {
+      "utc": "2024-09-07T20:48:00Z",
+      "latitude": 37.64668,
+      "longitude": -122.42612,
+      "granule": "VNP14IMG.A2024251.2048.002.2024254175853.nc",
+      "matches": []
+    },
+    {
+      "utc": "2024-09-12T20:54:00Z",
+      "latitude": 38.38615,
+      "longitude": -121.95097,
+      "granule": "VNP14IMG.A2024256.2054.002.2024257041832.nc",
+      "matches": [
+        {
+          "source": "USPVDB v4",
+          "name": "Genentech Vacaville Meter #1",
+          "id": 60844,
+          "year": 2017,
+          "meters": 0,
+          "monthly_mwh": 1208
+        }
+      ]
+    },
+    {
+      "utc": "2024-10-10T20:30:00Z",
+      "latitude": 32.98958,
+      "longitude": -113.50422,
+      "granule": "VNP14IMG.A2024284.2030.002.2024285054339.nc",
+      "matches": [
+        {
+          "source": "USPVDB v4",
+          "name": "Agua Caliente Solar Project",
+          "id": 57373,
+          "year": 2014,
+          "meters": 0,
+          "monthly_mwh": 53153
+        }
+      ]
+    },
+    {
+      "utc": "2024-10-22T21:42:00Z",
+      "latitude": 35.38221,
+      "longitude": -118.91583,
+      "granule": "VNP14IMG.A2024296.2142.002.2024303143245.nc",
+      "matches": []
+    },
+    {
+      "utc": "2025-06-02T10:48:00Z",
+      "latitude": 35.29148,
+      "longitude": -118.99624,
+      "granule": "VNP14IMG.A2025153.1048.002.2025153190956.nc",
+      "matches": []
+    },
+    {
+      "utc": "2025-06-03T21:48:00Z",
+      "latitude": 46.00768,
+      "longitude": -122.84563,
+      "granule": "VNP14IMG.A2025154.2148.002.2025155072036.nc",
+      "matches": []
+    },
+    {
+      "utc": "2025-06-09T19:54:00Z",
+      "latitude": 45.15071,
+      "longitude": -122.88969,
+      "granule": "VNP14IMG.A2025160.1954.002.2025161051903.nc",
+      "matches": []
+    },
+    {
+      "utc": "2025-07-03T20:48:00Z",
+      "latitude": 46.15838,
+      "longitude": -123.40553,
+      "granule": "VNP14IMG.A2025184.2048.002.2025185043121.nc",
+      "matches": [
+        {
+          "source": "NEI 2023",
+          "id": "8055711",
+          "sector": "322130",
+          "meters": 288,
+          "name": "Georgia-Pacific Wauna LLC"
+        },
+        {
+          "source": "TRI 2024",
+          "id": "97016JMSRVWAUNA",
+          "sector": "322120",
+          "meters": 310,
+          "name": "GEORGIA-PACIFIC WAUNA LLC"
+        },
+        {
+          "source": "EIA-860 2023",
+          "id": 56192,
+          "name": "Georgia-Pacific Wauna Mill",
+          "meters": 499,
+          "monthly_mwh": 17013.0
+        }
+      ]
+    },
+    {
+      "utc": "2025-07-27T10:18:00Z",
+      "latitude": 32.58067,
+      "longitude": -115.48648,
+      "granule": "VNP14IMG.A2025208.1018.002.2025210082804.nc",
+      "matches": [
+        {
+          "source": "DENUE 2026",
+          "id": "92800",
+          "sector": "312112",
+          "meters": 488,
+          "listed": "2014-12"
+        },
+        {
+          "source": "DENUE 2026",
+          "id": "10461185",
+          "sector": "311830",
+          "meters": 498,
+          "listed": "2024-11"
+        },
+        {
+          "source": "DENUE 2026",
+          "id": "92873",
+          "sector": "311830",
+          "meters": 350,
+          "listed": "2014-12"
+        },
+        {
+          "source": "DENUE 2026",
+          "id": "8319602",
+          "sector": "321920",
+          "meters": 257,
+          "listed": "2019-11"
+        },
+        {
+          "source": "DENUE 2026",
+          "id": "10330005",
+          "sector": "337110",
+          "meters": 442,
+          "listed": "2024-11"
+        },
+        {
+          "source": "DENUE 2026",
+          "id": "11571140",
+          "sector": "337110",
+          "meters": 445,
+          "listed": "2024-11"
+        },
+        {
+          "source": "DENUE 2026",
+          "id": "77437",
+          "sector": "337110",
+          "meters": 493,
+          "listed": "2010-07"
+        },
+        {
+          "source": "DENUE 2026",
+          "id": "9362145",
+          "sector": "337120",
+          "meters": 448,
+          "listed": "2021-05"
+        }
+      ]
+    },
+    {
+      "utc": "2025-08-14T21:00:00Z",
+      "latitude": 42.93276,
+      "longitude": -123.39947,
+      "granule": "VNP14IMG.A2025226.2100.002.2025228035749.nc",
+      "matches": [
+        {
+          "source": "NEI 2023",
+          "id": "12659711",
+          "sector": "321212",
+          "meters": 92,
+          "name": "Roseburg Forest Products Co."
+        },
+        {
+          "source": "TRI 2024",
+          "id": "97469RSBRGCWCRE",
+          "sector": "321215",
+          "meters": 124,
+          "name": "ROSEBURG FOREST PRODUCTS CO-EWP FACILITY"
+        }
+      ]
+    },
+    {
+      "utc": "2025-08-25T20:54:00Z",
+      "latitude": 42.93341,
+      "longitude": -123.39919,
+      "granule": "VNP14IMG.A2025237.2054.002.2025241035214.nc",
+      "matches": [
+        {
+          "source": "NEI 2023",
+          "id": "12659711",
+          "sector": "321212",
+          "meters": 112,
+          "name": "Roseburg Forest Products Co."
+        },
+        {
+          "source": "TRI 2024",
+          "id": "97469RSBRGCWCRE",
+          "sector": "321215",
+          "meters": 140,
+          "name": "ROSEBURG FOREST PRODUCTS CO-EWP FACILITY"
+        }
+      ]
+    },
+    {
+      "utc": "2025-09-22T20:24:00Z",
+      "latitude": 35.88299,
+      "longitude": -114.96384,
+      "granule": "VNP14IMG.A2025265.2024.002.2025266061239.nc",
+      "matches": [
+        {
+          "source": "USPVDB v4",
+          "name": "Copper Mountain Solar 3",
+          "id": 58915,
+          "year": 2015,
+          "meters": 0,
+          "monthly_mwh": 50539
+        }
+      ]
+    },
+    {
+      "utc": "2025-09-22T20:24:00Z",
+      "latitude": 35.89169,
+      "longitude": -114.95618,
+      "granule": "VNP14IMG.A2025265.2024.002.2025266061239.nc",
+      "matches": [
+        {
+          "source": "USPVDB v4",
+          "name": "Copper Mountain Solar 3",
+          "id": 58915,
+          "year": 2015,
+          "meters": 0,
+          "monthly_mwh": 50539
+        },
+        {
+          "source": "EIA-860 2023",
+          "id": 58915,
+          "name": "Copper Mountain Solar 3",
+          "meters": 297,
+          "monthly_mwh": 50539
+        }
+      ]
+    },
+    {
+      "utc": "2025-10-07T20:48:00Z",
+      "latitude": 36.31765,
+      "longitude": -119.2146,
+      "granule": "VNP14IMG.A2025280.2048.002.2025282040114.nc",
+      "matches": [
+        {
+          "source": "USPVDB v4",
+          "name": "Farmersville",
+          "id": 59203,
+          "year": 2014,
+          "meters": 0,
+          "monthly_mwh": 522
+        }
+      ]
+    }
+  ]
+}

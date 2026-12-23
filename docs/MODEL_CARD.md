@@ -1,6 +1,12 @@
 # Primary model · MODIS ensemble
 
-## First-visit infrastructure review
+## Industrial records and 2026 validation
+
+The **Industrial records** tab shows [evidence and validation](EMISSIONS.md) for the current screening rule. Twelve of 21 unresolved cases had nearby industrial records. Nine had same-month generation. Individual causes remain uncertain.
+
+In August–October 2026, history-free flags on first facility visits fell from 23 to 16. Standard priority flags stayed at six. Both paths retained 270 of 279 wildfire incidents with satellite matches. Check the exported emissions_review subset of infrastructure_review. All rows remain available.
+
+## Earlier first-visit infrastructure review
 
 The [evidence audit](HEAT_AUDIT.md) found four close wildfire reports among 36 unresolved diversions. All four now stay in priority. On the 2024–25 replay, first-visit flags at 56 additional facilities fell from 30 to 28 without history and rose from 14 to 15 with history. Facility proximity alone cannot confirm false alarms.
 

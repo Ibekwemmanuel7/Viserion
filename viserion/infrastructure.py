@@ -7,7 +7,8 @@ import zlib
 import numpy as np
 import pandas as pd
 
-from .portable import predictors
+from scipy.spatial import cKDTree
+from .portable import predictors, spatial
 
 MODEL = Path(__file__).resolve().parents[1]/"models/infrastructure"
 HEIGHT, WIDTH = 17020,16020
@@ -71,6 +72,21 @@ def assess(frame):
     ev["infrastructure_review"] = revised_review(frame, ev)
     return ev
 
+
+@lru_cache(maxsize=1)
+def emissions_tree():
+    sites = pd.read_csv(MODEL/"nei2020.csv")
+    return cKDTree(spatial(sites)[0])
+
+
+def emissions_review(frame, ev, scores):
+    """Additional low-score review. No prior thermal observations or live lookups."""
+    distance = emissions_tree().query(spatial(frame)[0])[0]
+    eligible = (ev.review_eligible & (distance <= 375) & (ev.built_index >= .03)
+                & (frame.frp_mw.to_numpy(float) <= 5) & (np.asarray(scores) < .5))
+    return distance, eligible & ~ev.infrastructure_review
+
+
 def triage(frame, *, single=False):
     """Keep original decisions alongside a separately inspectable review queue."""
     if single:
@@ -82,9 +98,13 @@ def triage(frame, *, single=False):
         result = screen(frame)
     ev = assess(frame)
     result["previous_candidate"] = result.candidate
-    result["infrastructure_review"] = result.candidate & ev.infrastructure_review
+    distance, additional = emissions_review(frame, ev, result.score)
+    result["nei_distance_m"] = distance
+    result["emissions_review"] = result.candidate & additional
+    result["infrastructure_review"] = result.candidate & (ev.infrastructure_review | additional)
     result["candidate"] = result.candidate & ~result.infrastructure_review
     result["review_reason"] = np.where(result.infrastructure_review, review_reasons(frame, ev), "")
+    result.loc[result.emissions_review,"review_reason"] = "near inventoried emissions source"
     result["built_core"] = ev.built_core
     result["built_area"] = ev.built_area
     result["built_index"] = ev.built_index
