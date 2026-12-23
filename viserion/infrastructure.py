@@ -148,10 +148,16 @@ def contrast_review(frame, ev):
     possible = (ev.review_eligible.to_numpy() & (ev.built_index.to_numpy()>=.10)
                 & (frame.frp_mw.to_numpy(float)<=5) & (frame.sol_zen.to_numpy(float)<70)
                 & (bg4>0) & (bg5>0) & (t4>bg4) & (t4-bg4<=15) & (np.abs(t5-bg5)<=1))
+    compact = (ev.review_eligible.to_numpy() & (ev.built_index.to_numpy()>=.20)
+               & (frame.frp_mw.to_numpy(float)<=3) & (frame.sol_zen.to_numpy(float)<70)
+               & (frame.view_zen.to_numpy(float)>=0) & (frame.view_zen.to_numpy(float)<=40)
+               & (bg4>0) & (bg5>0) & (t4>bg4) & (t4-bg4<=25) & (np.abs(t5-bg5)<=2))
     result = np.zeros(len(frame),dtype=bool)
-    if possible.any():
-        use = frame.granule_id.isin(frame.granule_id.iloc[np.flatnonzero(possible)]).to_numpy()
-        _,_,advisory = industrial_scores(frame.iloc[np.flatnonzero(use)])
+    if (possible | compact).any():
+        use = frame.granule_id.isin(frame.granule_id.iloc[np.flatnonzero(possible | compact)]).to_numpy()
+        scores,_,advisory = industrial_scores(frame.iloc[np.flatnonzero(use)])
+        if compact.any():
+            possible[use] |= compact[use] & (scores>=.95)
         result[use] = advisory & possible[use]
     return result
 

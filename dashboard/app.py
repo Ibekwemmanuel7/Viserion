@@ -445,7 +445,7 @@ with cold:
     sensor = st.radio("Satellite",["S-NPP","NOAA-20"],horizontal=True)
     track = st.radio("Queue",["single","priority"],key="cold_mode",horizontal=True,
                      format_func=lambda x:"No thermal history" if x=="single" else "Standard priority")
-    report = json.loads((ROOT/("docs/cold.json" if sensor=="S-NPP" else "docs/noaa20.json")).read_text())
+    report = json.loads((ROOT/("docs/compact-snpp.json" if sensor=="S-NPP" else "docs/compact-noaa20.json")).read_text())
     rows = []
     for key,title in [("no_history","500 m history check only"),("cold","500 m history + map exclusion"),("wide","1 km history + map exclusion")]:
         a = report["cohorts"][key]
@@ -454,8 +454,8 @@ with cold:
                      "Prior flags":m["before"],"Current flags":m["after"],
                      "Prior sites flagged":m["sites_before"],"Current sites flagged":m["sites_after"]})
     st.dataframe(pd.DataFrame(rows),hide_index=True)
-    st.warning("One S-NPP flag moved to review. The NOAA-20 comparison showed no decrease at unseen sites. These are small samples and proximity alone cannot establish false alarms.")
-    st.caption("S-NPP cases informed development. NOAA-20 is a separate satellite replay with overlapping locations and dates. It is experimental and does not change the upload input format.")
+    st.warning("Prior counts precede both daytime rules. The previous release flagged 3 S-NPP and 7 NOAA-20 observations in the 500 m cohort with map exclusions. Only NOAA-20 changed this release. These are small samples and proximity alone cannot establish false alarms.")
+    st.caption("Both satellite samples informed development. NOAA-20 is a separate satellite replay with overlapping locations and dates. It is experimental and does not change the upload input format.")
     rows = []
     for k,a in report.items():
         if k=="cohorts":
@@ -467,6 +467,17 @@ with cold:
                      "Added reviews":m["added"],"Wildfire rows diverted":m["wildfires"]})
     st.dataframe(pd.DataFrame(rows),hide_index=True)
     st.download_button("Download satellite comparison",json.dumps(report,indent=2),sensor+"_comparison.json")
+    st.caption("All 12 daytime reviews across these windows had no WFIGS wildfire discovery within 1 km and one hour. A rejected version overlapped a reported wildfire at a high viewing angle.")
+    st.subheader("Aerial evidence")
+    aerial = ROOT/"docs/aerial"
+    scenes = json.loads((aerial/"index.json").read_text())
+    i = st.selectbox("Location or review example",range(len(scenes)),format_func=lambda j:scenes[j]["name"])
+    scene = scenes[i]
+    st.write(scene["note"])
+    offset = "after" if scene["days"]>0 else "before"
+    st.image(str(aerial/f"{i}.png"),caption=f"USDA NAIP | {scene['day']} | {abs(scene['days'])} days {offset} detection | 800 m across")
+    st.caption(f"Center {scene['latitude']}, {scene['longitude']} | Detection {scene['utc']} | {scene['item']}")
+    st.info("Imagery documents surrounding land use. The heat source remains unresolved in all five cases. The last two images show 2026 review locations using older imagery.")
     st.subheader("Five cases without a confirmed cause")
     evidence = json.loads((ROOT/"docs/dispatch.json").read_text())
     st.write("The expanded NFIRS search found no corroborating incident. The distances below are to a named road, not a confirmed incident location. Repeat detections are on other dates within 500 m.")

@@ -1,0 +1,79 @@
+[
+  {
+    "latitude": 40.43662,
+    "longitude": -111.88166,
+    "utc": "2024-05-11T19:42:00Z",
+    "name": "Lehi east",
+    "note": "Road at the center with housing to the north and large buildings and parking to the south. The top edge lacks imagery.",
+    "item": "ut_m_4011133_se_12_060_20240707",
+    "day": "2024-07-07",
+    "days": 57,
+    "sha256": "4c0e51b8c8ba88d8183ef5c7877eba82cbb23df517fd4364ee294164db0851a7"
+  },
+  {
+    "latitude": 40.43493,
+    "longitude": -111.88845,
+    "utc": "2024-05-11T19:42:00Z",
+    "name": "Lehi west",
+    "note": "Road junction along a dry open strip between large roofs and parking areas.",
+    "item": "ut_m_4011133_se_12_060_20240707",
+    "day": "2024-07-07",
+    "days": 57,
+    "sha256": "726d2a1f75c0633dd599d5e9842c92aec6a45e291cb601c78ec2d2515e96ce7a"
+  },
+  {
+    "latitude": 37.64668,
+    "longitude": -122.42612,
+    "utc": "2024-09-07T20:48:00Z",
+    "name": "South San Francisco",
+    "note": "Baseball diamond beside housing, courts, a track and several buildings.",
+    "item": "ca_m_3712221_se_10_060_20240520",
+    "day": "2024-05-20",
+    "days": -110,
+    "sha256": "52e885ea2972143a2c7a246a6c8e811719c0010e1af7cab6c917e02c4b01d2d2"
+  },
+  {
+    "latitude": 46.00768,
+    "longitude": -122.84563,
+    "utc": "2025-06-03T21:48:00Z",
+    "name": "Kalama",
+    "note": "Highway beside rail tracks and a marina, with buildings and housing to the east.",
+    "item": "or_m_4612258_sw_10_060_20240716",
+    "day": "2024-07-16",
+    "days": -322,
+    "sha256": "e4d3b9570dad0940eec380862ffe2cbc566b4741385b6d0ee81be861acf8de1b"
+  },
+  {
+    "latitude": 45.15071,
+    "longitude": -122.88969,
+    "utc": "2025-06-09T19:54:00Z",
+    "name": "Woodburn",
+    "note": "Tree strip beside a broad white roof and truck bays across the road from housing.",
+    "item": "or_m_4512249_se_10_060_20240716",
+    "day": "2024-07-16",
+    "days": -328,
+    "sha256": "fdfe2240431dfed70f9842c4eb95cdd6d0a10afcb1524b4a8b70221ec61bd740"
+  },
+  {
+    "latitude": 34.034374237,
+    "longitude": -118.065322876,
+    "utc": "2026-06-21T20:36:00Z",
+    "name": "S-NPP first visit",
+    "note": "Dry open land near a road, ponds and an equipment yard. Vegetation could also burn here.",
+    "item": "ca_m_3411864_sw_11_060_20240507",
+    "day": "2024-05-07",
+    "days": -775,
+    "sha256": "d96fe879a49a7184e14f09aab315d09c37fa31ec6519e7a4b6b0d94b76880e9c"
+  },
+  {
+    "latitude": 39.531918,
+    "longitude": -121.57525,
+    "utc": "2026-09-25T20:54:00Z",
+    "name": "NOAA-20 first visit",
+    "note": "Facility edge near a tank, rectangular arrays and a canal surrounded by dry fields.",
+    "item": "ca_m_3912128_sw_10_060_20240711",
+    "day": "2024-07-11",
+    "days": -806,
+    "sha256": "27dc4066b30a96bd1f91fd7e0994d1e461ae77554c17429a4b8943f20cac8967"
+  }
+]

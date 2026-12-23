@@ -62,7 +62,7 @@ def cohorts(samples,sites):
         ("wide",isolated & (s.prior_m>1000).to_numpy())]}
 
 
-def run(tables,noaa):
+def run(tables,noaa,output):
     sites = sites_and_distances(tables)
     results = {}
     samples = []
@@ -73,9 +73,9 @@ def run(tables,noaa):
             samples.append(m)
     results["cohorts"] = cohorts(samples,sites)
     print(results["cohorts"],flush=True)
-    path = "docs/noaa20.json" if noaa else "docs/cold.json"
+    path = Path("docs") / (output + ("-noaa20.json" if noaa else "-snpp.json"))
     Path(path).write_text(json.dumps(results,indent=2,allow_nan=False)+"\n")
 
 
 if __name__=="__main__":
-    run(Path(sys.argv[1]),"--noaa" in sys.argv)
+    run(Path(sys.argv[1]),"--noaa" in sys.argv,"compact")

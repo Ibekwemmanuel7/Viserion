@@ -2,7 +2,7 @@
 
 ## First visits away from mapped emitters
 
-The **Unseen sites** tab shows [the stricter comparison and dispatch follow-up](../docs/COLD.md). One S-NPP flag moved to review across seven sites. NOAA-20 flags held at seven across eight sites. No additional wildfire-associated candidate moved to review in either replay. All five residual observations remain unresolved.
+The **Unseen sites** tab shows [aerial evidence and paired validation](../docs/AERIAL.md). All five causes remain unresolved. Against the previous release, first-visit flags held at three across seven S-NPP sites and fell from seven to six across eight NOAA-20 sites. These are retrospective review counts. Neither sample establishes a confirmed false-alarm rate.
 
 ## Earlier local fire reports and 4,500 industrial sites
 

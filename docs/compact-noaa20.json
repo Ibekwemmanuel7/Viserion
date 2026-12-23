@@ -1,0 +1,110 @@
+{
+  "NOAA20": {
+    "rows": 179334,
+    "dates": 184,
+    "single": {
+      "before": {
+        "wildfire_rows": 154662,
+        "recurring_rows": 10258,
+        "wildfire_recall": 0.9993211002056096,
+        "recurring_recall": 0.654416065509846,
+        "recurring_alerts": 3545,
+        "abstentions": 0,
+        "events": 609,
+        "events_detected": 584,
+        "first_day_detected": 581
+      },
+      "after": {
+        "wildfire_rows": 154662,
+        "recurring_rows": 10258,
+        "wildfire_recall": 0.9993211002056096,
+        "recurring_recall": 0.6546110352895301,
+        "recurring_alerts": 3543,
+        "abstentions": 0,
+        "events": 609,
+        "events_detected": 584,
+        "first_day_detected": 581
+      },
+      "added": 5,
+      "wildfires": 0,
+      "unresolved": 3
+    },
+    "priority": {
+      "before": {
+        "wildfire_rows": 154662,
+        "recurring_rows": 10258,
+        "wildfire_recall": 0.9989719517399231,
+        "recurring_recall": 0.8613764866445701,
+        "recurring_alerts": 1422,
+        "abstentions": 0,
+        "events": 609,
+        "events_detected": 584,
+        "first_day_detected": 581
+      },
+      "after": {
+        "wildfire_rows": 154662,
+        "recurring_rows": 10258,
+        "wildfire_recall": 0.9989719517399231,
+        "recurring_recall": 0.8615714564242543,
+        "recurring_alerts": 1420,
+        "abstentions": 0,
+        "events": 609,
+        "events_detected": 584,
+        "first_day_detected": 581
+      },
+      "added": 5,
+      "wildfires": 0,
+      "unresolved": 3
+    }
+  },
+  "cohorts": {
+    "no_history": {
+      "rows": 45,
+      "sites": 35,
+      "single": {
+        "before": 20,
+        "after": 19,
+        "sites_before": 14,
+        "sites_after": 13
+      },
+      "priority": {
+        "before": 20,
+        "after": 19,
+        "sites_before": 14,
+        "sites_after": 13
+      }
+    },
+    "cold": {
+      "rows": 12,
+      "sites": 8,
+      "single": {
+        "before": 7,
+        "after": 6,
+        "sites_before": 3,
+        "sites_after": 2
+      },
+      "priority": {
+        "before": 7,
+        "after": 6,
+        "sites_before": 3,
+        "sites_after": 2
+      }
+    },
+    "wide": {
+      "rows": 5,
+      "sites": 5,
+      "single": {
+        "before": 1,
+        "after": 1,
+        "sites_before": 1,
+        "sites_after": 1
+      },
+      "priority": {
+        "before": 1,
+        "after": 1,
+        "sites_before": 1,
+        "sites_after": 1
+      }
+    }
+  }
+}

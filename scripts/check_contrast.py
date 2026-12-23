@@ -12,4 +12,4 @@ if __name__=="__main__":
     with ThreadPoolExecutor(4) as pool:
         rows = list(pool.map(check,pd.concat([f for f in frames if len(f)]).itertuples()))
     print(len(rows),[r for r in rows if r["reports"]])
-    Path("docs/contrast_checks.json").write_text(json.dumps(rows,indent=2)+"\n")
+    Path("docs/compact_checks.json").write_text(json.dumps(rows,indent=2)+"\n")
