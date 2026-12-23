@@ -65,7 +65,7 @@ def persistent(frame, cells):
     return cKDTree(centers).query(xy)[0]<=500
 
 
-def score(frame, directory=MODEL, *, compare=False):
+def overpass(frame, directory=MODEL):
     spec = json.loads((directory/"policy.json").read_text())
     x = predictors(frame)
     if x.columns.tolist()!=spec["columns"]:
@@ -76,10 +76,15 @@ def score(frame, directory=MODEL, *, compare=False):
         model.load_model(directory/file)
         scores.append(model.predict_proba(x)[:,1])
     p = np.mean(scores,axis=0)
+    return p,scores[0],spec
+
+
+def score(frame, directory=MODEL, *, compare=False):
+    p,control,spec = overpass(frame,directory)
     known = persistent(frame,spec["persistent_cells"])
     decision = p>=np.where(known,spec["persistent_cutoff"],spec["cutoff"])
     if compare:
-        return p,decision,scores[0]
+        return p,decision,control
     return p,decision
 
 
@@ -90,7 +95,7 @@ if __name__=="__main__":
     parser.add_argument("output",type=Path)
     args = parser.parse_args()
     data = pd.read_parquet(args.table)
-    from .repeat import screen
-    results = screen(data)
+    from .infrastructure import triage
+    results = triage(data)
     data[results.columns] = results
     data.to_csv(args.output,index=False,mode="x")

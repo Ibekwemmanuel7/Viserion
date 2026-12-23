@@ -1,5 +1,11 @@
 # Viserion
 
+## First-visit infrastructure review
+
+The [2024–25 replay](docs/INFRASTRUCTURE.md) covers a registry of 1,612 facilities. At 56 newly added sites with qualifying detections within 500 m, history-free flags fell from 35 to 30. WFIGS incident hits stayed at 1,155 of 1,184. Facility proximity alone cannot confirm false alarms.
+
+Both dashboard uploads and the first_visit and portable CLIs now split `previous_candidate` into `candidate` and `infrastructure_review`. Check both queues and any `repeat_review` rows. Use `viserion.infrastructure.triage(frame, single=True)` for history-free screening.
+
 ## First-visit industrial advisory
 
 Use the **First visit** dashboard tab or `python -m viserion.first_visit observations.parquet annotated.csv` with complete overpasses and MODIS context. The single-overpass classifier requires no thermal history. It adds an industrial score and advisory without changing wildfire decisions.
@@ -8,7 +14,7 @@ At 500 m it annotated 72 of 84 geographically held-out facilities on their first
 
 ## Repeat review
 
-The MODIS upload tab and portable CLI now preserve the original `baseline` flag and split it into priority `candidate` and `repeat_review`. Inspect both queues. Add UTC `date` values and complete earlier granules from one season to enable prior-day checks. Without dates only the fixed historical checks run. The existing `portable.score` API and original validation tab retain the baseline. Use `viserion.repeat.screen` for both queues.
+The MODIS upload tab and portable CLI now preserve the original `baseline` flag and split it into `previous_candidate` and `repeat_review` before infrastructure screening. Inspect both queues. Add UTC `date` values and complete earlier granules from one season to enable prior-day checks. Without dates only the fixed historical checks run. The existing `portable.score` API and original validation tab retain the baseline. Use `viserion.repeat.screen` for both queues.
 
 The [industrial audit](docs/INDUSTRIAL.md) found fewer priority flags on recurring proxies in previously unseen cells. Incident and first-day hits were unchanged, but 301 wildfire-associated rows moved to review. The small unseen EPA facility subset showed no reduction. Do not discard repeat detections.
 

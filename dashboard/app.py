@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from viserion import Viserion, predict
 from viserion.portable import MODEL, REQUIRED, persistent
-from viserion.repeat import screen as screen_repeats
+from viserion.infrastructure import triage
 from viserion.first_visit import annotate
 from viserion.features import COLUMNS, aligned_rows, decisions, normalize, transform
 
@@ -24,7 +24,7 @@ st.set_page_config(page_title="Viserion | Thermal observations", layout="wide")
 st.title("Viserion")
 st.caption("VIIRS thermal anomaly research · Western United States · 2018–2025")
 st.warning("Research only. Reference labels include recurring-source proxies. Unsuitable for emergency decisions.")
-seasons, primary, visit, industrial, audit, screen = st.tabs(["Original validation", "MODIS screening", "First visit", "Repeat & industrial audit", "Earlier studies", "Legacy classification"])
+seasons, primary, visit, expanded, industrial, audit, screen = st.tabs(["Original validation", "MODIS screening", "First visit", "Infrastructure", "Repeat audit", "Earlier studies", "Legacy classification"])
 
 
 @st.cache_resource
@@ -48,17 +48,20 @@ with primary:
                 frame = frame.drop(columns="date")
             if "date" not in frame:
                 st.info("No dates supplied. Within-season repeat checks are disabled.")
-            results = screen_repeats(frame)
+            results = triage(frame)
             frame[results.columns] = results
             advisory = annotate(frame)
             frame[advisory.columns] = advisory
             st.caption(f"{int(frame.industrial_advisory.sum()):,} industrial advisories, including {int((frame.industrial_advisory & frame.candidate).sum()):,} in the priority queue. Advisories never change the wildfire decision.")
             frame["near_historical_site"] = persistent(frame,rule["persistent_cells"])
             frame["cutoff"] = np.where(frame.near_historical_site,rule["persistent_cutoff"],rule["cutoff"])
-            for col,title,count in zip(st.columns(3),["Original candidates","Priority queue","Repeat review"],
-                                       [frame.baseline.sum(),frame.candidate.sum(),frame.repeat_review.sum()]):
+            for col,title,count in zip(st.columns(4),["Original candidates","Priority queue","Repeat review","Built-up review"],
+                                       [frame.baseline.sum(),frame.candidate.sum(),frame.repeat_review.sum(),frame.infrastructure_review.sum()]):
                 col.metric(title,f"{count:,}")
-            st.warning("Wildfire detections can enter repeat review. Do not discard this queue.")
+            st.warning("Inspect both review queues. A built-up location can contain a real wildfire.")
+            if frame.infrastructure_review.any():
+                with st.expander("Inspect built-up detections",expanded=True):
+                    st.dataframe(frame[frame.infrastructure_review],hide_index=True)
             if frame.repeat_review.any():
                 with st.expander("Inspect repeat detections"):
                     st.dataframe(frame[frame.repeat_review],hide_index=True)
@@ -110,7 +113,10 @@ with visit:
     if st.button("Assess industrial context",disabled=upload is None):
         try:
             observations = pd.read_csv(upload) if upload.name.lower().endswith(".csv") else pd.read_parquet(upload)
-            marks = annotate(observations)
+            observations = observations.reset_index(drop=True)
+            marks = annotate(observations).join(triage(observations,single=True))
+            st.metric("Built-up review",int(marks.infrastructure_review.sum()))
+            st.caption("Previous candidate uses the single-overpass cutoff of 0.27. Candidate excludes built-up review. All rows remain in the export.")
             observations[marks.columns] = marks
             st.metric("Industrial advisories",f"{int(marks.industrial_advisory.sum()):,} / {len(marks):,}")
             st.dataframe(observations.sort_values("industrial_score",ascending=False),hide_index=True)
@@ -136,6 +142,38 @@ with visit:
         a=report[yr]
         st.write(f"{yr} · {a['wildfire_review']:,} wildfire-associated rows received industrial advisories. Suppressing all advisories would lose {a['before']['events_detected']-a['if_vetoed']['events_detected']} incident hits.")
     st.download_button("Download first-visit evaluation",json.dumps(report,indent=2),"first_visit.json")
+
+with expanded:
+    st.subheader("First-overpass screening near registered facilities")
+    st.write("The additional 1,115 locations come from EPA TRI and EIA records. Neither registry enters the screening rule. These are matches by proximity, not confirmed causes of heat.")
+    summary = json.loads((ROOT/"docs/infrastructure.json").read_text())
+    cols = st.columns(3)
+    for col,label,key in zip(cols,["Original EPA","Additional TRI","Additional EIA"],["GHGRP","TRI","EIA"]):
+        col.metric(label,f"{summary['sites'][key]:,}")
+    source_label = st.radio("Facility cohort",["additional","TRI","EIA","GHGRP","all"],horizontal=True,
+        format_func=lambda key:{"additional":"New facilities","all":"Combined"}.get(key,key))
+    radius_m = st.select_slider("Facility distance (meters)",[375,500,750],value=500)
+    mode = st.radio("Workflow",["single","priority"],horizontal=True,
+        format_func=lambda k: "No thermal history" if k=="single" else "Existing priority queue")
+    cohort = summary[str(radius_m)][source_label]
+    rows = []
+    for key,label in [("first","First qualifying overpass"),("no_earlier","First with no 2018–23 match"),("all","All visits")]:
+        group = cohort[key]
+        m = group[mode]
+        rows.append({"Scope":label,"Sites":group["sites"],"Rows":group["rows"],
+                     "Flags before":m["before"],"After":m["after"],"Moved to review":m["before"]-m["after"],
+                     "Sites flagged before":m["sites_before"],"Sites flagged after":m["sites_after"]})
+    st.dataframe(pd.DataFrame(rows),hide_index=True)
+    st.subheader("Wildfire checks · 2024–25")
+    for yr in ("2024","2025"):
+        record = summary[yr]
+        prefix = "single_" if mode=="single" else ""
+        b,a = record[prefix+"before"],record[prefix+"after"]
+        st.write(f"{yr} · Incident hits {b['events_detected']} → {a['events_detected']} of {a['events']}. First-day hits {b['first_day_detected']} → {a['first_day_detected']}.")
+    st.warning("In the priority workflow, 36 of 37 diverted rows lacked a definitive reference. Review every diversion. Zero observed incident losses does not guarantee future safety.")
+    st.caption("Built fractions combine 10 m class-50 pixels over local windows. © ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium")
+    st.download_button("Download infrastructure evaluation",json.dumps(summary,indent=2),"infrastructure.json")
+
 
 with industrial:
     evidence = json.loads((ROOT/"docs/industrial.json").read_text())

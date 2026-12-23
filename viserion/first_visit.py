@@ -79,5 +79,6 @@ if __name__=="__main__":
     parser.add_argument("input",type=Path)
     parser.add_argument("output",type=Path)
     args = parser.parse_args()
-    d = pd.read_parquet(args.input)
-    d.join(annotate(d)).to_csv(args.output,index=False,mode="x")
+    d = pd.read_parquet(args.input).reset_index(drop=True)
+    from .infrastructure import triage
+    d.join(annotate(d)).join(triage(d,single=True)).to_csv(args.output,index=False,mode="x")
