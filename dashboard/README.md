@@ -1,6 +1,12 @@
 # Viserion dashboard
 
-## Nighttime review at previously unseen facilities
+## Local fire reports and 4,500 industrial sites
+
+The **Local fire reports** tab shows [the latest study](../docs/LOCAL.md). Four of nine unresolved detections matched nearby department reports. All four now stay in priority. Five remain unresolved.
+
+The unseen evaluation cohort grew from 9 to 27 observed facilities. Both workflows retained 12 first-visit flags in this expanded cohort. History-free recurring-source flags fell by 25 in 2026 with unchanged wildfire incident hits. Solar overlap is advisory only.
+
+## Earlier nighttime review at previously unseen facilities
 
 The **Industrial records** tab includes [the current validation and satellite checks](../docs/UNSEEN.md). Across nine facilities with no 2018–25 archive match, one of two flags moved to review. The separate May–June sample had no initial flags in this cohort. All nine residual cases from the earlier industrial audit remain unresolved. No additional wildfire reference rows moved out of priority.
 

@@ -53,3 +53,4 @@ safetensors>=0.4
 requests>=2.31
 pyhdf>=0.11
 openpyxl>=3.1.5
+pyogrio>=0.8  # local fire report street checks

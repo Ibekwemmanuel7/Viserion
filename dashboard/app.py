@@ -24,7 +24,7 @@ st.set_page_config(page_title="Viserion | Thermal observations", layout="wide")
 st.title("Viserion")
 st.caption("VIIRS thermal anomaly research · Western United States · 2018–2025 and May–October 2026 samples")
 st.warning("Research only. Reference labels include recurring-source proxies. Unsuitable for emergency decisions.")
-seasons, primary, visit, expanded, industrial, audit, screen, emissions = st.tabs(["Original validation", "MODIS screening", "First visit", "Infrastructure", "Repeat audit", "Earlier studies", "Legacy classification", "Industrial records"])
+seasons, primary, visit, expanded, industrial, audit, screen, emissions, local = st.tabs(["Original validation", "MODIS screening", "First visit", "Infrastructure", "Repeat audit", "Earlier studies", "Legacy classification", "Industrial records", "Local fire reports"])
 
 
 @st.cache_resource
@@ -58,6 +58,7 @@ with primary:
             for col,title,count in zip(st.columns(4),["Original candidates","Priority queue","Repeat review","Built-up review"],
                                        [frame.baseline.sum(),frame.candidate.sum(),frame.repeat_review.sum(),frame.infrastructure_review.sum()]):
                 col.metric(title,f"{count:,}")
+            st.caption(f"Solar advisories {int(results.solar_advisory.sum())} · weak signals near emitters {int(results.small_source_review.sum())} · nighttime signals returned to priority {int(results.night_restored.sum())}")
             st.caption(f"{int(results.emissions_review.sum())} reviews added by the emissions inventory and {int(results.facility_review.sum())} by nighttime facility screening. Review reasons and distance in meters are in the export.")
             st.warning("Inspect both review queues. A built-up location can contain a real wildfire.")
             if frame.infrastructure_review.any():
@@ -116,6 +117,7 @@ with visit:
             observations = pd.read_csv(upload) if upload.name.lower().endswith(".csv") else pd.read_parquet(upload)
             observations = observations.reset_index(drop=True)
             marks = annotate(observations).join(triage(observations,single=True))
+            st.caption(f"Solar advisories {int(marks.solar_advisory.sum())} · weak signals near emitters {int(marks.small_source_review.sum())} · nighttime signals returned to priority {int(marks.night_restored.sum())}")
             st.caption(f"{int(marks.emissions_review.sum())} reviews near emissions sources and {int(marks.facility_review.sum())} nighttime facility reviews. The export retains every observation.")
             st.metric("Built-up review",int(marks.infrastructure_review.sum()))
             st.caption("Previous candidate uses the single-overpass cutoff of 0.27. Candidate excludes built-up review. All rows remain in the export.")
@@ -311,6 +313,7 @@ with screen:
             st.error(f"Classification stopped. {exc}")
 
 with emissions:
+    st.caption("Earlier comparison. See Local fire reports for the expanded registry and latest screening.")
     st.subheader("First visits at facilities without earlier archive matches")
     unseen = json.loads((ROOT/"docs/unseen.json").read_text())
     st.caption("No thermal observation within 500 m in the available 2018–25 archive. Facilities can be known to the static inventory. First visit means the first qualifying granule in each selected period.")
@@ -386,3 +389,50 @@ with emissions:
         "Previous":data["2026"][key][workflow]["before"],"Current":data["2026"][key][workflow]["after"]}
         for key,label in [("all","All matches"),("no_earlier","No 2018–25 archive match")]]),hide_index=True)
     st.download_button("Download paired screening results",json.dumps(data,indent=2),"emissions.json")
+
+with local:
+    st.subheader("Local fire reports near nine unresolved observations")
+    reports = json.loads((ROOT/"docs/local_replay.json").read_text())
+    validation = json.loads((ROOT/"docs/solar.json").read_text())
+    cols = st.columns(3)
+    cols[0].metric("Reports linked",sum(bool(r["report"]) for r in reports))
+    cols[1].metric("No close report",sum(not r["report"] for r in reports))
+    cols[2].metric("Evaluation facilities","4,500")
+    st.write("Three grass fires and one building fire were reported near the observations. Times are alarm minutes relative to the satellite granule start. Negative values mean earlier alarms.")
+    rows = []
+    for r in reports:
+        hit = r["report"] or {}
+        rows.append({"UTC":r["utc"],"Latitude":r["latitude"],"Longitude":r["longitude"],
+                     "Department":hit.get("department","No close match"),
+                     "Fire": {"143":"Grass","111":"Building"}.get(hit.get("type"),"Unresolved"),
+                     "Minutes":hit.get("minutes"),"Approx. meters":hit.get("meters"),
+                     "Location basis":hit.get("method",""),
+                     "Now":"Priority" if r["priority"]["candidate"] else "Review"})
+    st.dataframe(pd.DataFrame(rows),hide_index=True)
+    st.write("All four report-linked detections now stay in priority. Two were previously diverted at night.")
+    st.caption("NFIRS coverage varies by department. Street geometry and timing support possible associations. They cannot establish the exact heat source.")
+    st.download_button("Download local report matches",json.dumps(reports,indent=2),"local_calls.json")
+    st.subheader("Expanded evaluation registry")
+    st.write("2,888 additional sites came from the 2023 National Emissions Inventory. 2,599 had no earlier archive match. Only sites with a qualifying 2026 observation enter the comparison.")
+    track = st.radio("Decision path",["single","priority"],horizontal=True,
+                     format_func=lambda v:"No thermal history" if v=="single" else "Standard priority")
+    rows = []
+    for key,label in [("all","All matched facilities"),("unseen","No 2018–25 match"),("added","Additional facilities"),("added_unseen","Additional with no earlier match")]:
+        c = validation["full"][key]
+        rows.append({"May–October 2026":label,"Sites":c["sites"],"Rows":c["rows"],
+                     "Prior flags":c[track]["before"],"Current flags":c[track]["after"]})
+    st.dataframe(pd.DataFrame(rows),hide_index=True)
+    st.caption("These are first-overpass flags near registry points. Sites may also appear in older inventories. Neither a match nor an unconfirmed detection proves a false alarm.")
+    st.subheader("Wildfire checks and review workload")
+    rows = []
+    for k in ("May-Jun","July","Aug-Oct","2024","2025"):
+        m=validation[k][track]
+        rows.append({"Window":k+" 2026" if k[0].isalpha() else k,"Incident total":m["after"]["events"],
+                     "Prior hits":m["before"]["events_detected"],"Current hits":m["after"]["events_detected"],
+                     "Recurring flags before":m["before"]["recurring_alerts"],"Recurring flags now":m["after"]["recurring_alerts"],
+                     "New reviews":m["added"],"Returned to priority":m["restored"],"Wildfire rows moved to review":m["fires"]})
+    st.dataframe(pd.DataFrame(rows),hide_index=True)
+    st.caption("Solar overlap is advisory only. The new rule uses 2020 emissions sites. Nighttime signals scoring at least 0.60 far from mapped emitters stay in priority. Recurrence is a proxy and can include actual fires.")
+    st.warning("Review every diversion. Historical data informed these rules. Windows can share incidents.")
+    st.download_button("Download expanded evaluation",json.dumps(validation,indent=2),"solar.json")
+    st.download_button("Download added sites and history status",(ROOT/"docs/site_cohort.csv").read_bytes(),"site_cohort.csv")

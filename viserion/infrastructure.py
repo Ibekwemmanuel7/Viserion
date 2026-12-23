@@ -101,6 +101,43 @@ def facility_review(frame, ev, scores):
     return distances[:,0], eligible
 
 
+@lru_cache(maxsize=1)
+def array_tree():
+    import shapely
+    data = zlib.decompress((MODEL/"solar.wkb.zlib").read_bytes())
+    return shapely.STRtree(list(shapely.from_wkb(data).geoms))
+
+
+def solar_advisory(frame, ev, scores):
+    """Require an in-array daytime detection with low power and limited neighbors."""
+    import shapely
+    inside = np.zeros(len(frame),dtype=bool)
+    points = shapely.points(frame.longitude.to_numpy(),frame.latitude.to_numpy())
+    rows,_ = array_tree().query(points,predicate="within")
+    inside[rows] = True
+    return (ev.review_eligible & inside & (frame.sol_zen.to_numpy(float)<85)
+            & (np.asarray(scores)<.75))
+
+
+@lru_cache(maxsize=1)
+def small_tree():
+    return cKDTree(spatial(pd.read_csv(MODEL/"small_sources.csv"))[0])
+
+
+def small_source_review(frame, ev, scores):
+    """Tighter power and distance bounds for lower annual emitters."""
+    xy = spatial(frame)[0]
+    distance = np.minimum(small_tree().query(xy)[0],emissions_tree().query(xy)[0])
+    return (ev.review_eligible & (distance <= 250) & (frame.frp_mw.to_numpy(float)<=2)
+            & (np.asarray(scores)<.5))
+
+
+def protect_night(frame, scores):
+    xy = spatial(frame)[0]
+    nearest = np.minimum.reduce([tree.query(xy)[0] for tree in (small_tree(),emissions_tree(),reporting_tree())])
+    return (frame.sol_zen.to_numpy(float)>=100) & (np.asarray(scores)>=.6) & (nearest>1000)
+
+
 def triage(frame, *, single=False):
     """Keep original decisions alongside a separately inspectable review queue."""
     if single:
@@ -120,10 +157,16 @@ def triage(frame, *, single=False):
     result["ghgrp_distance_m"] = distance
     result["facility_review"] = result.candidate & ~result.infrastructure_review & facility
     result["infrastructure_review"] |= result.facility_review
+    result["night_restored"] = result.infrastructure_review & protect_night(frame,result.score)
+    result["infrastructure_review"] &= ~result.night_restored
+    result["small_source_review"] = result.candidate & ~result.infrastructure_review & small_source_review(frame,ev,result.score)
+    result["infrastructure_review"] |= result.small_source_review
+    result["solar_advisory"] = result.candidate & solar_advisory(frame,ev,result.score)
     result["candidate"] = result.candidate & ~result.infrastructure_review
     result["review_reason"] = np.where(result.infrastructure_review, review_reasons(frame, ev), "")
     result.loc[result.emissions_review,"review_reason"] = "near inventoried emissions source"
     result.loc[result.facility_review,"review_reason"] = "weak nighttime signal near direct emitter"
+    result.loc[result.small_source_review,"review_reason"] = "weak signal near inventoried CO or NOx source"
     result["built_core"] = ev.built_core
     result["built_area"] = ev.built_area
     result["built_index"] = ev.built_index
