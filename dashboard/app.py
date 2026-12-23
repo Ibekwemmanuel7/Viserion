@@ -49,6 +49,7 @@ with primary:
             if "date" not in frame:
                 st.info("No dates supplied. Within-season repeat checks are disabled.")
             results = triage(frame)
+            st.metric("Candidates retained by viewing angle",int(results.angle_restored.sum()))
             frame[results.columns] = results
             advisory = annotate(frame)
             frame[advisory.columns] = advisory
@@ -118,6 +119,7 @@ with visit:
             observations = pd.read_csv(upload) if upload.name.lower().endswith(".csv") else pd.read_parquet(upload)
             observations = observations.reset_index(drop=True)
             marks = annotate(observations).join(triage(observations,single=True))
+            st.metric("Candidates retained by viewing angle",int(marks.angle_restored.sum()))
             st.metric("Weak daytime contrast reviews",int(marks.contrast_review.sum()))
             st.caption(f"Solar advisories {int(marks.solar_advisory.sum())} · weak signals near emitters {int(marks.small_source_review.sum())} · nighttime signals returned to priority {int(marks.night_restored.sum())}")
             st.caption(f"{int(marks.emissions_review.sum())} reviews near emissions sources and {int(marks.facility_review.sum())} nighttime facility reviews. The export retains every observation.")
@@ -445,6 +447,37 @@ with cold:
     sensor = st.radio("Satellite",["S-NPP","NOAA-20"],horizontal=True)
     track = st.radio("Queue",["single","priority"],key="cold_mode",horizontal=True,
                      format_func=lambda x:"No thermal history" if x=="single" else "Standard priority")
+    period = st.radio("2026 validation window",["winter","spring"],horizontal=True,
+                      format_func=lambda v:"January and February" if v=="winter" else "March and April")
+    spring = json.loads((ROOT/f"docs/{period}.json").read_text())
+    product = "VNP14IMG" if sensor=="S-NPP" else "VJ114IMG"
+    sample = spring[product]
+    study = sample[track]
+    st.subheader("Independent test of the angle safeguard" if period=="winter" else "Original time holdout and safety review")
+    st.write("For viewing zenith above 40 degrees, the safeguard keeps infrastructure review candidates in the alert queue. The spring audit informed this change. January and February were held back for a separate test.")
+    st.caption(f"Previous policy {spring['policy']} | {spring['locations']:,} registry locations including {spring['added']:,} additions | {sample['granules']} granules | {sample['rows']:,} detections")
+    st.caption(f"{spring['strict_added']:,} additions passed the strict location checks. Of those, {study['groups']['fresh_added']['sites']} had a qualifying detection in this sample.")
+    a,b,c = st.columns(3)
+    a.metric("New facilities observed",study["groups"]["added"]["sites"])
+    b.metric("Strictly unseen sites",study["groups"]["fresh"]["sites"])
+    c.metric("Wildfire incidents detected",f"{study['guarded']['events_detected']} / {study['guarded']['events']}")
+    labels = {"all_sites":"All unique matches","added":"New registry entries","recurring":"Recurring heat",
+              "added_recurring":"New entries with recurring heat","cold":"Archive and map exclusions",
+              "fresh":"Also absent from development observations","fresh_added":"Strictly unseen and newly added",
+              "fresh_recurring":"Strictly unseen with recurring heat","wide":"Wider exclusions (1 km)"}
+    st.dataframe(pd.DataFrame([{"First visit":labels[k],"Sites":v["sites"],"Rows":v["rows"],
+        "Initial flags":v["before"],"Before daytime checks":v["pre_daytime"],"Previous flags":v["after"],"Guarded flags":v["guarded"],
+        "Sites flagged":v["guarded_sites"]} for k,v in study["groups"].items()]),hide_index=True)
+    st.caption("Groups overlap. Strictly unseen sites exclude archived and development observations within 500 m, mapped emitters within 1 km and mapped solar arrays. New registry entries can have prior observations.")
+    st.dataframe(pd.DataFrame([{"Across all observations":label,"Recurring flags":study[k]["recurring_alerts"],
+        "Wildfire row recall":f"{study[k]['wildfire_recall']:.2%}","Incidents detected":study[k]["events_detected"],
+        "First-day hits":study[k]["first_day_detected"]} for k,label in [("before","Initial"),("after","Previous policy"),("guarded","Angle safeguard")]]),hide_index=True)
+    st.warning("Recurring heat and facility proximity are proxies. A routed detection can still be a real fire. Review all diversions.")
+    st.caption(f"WFIGS discovery matches within 1 km and one hour, counting both queues once per observation: {sample['point_matches']} of {sample['audit_rows']} previous diversions and {sample['remaining_matches']} of {sample['guarded_rows']} guarded diversions. Missing reports cannot establish a false alarm.")
+    st.download_button("Download validation results",json.dumps(spring,indent=2),period+".json")
+    st.download_button("Download registry additions with March-April eligibility",(ROOT/"docs/spring_sites.csv").read_bytes(),"spring_sites.csv")
+    st.download_button("Download first visits without history",(ROOT/f"docs/{period}_{product}.csv").read_bytes(),f"{period}_{product}.csv")
+    st.subheader("May to October 2026 | Previous policy replay")
     report = json.loads((ROOT/("docs/compact-snpp.json" if sensor=="S-NPP" else "docs/compact-noaa20.json")).read_text())
     rows = []
     for key,title in [("no_history","500 m history check only"),("cold","500 m history + map exclusion"),("wide","1 km history + map exclusion")]:
@@ -454,7 +487,7 @@ with cold:
                      "Prior flags":m["before"],"Current flags":m["after"],
                      "Prior sites flagged":m["sites_before"],"Current sites flagged":m["sites_after"]})
     st.dataframe(pd.DataFrame(rows),hide_index=True)
-    st.warning("Prior counts precede both daytime rules. The previous release flagged 3 S-NPP and 7 NOAA-20 observations in the 500 m cohort with map exclusions. Only NOAA-20 changed this release. These are small samples and proximity alone cannot establish false alarms.")
+    st.warning("Prior counts precede both daytime rules. Before the compact check, screening flagged 3 S-NPP and 7 NOAA-20 observations in the 500 m cohort with map exclusions. Only NOAA-20 changed in that study. These are small samples and proximity alone cannot establish false alarms.")
     st.caption("Both satellite samples informed development. NOAA-20 is a separate satellite replay with overlapping locations and dates. It is experimental and does not change the upload input format.")
     rows = []
     for k,a in report.items():

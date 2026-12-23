@@ -1,6 +1,10 @@
 # Primary model · MODIS ensemble
 
-## First visits away from mapped emitters
+## Early 2026 independent validation
+
+The [two-satellite study](HOLDOUT.md) expands the registry to 9,179 locations. The **Unseen sites** tab separates new registry entries from locations without archived detections. On the January and February holdout the guarded screen reduced first-visit flags from 10 to 9 on S-NPP and 17 to 15 on NOAA-20. Wildfire hits held at 5 of 5 and 7 of 7. Strict unseen-site evidence remains insufficient. A March and April discovery-point match prompted the new viewing-angle safeguard.
+
+## Earlier first visits away from mapped emitters
 
 The **Unseen sites** tab shows [aerial evidence and paired validation](AERIAL.md). All five causes remain unresolved. Against the previous release, first-visit flags held at three across seven S-NPP sites and fell from seven to six across eight NOAA-20 sites. These are retrospective review counts. Neither sample establishes a confirmed false-alarm rate.
 

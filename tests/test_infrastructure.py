@@ -189,3 +189,16 @@ def test_unseen_release_and_satellite_evidence():
                 assert m["before"][key]==m["after"][key]
     assert len(load("facility_checks"))==2
     assert not any(r["reports"] for r in load("facility_checks"))
+
+def test_angle_protection(monkeypatch):
+    from viserion import portable
+    d = observations().assign(view_zen=[40.,66.78])
+    monkeypatch.setattr(portable,"overpass",lambda frame:(np.array([.5,.5]),None,{"cutoff":.27}))
+    monkeypatch.setattr(infra,"fractions",lambda frame:(np.ones(2),np.ones(2)))
+    old = infra.triage(d,single=True,guard_angle=False)
+    current = infra.triage(d,single=True)
+    assert old.infrastructure_review.all()
+    assert current.angle_restored.tolist()==[False,True]
+    assert current.candidate.tolist()==[False,True]
+    assert current.infrastructure_review.tolist()==[True,False]
+    assert current.review_reason.iloc[1]==""

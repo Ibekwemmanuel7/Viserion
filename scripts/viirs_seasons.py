@@ -47,7 +47,7 @@ def acquire(year, window=None, product="VNP14IMG"):
                 print(name,type(exc).__name__,flush=True)
 
 
-def extract(year):
+def extract(year, months=range(5,11)):
     directory = RAW/str(year)
     rows = []
     # CMR may list multiple production versions of one six-minute acquisition.
@@ -58,7 +58,7 @@ def extract(year):
             versions[key] = name
     for name in versions.values():
         day = pd.to_datetime(name.split(".")[1],format="A%Y%j")
-        if day.year!=year or not 5<=day.month<=10:
+        if day.year!=year or day.month not in months:
             continue
         if not (directory/name).is_file():
             print("Unavailable",name,flush=True)

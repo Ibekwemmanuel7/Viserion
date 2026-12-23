@@ -14,8 +14,9 @@ from .visit_eval import first_granule, prior_distance
 from .portable import spatial, cKDTree
 
 
-def sites_and_distances(tables):
-    sites = pd.concat([pd.read_parquet(RAW/"expanded.parquet"),pd.read_csv("docs/site_cohort.csv")],
+def sites_and_distances(tables,sites=None):
+    if sites is None:
+        sites = pd.concat([pd.read_parquet(RAW/"expanded.parquet"),pd.read_csv("docs/site_cohort.csv")],
                       ignore_index=True)
     xy = spatial(sites)[0]
     prior = prior_distance(tables,sites)
@@ -30,8 +31,8 @@ def sites_and_distances(tables):
 
 def evaluate(root,sites):
     d = pd.read_parquet(root/"reference.parquet")
-    s = triage(d)
-    single = triage(d,single=True)
+    s = triage(d,guard_angle=False)
+    single = triage(d,single=True,guard_angle=False)
     result = dict(rows=len(d),dates=int(d.date.nunique()))
     sample = pd.DataFrame(dict(granule_id=d.granule_id,extra=single.contrast_review,facility=d.site))
     for key,flags in [("single",single),("priority",s)]:

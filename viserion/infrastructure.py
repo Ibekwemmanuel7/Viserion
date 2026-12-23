@@ -162,7 +162,7 @@ def contrast_review(frame, ev):
     return result
 
 
-def triage(frame, *, single=False):
+def triage(frame, *, single=False, guard_angle=True):
     """Keep original decisions alongside a separately inspectable review queue."""
     if single:
         from .portable import overpass
@@ -188,6 +188,12 @@ def triage(frame, *, single=False):
     result["solar_advisory"] = result.candidate & solar_advisory(frame,ev,result.score)
     result["contrast_review"] = result.candidate & ~result.infrastructure_review & contrast_review(frame,ev)
     result["infrastructure_review"] |= result.contrast_review
+    # Preserve the original eligibility flags for the frozen evaluation.
+    result["angle_restored"] = result.infrastructure_review & ~frame.view_zen.between(0,40) & guard_angle
+    restored = result.angle_restored
+    for column in ("infrastructure_review","emissions_review","facility_review",
+                   "small_source_review","contrast_review"):
+        result.loc[restored,column] = False
     result["candidate"] = result.candidate & ~result.infrastructure_review
     result["review_reason"] = np.where(result.infrastructure_review, review_reasons(frame, ev), "")
     result.loc[result.emissions_review,"review_reason"] = "near inventoried emissions source"
