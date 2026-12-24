@@ -1,0 +1,216 @@
+{
+  "init": "2026-08-07T00Z",
+  "members": 4,
+  "seed": 42,
+  "steps": 4,
+  "sha256": "fd0b33cfa39c578133cbb61703c6d23357b8106fbac16040cac33f1de6119de6",
+  "policy": "1b617e4",
+  "sensors": {
+    "VNP14IMG": {
+      "rows": 5461,
+      "granules": 6,
+      "wfigs": "aa03163036c37ff7c59878d14161c501bed422bc905be396f17a9de52c617801",
+      "matched_sites": 26,
+      "site_rows": 43,
+      "baseline": {
+        "wildfire_rows": 5375,
+        "recurring_rows": 63,
+        "wildfire_recall": 1.0,
+        "recurring_recall": 0.5873015873015873,
+        "recurring_alerts": 26,
+        "abstentions": 0,
+        "events": 47,
+        "events_detected": 47,
+        "first_day_detected": 47,
+        "candidates": 5418,
+        "site_flags": 19,
+        "wildfire_hits": 5375
+      },
+      "experiment": {
+        "wildfire_rows": 5375,
+        "recurring_rows": 63,
+        "wildfire_recall": 1.0,
+        "recurring_recall": 0.8095238095238095,
+        "recurring_alerts": 12,
+        "abstentions": 0,
+        "events": 47,
+        "events_detected": 47,
+        "first_day_detected": 47,
+        "candidates": 5404,
+        "site_flags": 6,
+        "wildfire_hits": 5375
+      },
+      "diverted": 14,
+      "unresolved": 0,
+      "dry_windy_candidates": 0,
+      "granule_results": [
+        {
+          "granule": "VNP14IMG.A2026219.0930.002.2026222195859.nc",
+          "rows": 2440,
+          "initial": 2426,
+          "diverted": 5,
+          "recurring_diverted": 5,
+          "wildfire_diverted": 0,
+          "unresolved_diverted": 0
+        },
+        {
+          "granule": "VNP14IMG.A2026219.0936.002.2026222195900.nc",
+          "rows": 26,
+          "initial": 9,
+          "diverted": 3,
+          "recurring_diverted": 3,
+          "wildfire_diverted": 0,
+          "unresolved_diverted": 0
+        },
+        {
+          "granule": "VNP14IMG.A2026219.1112.002.2026222195903.nc",
+          "rows": 1374,
+          "initial": 1370,
+          "diverted": 6,
+          "recurring_diverted": 6,
+          "wildfire_diverted": 0,
+          "unresolved_diverted": 0
+        },
+        {
+          "granule": "VNP14IMG.A2026219.1918.002.2026222195952.nc",
+          "rows": 86,
+          "initial": 86,
+          "diverted": 0,
+          "recurring_diverted": 0,
+          "wildfire_diverted": 0,
+          "unresolved_diverted": 0
+        },
+        {
+          "granule": "VNP14IMG.A2026219.2054.002.2026222200020.nc",
+          "rows": 864,
+          "initial": 858,
+          "diverted": 0,
+          "recurring_diverted": 0,
+          "wildfire_diverted": 0,
+          "unresolved_diverted": 0
+        },
+        {
+          "granule": "VNP14IMG.A2026219.2100.002.2026222200012.nc",
+          "rows": 671,
+          "initial": 669,
+          "diverted": 0,
+          "recurring_diverted": 0,
+          "wildfire_diverted": 0,
+          "unresolved_diverted": 0
+        }
+      ]
+    },
+    "VJ114IMG": {
+      "rows": 6047,
+      "granules": 8,
+      "wfigs": "aa03163036c37ff7c59878d14161c501bed422bc905be396f17a9de52c617801",
+      "matched_sites": 33,
+      "site_rows": 45,
+      "baseline": {
+        "wildfire_rows": 5962,
+        "recurring_rows": 60,
+        "wildfire_recall": 0.9996645420999665,
+        "recurring_recall": 0.6833333333333333,
+        "recurring_alerts": 19,
+        "abstentions": 0,
+        "events": 52,
+        "events_detected": 51,
+        "first_day_detected": 51,
+        "candidates": 5993,
+        "site_flags": 11,
+        "wildfire_hits": 5960
+      },
+      "experiment": {
+        "wildfire_rows": 5962,
+        "recurring_rows": 60,
+        "wildfire_recall": 0.9996645420999665,
+        "recurring_recall": 0.7333333333333333,
+        "recurring_alerts": 16,
+        "abstentions": 0,
+        "events": 52,
+        "events_detected": 51,
+        "first_day_detected": 51,
+        "candidates": 5988,
+        "site_flags": 9,
+        "wildfire_hits": 5960
+      },
+      "diverted": 5,
+      "unresolved": 2,
+      "dry_windy_candidates": 0,
+      "granule_results": [
+        {
+          "granule": "VJ114IMG.A2026219.0812.002.2026219152611.nc",
+          "rows": 21,
+          "initial": 20,
+          "diverted": 0,
+          "recurring_diverted": 0,
+          "wildfire_diverted": 0,
+          "unresolved_diverted": 0
+        },
+        {
+          "granule": "VJ114IMG.A2026219.0948.002.2026219161506.nc",
+          "rows": 2325,
+          "initial": 2313,
+          "diverted": 2,
+          "recurring_diverted": 0,
+          "wildfire_diverted": 0,
+          "unresolved_diverted": 2
+        },
+        {
+          "granule": "VJ114IMG.A2026219.0954.002.2026219170342.nc",
+          "rows": 817,
+          "initial": 789,
+          "diverted": 3,
+          "recurring_diverted": 3,
+          "wildfire_diverted": 0,
+          "unresolved_diverted": 0
+        },
+        {
+          "granule": "VJ114IMG.A2026219.1130.002.2026219170339.nc",
+          "rows": 421,
+          "initial": 418,
+          "diverted": 0,
+          "recurring_diverted": 0,
+          "wildfire_diverted": 0,
+          "unresolved_diverted": 0
+        },
+        {
+          "granule": "VJ114IMG.A2026219.1930.002.2026220011503.nc",
+          "rows": 2,
+          "initial": 1,
+          "diverted": 0,
+          "recurring_diverted": 0,
+          "wildfire_diverted": 0,
+          "unresolved_diverted": 0
+        },
+        {
+          "granule": "VJ114IMG.A2026219.1936.002.2026220011503.nc",
+          "rows": 957,
+          "initial": 955,
+          "diverted": 0,
+          "recurring_diverted": 0,
+          "wildfire_diverted": 0,
+          "unresolved_diverted": 0
+        },
+        {
+          "granule": "VJ114IMG.A2026219.2112.002.2026220025838.nc",
+          "rows": 405,
+          "initial": 400,
+          "diverted": 0,
+          "recurring_diverted": 0,
+          "wildfire_diverted": 0,
+          "unresolved_diverted": 0
+        },
+        {
+          "granule": "VJ114IMG.A2026219.2118.002.2026220025839.nc",
+          "rows": 1099,
+          "initial": 1097,
+          "diverted": 0,
+          "recurring_diverted": 0,
+          "wildfire_diverted": 0,
+          "unresolved_diverted": 0
+        }
+      ]
+    }
+  }
+}

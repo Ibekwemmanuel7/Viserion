@@ -1,5 +1,9 @@
 # Primary model · MODIS ensemble
 
+## BB-POP weather experiment
+
+The [four-member Brightband replay](BRIGHTBAND.md) compares 11,508 observations on August 7, 2026. The experimental weather rule reduced recurring flags on both sensors without losing a matched wildfire incident that day. Weather stays advisory. The **BB-POP weather** tab includes an overpass audit and a local forecast viewer. Checkpoint use is subject to separate noncommercial terms.
+
 ## 803-site geographic and temporal audit
 
 The [2025 coverage study](coverage/README.md) follows 803 facilities across two VIIRS sensors. Only four sites had a unique qualifying detection. The one initial candidate remained flagged. Regional wildfire incident detection held steady while the full registry saw fewer flags. The **Unseen sites** tab separates the paired six-month test from the annual replay.

@@ -24,7 +24,7 @@ st.set_page_config(page_title="Viserion | Thermal observations", layout="wide")
 st.title("Viserion")
 st.caption("VIIRS thermal anomaly research · Western United States · 2018–2025 and May–October 2026 samples")
 st.warning("Research only. Reference labels include recurring-source proxies. Unsuitable for emergency decisions.")
-seasons, primary, visit, expanded, industrial, audit, screen, emissions, local, cold = st.tabs(["Original validation", "MODIS screening", "First visit", "Infrastructure", "Repeat audit", "Earlier studies", "Legacy classification", "Industrial records", "Local fire reports", "Unseen sites"])
+seasons, primary, visit, expanded, industrial, audit, screen, emissions, local, cold, weather_tab = st.tabs(["Original validation", "MODIS screening", "First visit", "Infrastructure", "Repeat audit", "Earlier studies", "Legacy classification", "Industrial records", "Local fire reports", "Unseen sites", "BB-POP weather"])
 
 
 @st.cache_resource
@@ -558,3 +558,43 @@ with cold:
              "Other dates":len({v["date"] for v in r["signals"]})} for r in evidence]
     st.dataframe(pd.DataFrame(rows),hide_index=True)
     st.download_button("Download case evidence",json.dumps(evidence,indent=2),"dispatch.json")
+
+
+with weather_tab:
+    st.subheader("BB-POP weather context")
+    st.write("Brightband predicts surface temperature, dew point and wind at the time and coordinates of each VIIRS granule. Weather is advisory. It does not remove any candidate from Viserion.")
+    st.warning("One public forecast initialized August 7, 2026 at 00 UTC. Both sensors share the same weather and may see the same fires. This experiment cannot establish seasonal performance.")
+    study = json.loads((ROOT/"docs/brightband.json").read_text())
+    st.caption("Four members | Six-hour steps | One-day replay | No historical thermal features")
+    st.write("The experimental rule would divert a candidate if at least three members predict both wind at or below 3 m/s and a temperature minus dew point of 5 °C or less. These thresholds are research assumptions.")
+    table = []
+    for code,name in [("VNP14IMG","S-NPP"),("VJ114IMG","NOAA-20")]:
+        item = study["sensors"][code]
+        for key,label in [("baseline","Viserion"),("experiment","Weather trial")]:
+            a = item[key]
+            table.append({"Satellite":name,"Decision":label,"Pixels":item["rows"],
+                          "Candidates":a["candidates"],"Recurring flags":a["recurring_alerts"],
+                          "Facility flags":a["site_flags"],"Wildfire pixels":a["wildfire_hits"],
+                          "Incident hits":f"{a['events_detected']} / {a['events']}"})
+    st.dataframe(pd.DataFrame(table),hide_index=True)
+    st.caption("Recurring heat and unique facility matches are proxies. The wildfire comparison uses dated WFIGS perimeters. A single observation day cannot establish first-day detection for a full season.")
+    st.info("17 of 19 trial diversions were recurring heat. Two NOAA-20 detections remain unresolved. Ten S-NPP diversions clustered in one area. None of the 19 matched a WFIGS wildfire discovery within 1 km and one hour.")
+    with st.expander("Audit each satellite overpass"):
+        detail = [row for item in study["sensors"].values() for row in item["granule_results"]]
+        st.dataframe(pd.DataFrame(detail),hide_index=True)
+    st.download_button("Download BB-POP comparison",json.dumps(study,indent=2),"brightband.json")
+    st.subheader("Inspect local forecasts")
+    st.write("Generate a private enriched parquet with python -m viserion.brightband. The model runs separately from the dashboard.")
+    file = st.file_uploader("Weather-enriched VIIRS parquet",type=["parquet"],key="bb_weather")
+    if file is not None:
+        try:
+            data = pd.read_parquet(file)
+            cols = ["granule_id","latitude","longitude","bbpop_init_utc","bbpop_lead_h",
+                    "bbpop_members","bbpop_temp_c","bbpop_dewpoint_c","bbpop_wind_ms",
+                    "bbpop_wind_sd_ms","bbpop_moist_calm","bbpop_dry_windy"]
+            st.dataframe(data[cols],hide_index=True)
+            st.caption("Fractions are shares of ensemble members, not calibrated fire probabilities. Dry and windy means a temperature minus dew point of at least 10 °C and wind of at least 5 m/s.")
+        except (KeyError,ValueError,TypeError) as exc:
+            st.error(f"Expected a BB-POP enriched table. {exc}")
+    st.caption("Complex terrain includes ridges, valleys and steep slopes that change local airflow. The 1.5° input grid can miss these local effects. Model checkpoints are licensed CC BY-NC-SA 4.0.")
+    st.markdown("[Brightband model and licenses](https://github.com/brightbandtech/bb-pop)")
